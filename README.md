@@ -64,9 +64,21 @@ and register it in `src/content/index.ts`.
 
 ---
 
-## Publishing – step by step (free)
+## Current setup: GitHub Pages (live)
 
-> Nothing is published automatically by these files. Every step below is done by you in your own accounts.
+- **Website:** https://kiszuu111.github.io/aimzu-website/
+- **Repository:** https://github.com/kiszuu111/aimzu-website
+- **Automatic deployment:** `.github/workflows/deploy.yml` builds and publishes the site on every push to `main` (GitHub Actions, free).
+  Progress: repository → *Actions* tab.
+- **Download:** the latest GitHub release with an `AIMZU-Setup-*.exe` asset is picked up automatically – all download buttons start the installer download directly.
+
+To update the website: change files in this folder, then `git add -A`, `git commit -m "…"`, `git push`. About one minute later the change is live.
+
+To publish a new app version: build the installer (`npm run dist` in the VALZU folder), create a new release with tag `v<version>` on GitHub and attach the `.exe` – the website shows it automatically. Add the entry to `src/content/changelog.ts`.
+
+## Alternative: Cloudflare Pages – step by step (free)
+
+> Optional. Only needed if you prefer a `*.pages.dev` address. Build with `BASE_PATH` unset and `SITE_URL=https://<project>.pages.dev`.
 
 ### 1. Put the website on GitHub
 
