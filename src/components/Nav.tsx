@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Download, Menu, X } from 'lucide-react';
 import { t } from '../content';
 import { site } from '../config/site';
+import { useRelease } from '../lib/release';
 import { Wordmark } from './LogoMark';
 import { Button, cx } from './ui';
 import { DiscordIcon } from './icons';
@@ -50,6 +51,9 @@ export function Nav({ base = '' }: { base?: string }) {
   }, [open]);
 
   const discord = site.discordInvite;
+  // Direct installer download once a release is published, otherwise jump to the download section
+  const release = useRelease();
+  const downloadHref = release.status === 'available' ? release.release.url : `${base}#download`;
 
   return (
     <header className={cx('fixed inset-x-0 top-0 z-50 transition-all duration-500', scrolled || open ? 'border-b border-line bg-bg/75 backdrop-blur-xl' : 'border-b border-transparent')}>
@@ -87,7 +91,7 @@ export function Nav({ base = '' }: { base?: string }) {
               <span className="rounded-full border border-line px-2 py-0.5 text-[10px] uppercase tracking-wider">{t.nav.soon}</span>
             </span>
           )}
-          <Button href={`${base}#download`} icon={<Download className="h-4 w-4" />}>
+          <Button href={downloadHref} icon={<Download className="h-4 w-4" />}>
             {t.nav.download}
           </Button>
         </div>
@@ -123,7 +127,7 @@ export function Nav({ base = '' }: { base?: string }) {
               ))}
             </ul>
             <div className="container-x mt-8 flex flex-col gap-3">
-              <Button href={`${base}#download`} size="lg" onClick={() => setOpen(false)} icon={<Download className="h-4 w-4" />}>
+              <Button href={downloadHref} size="lg" onClick={() => setOpen(false)} icon={<Download className="h-4 w-4" />}>
                 {t.nav.download}
               </Button>
               {discord ? (

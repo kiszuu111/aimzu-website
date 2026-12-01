@@ -2,11 +2,13 @@ import { useId, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Plus } from 'lucide-react';
 import { t } from '../content';
+import { useRelease } from '../lib/release';
 import { Reveal, SectionHeading, cx } from './ui';
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   const base = useId();
+  const released = useRelease().status === 'available';
   return (
     <section id="faq" className="relative border-t border-line bg-bg-2/60 py-24 md:py-32" aria-labelledby="faq-title">
       <div className="container-x max-w-[860px]">
@@ -51,7 +53,7 @@ export function Faq() {
                         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
-                        <p className="px-5 pb-6 text-[15px] leading-relaxed text-muted md:px-7">{item.a}</p>
+                        <p className="px-5 pb-6 text-[15px] leading-relaxed text-muted md:px-7">{released && item.aReleased ? item.aReleased : item.a}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>

@@ -52,7 +52,7 @@ export function Hero() {
 
         <Reveal delay={0.45}>
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
-            <Button href="#download" size="lg" icon={<Download className="h-[18px] w-[18px]" />}>
+            <Button href={release.status === 'available' ? release.release.url : '#download'} size="lg" icon={<Download className="h-[18px] w-[18px]" />}>
               {t.hero.download}
             </Button>
             <Button href="#features" size="lg" variant="secondary" iconRight={<ArrowRight className="h-4 w-4" />}>

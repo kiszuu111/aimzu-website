@@ -21,7 +21,7 @@ export const site = {
   discordInvite: null as string | null,
 
   /** Public GitHub repository, e.g. { owner: 'your-name', repo: 'aimzu' }. null = GitHub link hidden. */
-  github: null as { owner: string; repo: string } | null,
+  github: { owner: 'kiszuu111', repo: 'aimzu-website' } as { owner: string; repo: string } | null,
 
   /**
    * Automatically show the latest published GitHub release (version, date, size, download link).

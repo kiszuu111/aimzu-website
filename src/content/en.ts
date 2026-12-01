@@ -213,7 +213,8 @@ export const en = {
   faq: {
     eyebrow: 'FAQ',
     title: 'Questions & answers.',
-    items: [
+    /** aReleased = answer shown once a release is published */
+    items: <{ q: string; a: string; aReleased?: string }[]>[
       {
         q: 'What is AIMZU?',
         a: "AIMZU is a Windows desktop app for competitive Valorant players. It brings together your Valorant statistics, RR tracking, round-by-round match analysis, KovaaK's aim training analytics, warm-up routines, goals and a local performance coach. Your data is stored locally on your PC."
@@ -244,7 +245,9 @@ export const en = {
       },
       {
         q: 'How can I download AIMZU?',
-        a: 'AIMZU is not available for download yet. As soon as the first version is published, you can download the Windows installer from the download section of this website.'
+        a: 'AIMZU is not available for download yet. As soon as the first version is published, you can download the Windows installer from the download section of this website.',
+        aReleased:
+          'Click “Download” on this website – the Windows installer (AIMZU-Setup-….exe) downloads directly from GitHub Releases. Run it and follow the setup. Because the installer is not code-signed yet, Windows SmartScreen may show “Unknown publisher” → “More info” → “Run anyway”.'
       },
       {
         q: 'How often is AIMZU updated?',
