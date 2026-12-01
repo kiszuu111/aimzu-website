@@ -12,7 +12,7 @@ export function Footer({ base = '' }: { base?: string }) {
   ];
   const resources = [
     { href: `${base}#faq`, label: t.nav.faq },
-    { href: '/privacy', label: t.footer.privacy }
+    { href: `${import.meta.env.BASE_URL}privacy`, label: t.footer.privacy }
   ];
   return (
     <footer className="relative border-t border-line bg-bg pt-16 pb-10" aria-label="Footer">

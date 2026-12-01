@@ -21,8 +21,8 @@ export function AppWindow({ image, alt, className, priority = false }: { image: 
         </span>
       </div>
       <img
-        src={`/screens/${image}-1600.webp`}
-        srcSet={`/screens/${image}-960.webp 960w, /screens/${image}-1600.webp 1600w`}
+        src={`${import.meta.env.BASE_URL}screens/${image}-1600.webp`}
+        srcSet={`${import.meta.env.BASE_URL}screens/${image}-960.webp 960w, ${import.meta.env.BASE_URL}screens/${image}-1600.webp 1600w`}
         sizes="(min-width: 1200px) 1100px, 100vw"
         width={1600}
         height={1000}

@@ -21,11 +21,11 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 export default function PrivacyPage() {
   return (
     <MotionConfig reducedMotion="user">
-      <Nav base="/" />
+      <Nav base={import.meta.env.BASE_URL} />
       <main id="main" className="relative pt-[72px]">
         <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgb(57_123_255/0.16),transparent)]" aria-hidden="true" />
         <article className="container-x max-w-[820px] py-16 md:py-24">
-          <a href="/" className="inline-flex items-center gap-2 text-sm text-muted transition hover:text-text">
+          <a href={import.meta.env.BASE_URL} className="inline-flex items-center gap-2 text-sm text-muted transition hover:text-text">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to home
           </a>
           <div className="eyebrow mt-10 mb-4">Privacy</div>
@@ -96,7 +96,7 @@ export default function PrivacyPage() {
           </Section>
         </article>
       </main>
-      <Footer base="/" />
+      <Footer base={import.meta.env.BASE_URL} />
     </MotionConfig>
   );
 }
