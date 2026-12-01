@@ -221,7 +221,8 @@ export const en = {
       },
       {
         q: 'Is AIMZU free?',
-        a: 'AIMZU has not been publicly released yet. Details about availability and pricing will be published on this website with the first release.'
+        a: 'AIMZU has not been publicly released yet. Details about availability and pricing will be published on this website with the first release.',
+        aReleased: 'Yes – AIMZU is currently free to download and use.'
       },
       {
         q: 'Which games are supported?',

@@ -27,9 +27,9 @@ export interface ChangelogEntry {
 export const changelog: ChangelogEntry[] = [
   {
     version: '1.6.0',
-    status: 'upcoming',
-    date: null,
-    title: 'First public release – in preparation',
+    status: 'released',
+    date: '2026-12-01',
+    title: 'First public release',
     added: [
       'Valorant statistics: K/D, ACS, ADR, headshot %, KAST, opening duels, clutches, multi-kills, agent and map analysis, rounds by side and buy type, weapons and teammates.',
       'Automatic Valorant match sync via your Riot ID and a free HenrikDev API key – or manual entry and CSV import.',
