@@ -1,5 +1,4 @@
-// All website texts (English). To add another language, copy this file (e.g. de.ts),
-// translate the values and register it in content/index.ts – the structure is type-checked.
+// All website texts (English = reference). de.ts and fr.ts have the same structure (type-checked against Content).
 
 export const en = {
   meta: {
@@ -16,7 +15,8 @@ export const en = {
     download: 'Download',
     menu: 'Open menu',
     close: 'Close menu',
-    soon: 'Coming soon'
+    soon: 'Coming soon',
+    language: 'Language'
   },
   hero: {
     pillSoon: 'Windows desktop app · Coming soon',
@@ -37,7 +37,7 @@ export const en = {
     eyebrow: 'The app',
     title: 'Your performance hub.',
     text: 'Match stats, ranked progress, aim training and routines – in one focused desktop app.',
-    caption: 'Real screenshot of the AIMZU desktop app with sample data. The app interface is currently in German.',
+    caption: 'Real screenshot of the AIMZU desktop app with sample data. The app is available in English, German and French.',
     badge: 'Real app · sample data'
   },
   features: {
@@ -67,11 +67,18 @@ export const en = {
         points: ['Playlist Statistics', 'Scenario Statistics', 'Highscores', 'Accuracy', 'Progress Charts', 'Personal Records']
       },
       {
-        key: 'warmup',
-        title: 'Build Your Routine.',
-        label: 'Warm-up',
-        text: 'Create structured warm-up routines and prepare consistently before competitive matches.',
-        points: ['Custom Routines', 'Training Tasks', 'Progress Tracking', 'Routine Completion']
+        key: 'training',
+        title: 'Train Every Day.',
+        label: 'Daily Training',
+        text: 'A new KovaaK’s plan every day for your Valorant weaknesses – ticked off automatically while you play, with a streak to keep you going.',
+        points: ['Beginner to Master', 'Auto-detected runs', 'Daily streak', 'More suggestions']
+      },
+      {
+        key: 'agents',
+        title: 'Pick Your Best Agents.',
+        label: 'Agents for Ranked',
+        text: 'See which agents actually win you ranked games – and the KovaaK’s scenarios that train exactly what each agent needs.',
+        points: ['Best agents for ranked', 'Best pick per role', 'Best agent per map', 'Flicking · Tracking · Switching']
       },
       {
         key: 'coach',
@@ -81,20 +88,21 @@ export const en = {
         points: ['Strengths', 'Weaknesses', 'Training Recommendations', 'Personal Goals']
       },
       {
-        key: 'todo',
-        title: 'Stay Consistent.',
-        label: 'To-do',
-        text: 'Organize your training goals and keep track of the tasks that matter.',
-        points: ['Custom Tasks', 'Training Goals', 'Completion Tracking', 'Personal Organization']
+        key: 'achievements',
+        title: 'Level Up.',
+        label: 'Achievements & Level',
+        text: 'Earn XP and achievements from real matches, training days and highscores – and compare streaks with your friends.',
+        points: ['22 achievements', 'XP & level', 'Friends leaderboard', 'Monthly recap']
       }
     ],
     moreTitle: 'Also inside AIMZU',
     more: [
       { key: 'replay', title: 'Match analysis', text: 'Replay every round on the official minimap – positions from real kill, plant and defuse snapshots, plus a death heatmap per map.' },
-      { key: 'plan', title: 'Training plan', text: "KovaaK's scenarios matched to your Valorant weaknesses and training balance." },
+      { key: 'recap', title: 'Monthly recap & share cards', text: 'Your month in numbers – best agent, best match, RR and training – as a page and as images for TikTok, Instagram and Discord.' },
+      { key: 'discord', title: 'Discord status', text: 'Friends see “Playing AIMZU” with your daily training streak, rank and level.' },
+      { key: 'tools', title: 'Sensitivity, forecast, session coach', text: 'cm/360 and eDPI with a check against your KovaaK’s sensitivity, a rank forecast and a coach that suggests breaks during long sessions.' },
+      { key: 'cloud', title: 'Optional online account', text: 'Sign in with e-mail or Discord to sync between PCs and add friends. Free and optional – everything works locally without it.' },
       { key: 'goals', title: 'Goals', text: 'Rank and performance goals with automatic progress tracking.' },
-      { key: 'behavior', title: 'Play patterns', text: 'Sessions, tilt and time-of-day effects – only statistically supported insights.' },
-      { key: 'weapons', title: 'Weapon stats', text: 'Kills, efficiency and round win rate for every weapon you use.' },
       { key: 'ai', title: 'Optional cloud analysis', text: 'In addition to the local AI coach: an opt-in written analysis with Anthropic Claude and your own API key – you see exactly what is sent.' }
     ]
   },
@@ -105,7 +113,7 @@ export const en = {
     pillars: [
       { key: 'rounds', title: 'Every round explained', text: 'Why did you win or lose? The coach walks through the round – first blood, trades, buys, the decisive moment – and gives you a concrete tip.' },
       { key: 'match', title: 'Match summary', text: 'A short verdict, the three points that mattered most and one measurable focus for your next match.' },
-      { key: 'chat', title: 'Ask follow-up questions', text: '“Was our buy right?” “What decided the round?” Ask in your own words – answers stay grounded in your match data.' },
+      { key: 'chat', title: 'Ask your coach anything', text: '“Which agents should I play in ranked?” “How do I reach the next rank?” Click a suggested question or ask your own – about a round or your whole profile. Plus a 7-day plan at the push of a button.' },
       { key: 'honest', title: 'Honest by design', text: 'Every statement is labelled. An automatic check downgrades anything your data doesn’t support – including numbers that appear nowhere in the match.' },
       { key: 'private', title: 'Private & offline', text: 'The model runs on your graphics card or processor. Your matches never leave your PC.' },
       { key: 'game', title: 'Zero impact while you play', text: 'Game mode unloads the AI the moment Valorant starts and frees all graphics memory. One switch turns it off completely.' }
@@ -167,7 +175,7 @@ export const en = {
         n: '01',
         title: 'Connect',
         text: 'Connect your supported game and training data sources.',
-        detail: "KovaaK's is detected automatically and read locally. Valorant matches sync via your Riot ID and a free HenrikDev API key – or add them manually or by CSV. AIMZU never asks for your Riot password."
+        detail: "KovaaK's is detected automatically and read locally. Valorant matches, rank and RR sync automatically via your Riot ID and a free HenrikDev API key – nothing to type in. AIMZU never asks for your Riot password."
       },
       {
         n: '02',
@@ -179,7 +187,7 @@ export const en = {
         n: '03',
         title: 'Improve',
         text: 'Use your insights to build better training routines.',
-        detail: 'Get concrete tasks with measurable targets, a training plan and warm-up routines you can tick off.'
+        detail: 'Get a daily training plan that ticks itself off, agent recommendations for ranked and coach tasks with measurable targets.'
       }
     ]
   },
@@ -191,7 +199,7 @@ export const en = {
         key: 'home',
         label: 'Home Dashboard',
         title: 'Everything at a glance.',
-        text: 'Your rank, win rate, K/D and ACS, this week compared to last week, your latest matches, new KovaaK’s highscores and your warm-up progress.',
+        text: 'Your rank, win rate, K/D and ACS, this week compared to last week, your current session, latest matches, new KovaaK’s highscores, your daily training streak and your best ranked agents.',
         points: ['Animated 3D logo', 'Week-over-week comparison', 'Latest matches & highscores'],
         image: 'home',
         alt: 'AIMZU home dashboard with rank, win rate, K/D, ACS and weekly comparison'
@@ -204,6 +212,15 @@ export const en = {
         points: ['KAST & first bloods', 'Agents, maps, rounds, teammates', 'Best matches & full history'],
         image: 'stats',
         alt: 'Valorant statistics page with K/D, win rate, ACS, ADR and headshot percentage'
+      },
+      {
+        key: 'agents',
+        label: 'Agents for Ranked',
+        title: 'Play what actually wins.',
+        text: 'Your best agents from real competitive matches – win rate, ACS and RR balance – plus the KovaaK’s scenarios that train exactly what each agent needs.',
+        points: ['Main, solid or avoid', 'Best pick per role & map', 'Scenarios per agent'],
+        image: 'agents',
+        alt: 'AIMZU agents page with the best ranked agents and matching KovaaK’s scenarios'
       },
       {
         key: 'rr',
@@ -224,13 +241,22 @@ export const en = {
         alt: "KovaaK's scenario page with highscore, accuracy and candlestick progress chart"
       },
       {
-        key: 'warmup',
-        label: 'Warm-up',
+        key: 'training',
+        label: 'Daily Training',
         title: 'Show up prepared.',
-        text: 'Build your own routines with timed steps, tick them off before you queue and keep your streak going.',
-        points: ['Custom routines', 'Step timers & status', 'History & streaks'],
-        image: 'warmup',
-        alt: 'Warm-up routine with completed, running and open steps'
+        text: 'Pick your level from Beginner to Master and get a fresh KovaaK’s plan every day. Runs are detected automatically – finish the plan and your streak grows.',
+        points: ['4 levels', 'Automatic tick-off', 'Streak & recap'],
+        image: 'training',
+        alt: 'AIMZU training page with focus area, plan and training balance'
+      },
+      {
+        key: 'achievements',
+        label: 'Achievements & Level',
+        title: 'Progress you can see.',
+        text: 'Earn XP and 22 achievements from matches, training days and highscores, and compare your streak with friends.',
+        points: ['XP & level', '22 achievements', 'Friends leaderboard'],
+        image: 'achievements',
+        alt: 'AIMZU achievements page with level, XP sources and unlocked achievements'
       }
     ]
   },
@@ -284,7 +310,7 @@ export const en = {
     items: <{ q: string; a: string; aReleased?: string }[]>[
       {
         q: 'What is AIMZU?',
-        a: "AIMZU is a Windows desktop app for competitive Valorant players. It brings together your Valorant statistics, RR tracking, round-by-round match analysis, KovaaK's aim training analytics, warm-up routines, goals and a local performance coach. Your data is stored locally on your PC."
+        a: "AIMZU is a Windows desktop app for competitive Valorant players. It brings together your Valorant statistics, RR tracking, agent recommendations, round-by-round match analysis, KovaaK's aim training analytics, a daily training plan with streaks, achievements and a local AI coach. Your data is stored locally on your PC."
       },
       {
         q: 'Is AIMZU free?',
@@ -321,11 +347,15 @@ export const en = {
       },
       {
         q: 'How do Valorant stats get into AIMZU?',
-        a: 'Either automatically via your Riot ID and a free personal API key from HenrikDev (a community service, not affiliated with Riot Games), or manually / by CSV import. AIMZU never asks for your Riot password and does not scrape tracker websites.'
+        a: 'Automatically via your Riot ID and a free personal API key from HenrikDev (a community service, not affiliated with Riot Games) – matches, rank and RR arrive on their own. A CSV import is available in the settings. AIMZU never asks for your Riot password and does not scrape tracker websites.'
+      },
+      {
+        q: 'Do I need an account?',
+        a: 'No. AIMZU works completely locally with a local profile. The free online account (e-mail or Discord) is optional – it syncs your data between PCs and enables the friends leaderboard. You can export or delete it at any time.'
       },
       {
         q: 'Which language is the app in?',
-        a: 'The app interface is currently in German.'
+        a: 'English, German and French – including the answers of the AI coach. AIMZU uses your Windows language by default; you can switch it in the settings.'
       },
       {
         q: 'How can I download AIMZU?',
@@ -344,7 +374,7 @@ export const en = {
     ]
   },
   footer: {
-    description: 'Performance hub for competitive Valorant players. Stats, RR tracking, aim training analytics and routines – on Windows.',
+    description: 'Performance hub for competitive Valorant players. Stats, RR tracking, agents, daily aim training and a local AI coach – on Windows.',
     product: 'Product',
     resources: 'Resources',
     privacy: 'Privacy',

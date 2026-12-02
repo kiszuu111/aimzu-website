@@ -27,10 +27,19 @@ export interface ChangelogEntry {
 export const changelog: ChangelogEntry[] = [
   {
     version: '2.0.0',
-    status: 'upcoming',
-    date: null,
-    title: 'Your own AI coach – running on your PC',
+    status: 'released',
+    date: '2026-12-02',
+    title: 'Your own AI coach, daily training, agents and online features',
     added: [
+      'Agents page: your best agents for ranked (from your own competitive matches, with RR balance), best pick per role and per map – plus matching KovaaK’s scenarios for every agent (Flicking, Tracking, Target Switching).',
+      'Daily training: a new KovaaK’s plan every day in four levels (Beginner, Intermediate, Advanced, Master) – ticked off automatically from your runs, with a daily streak.',
+      'Ask your coach: questions about your whole profile with clickable suggestions, plus a 7-day plan at the push of a button and an automatic match summary after every game.',
+      'Achievements and levels: 22 achievements and XP calculated from your real data; friends leaderboard via friend code.',
+      'Monthly recap and share cards for TikTok, Instagram and Discord.',
+      'Discord status (“Playing AIMZU” with streak, rank and level).',
+      'Sensitivity calculator (eDPI, cm/360, check against your KovaaK’s sensitivity), rank forecast and a live session coach that suggests breaks.',
+      'Optional free online account (e-mail or Discord): sync between PCs, online counter, export and deletion at any time.',
+      'Automatic updates: new versions download in the background and install on the next start.',
       'Local AI coach: explains every round (what happened, what to do better, what to watch next time) – directly in the match analysis.',
       'Match summary: a short verdict, the three most important points and one measurable focus for your next match.',
       'Follow-up questions per round in a chat, with suggested questions and saved history.',
@@ -39,7 +48,12 @@ export const changelog: ChangelogEntry[] = [
       'Game mode: the AI unloads the moment Valorant starts and pauses downloads – no impact on FPS or ping. On/off switch in the sidebar.',
       'New round-analysis engine: buy phase, first blood, trades, decisive moment, enemy buy and site forecasts with hit rate, match patterns.'
     ],
-    improved: ['The optional Claude analysis is now only shown once it is set up – the local AI is the default.', 'App messages follow the selected language.'],
+    improved: [
+      'Simpler navigation and no more manual input: rank, RR and matches arrive automatically, weapons and play patterns are tabs in Stats.',
+      'The whole app is available in English, German and French – the website too.',
+      'The optional Claude analysis is now only shown once it is set up – the local AI is the default.',
+      'App messages follow the selected language.'
+    ],
     fixed: []
   },
   {

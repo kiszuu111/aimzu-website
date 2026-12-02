@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Download, Menu, X } from 'lucide-react';
-import { t } from '../content';
+import { lang, LANG_LABELS, LANGS, setLang, t, type Lang } from '../content';
 import { site } from '../config/site';
 import { useRelease } from '../lib/release';
 import { Wordmark } from './LogoMark';
@@ -82,6 +82,7 @@ export function Nav({ base = '' }: { base?: string }) {
         </ul>
 
         <div className="hidden items-center gap-2 lg:flex">
+          <LangSelect />
           {discord ? (
             <Button href={discord} variant="ghost" icon={<DiscordIcon className="h-4 w-4" />}>
               {t.nav.discord}
@@ -118,7 +119,10 @@ export function Nav({ base = '' }: { base?: string }) {
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden border-t border-line bg-bg/95 backdrop-blur-xl lg:hidden"
           >
-            <ul className="container-x flex flex-col gap-1 pt-6">
+            <div className="container-x pt-4">
+              <LangSelect />
+            </div>
+            <ul className="container-x flex flex-col gap-1 pt-4">
               {links.map((l, i) => (
                 <motion.li key={l.id} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 + i * 0.04 }}>
                   <a href={`${base}#${l.id}`} onClick={() => setOpen(false)} className="block rounded-2xl px-4 py-4 font-display text-3xl font-bold text-text hover:bg-white/[0.04]">
@@ -145,5 +149,26 @@ export function Nav({ base = '' }: { base?: string }) {
         )}
       </AnimatePresence>
     </header>
+  );
+}
+
+/** Sprachumschalter (EN/DE/FR) – speichert die Wahl und lädt die Seite neu. */
+function LangSelect() {
+  return (
+    <label className="relative inline-flex h-10 items-center rounded-full border border-line px-3 text-sm text-muted hover:text-text">
+      <span className="sr-only">{t.nav.language}</span>
+      <select
+        aria-label={t.nav.language}
+        className="cursor-pointer appearance-none bg-transparent pr-1 font-medium uppercase outline-none"
+        value={lang}
+        onChange={(e) => setLang(e.target.value as Lang)}
+      >
+        {(Object.keys(LANGS) as Lang[]).map((l) => (
+          <option key={l} value={l} className="bg-[#0b0d14] normal-case">
+            {LANG_LABELS[l]}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
