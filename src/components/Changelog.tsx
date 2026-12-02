@@ -1,15 +1,20 @@
 import { t } from '../content';
 import { changelog } from '../content/changelog';
-import { formatDate } from '../lib/release';
+import { formatDate, useRelease } from '../lib/release';
 import { Reveal, SectionHeading, cx } from './ui';
 
 export function Changelog() {
+  const release = useRelease();
+  // Eine als "upcoming" eingetragene Version gilt als veröffentlicht, sobald genau diese Version auf GitHub erschienen ist.
+  const entries = changelog.map((e) =>
+    e.status === 'upcoming' && release.status === 'available' && release.release.version === e.version ? { ...e, status: 'released' as const, date: release.release.date } : e
+  );
   return (
     <section id="changelog" className="relative border-t border-line bg-bg-2/60 py-24 md:py-32" aria-labelledby="changelog-title">
       <div className="container-x max-w-[900px]">
         <SectionHeading id="changelog-title" eyebrow={t.changelog.eyebrow} title={t.changelog.title} />
         <ol className="relative space-y-6 border-l border-line pl-6 md:pl-10">
-          {changelog.map((e) => (
+          {entries.map((e) => (
             <li key={e.version} className="relative">
               <span
                 className={cx('absolute top-7 -left-[29px] h-3 w-3 rounded-full border-2 border-bg md:-left-[45px]', e.status === 'released' ? 'bg-cyan' : 'bg-accent shadow-[0_0_0_4px_rgb(57_123_255/0.2)]')}

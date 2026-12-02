@@ -26,6 +26,23 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.0.0',
+    status: 'upcoming',
+    date: null,
+    title: 'Your own AI coach – running on your PC',
+    added: [
+      'Local AI coach: explains every round (what happened, what to do better, what to watch next time) – directly in the match analysis.',
+      'Match summary: a short verdict, the three most important points and one measurable focus for your next match.',
+      'Follow-up questions per round in a chat, with suggested questions and saved history.',
+      'Honest labels on every statement (Confirmed, Strong estimate, Guess, Insufficient data) plus an automatic check that downgrades claims the data does not support.',
+      'Three model sizes (Qwen3.5 4B, Qwen3.5 9B, Qwen3.6 35B-A3B; Apache 2.0) with llama.cpp – hardware detection with a recommendation for your graphics card, resumable downloads verified by SHA-256.',
+      'Game mode: the AI unloads the moment Valorant starts and pauses downloads – no impact on FPS or ping. On/off switch in the sidebar.',
+      'New round-analysis engine: buy phase, first blood, trades, decisive moment, enemy buy and site forecasts with hit rate, match patterns.'
+    ],
+    improved: ['The optional Claude analysis is now only shown once it is set up – the local AI is the default.', 'App messages follow the selected language.'],
+    fixed: []
+  },
+  {
     version: '1.6.0',
     status: 'released',
     date: '2026-12-01',

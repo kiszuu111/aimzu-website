@@ -12,6 +12,7 @@ import { DiscordIcon } from './icons';
 export function Nav({ base = '' }: { base?: string }) {
   const links = [
     { id: 'home', label: t.nav.home },
+    { id: 'ai', label: t.nav.ai },
     { id: 'features', label: t.nav.features },
     { id: 'how', label: t.nav.how },
     { id: 'changelog', label: t.nav.changelog },

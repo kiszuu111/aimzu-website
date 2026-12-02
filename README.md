@@ -13,7 +13,8 @@ website/
    ├─ config/site.ts             ← links (Discord, GitHub) and release settings – edit here
    ├─ content/en.ts              ← all texts (English); content/changelog.ts ← changelog
    ├─ components/                Nav, Hero, ParticleLogo, Features, HowItWorks, Showcase, Download, Changelog, Community, Faq, Footer, PrivacyPage
-   └─ lib/                       logo geometry (copy of the app's src/shared/logo.ts), release lookup
+   └─ lib/                       logo geometry (copy of the app's src/shared/logo.ts), release lookup,
+                                 ai-models.ts (copy of the app's model catalog + recommendation, GPU detection in the browser)
 ```
 
 ## Local development
@@ -33,7 +34,9 @@ npm run images     # regenerate icons, og-image and screenshots (needs Node 23.6
 
 | Area | State |
 |---|---|
-| Features, FAQ, changelog texts | match the current desktop app (v1.6.0, not publicly released) |
+| Features, FAQ, changelog texts | match the desktop app (v2.0.0 with local AI coach; v1.6.0 is the last published release) |
+| AI coach section | example answer = real output of the local model (Qwen3.5 9B) on a sample round; model finder uses the same thresholds as the app |
+| Changelog 2.0.0 | marked “in development” and switches to “released” (with the GitHub date) automatically once a GitHub release `v2.0.0` exists |
 | Screenshots | real screenshots of the desktop app with **sample data** (dev test matches + synthetic KovaaK's runs) – no personal data |
 | Download | shows **"Coming soon"** until a real release exists (see below). No invented version, size or date. |
 | Discord | placeholder ("coming soon") until you set an invite link |
@@ -154,3 +157,9 @@ policy naming the responsible person. This site deliberately contains **no inven
 - All scroll/hover animations respect `prefers-reduced-motion`.
 - Responsive WebP screenshots (960/1600 px) with `srcset`, lazy loading below the fold.
 - Skip link, semantic landmarks, accessible accordion (`aria-expanded`/`aria-controls`), visible focus rings, alt texts.
+
+## AI coach section – keeping it in sync
+
+`src/lib/ai-models.ts` is a copy of the model catalog and `recommend()` from the desktop app (`src/shared/local-ai.ts`).
+When models or thresholds change in the app, update this file too. The graphics card is read via WebGL
+(`WEBGL_debug_renderer_info`) only in the visitor's browser and mapped to a typical VRAM size – nothing is sent.

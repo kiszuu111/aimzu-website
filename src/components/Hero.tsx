@@ -32,10 +32,10 @@ export function Hero() {
         </div>
 
         <Reveal delay={0.15} y={12}>
-          <span className="chip mt-2 border-accent/25 bg-accent/[0.06] text-[12.5px] text-[#9fc2ff]">
+          <a href="#ai" className="chip mt-2 border-accent/25 bg-accent/[0.06] text-[12.5px] text-[#9fc2ff] transition hover:border-accent/50 hover:text-text">
             <Sparkles className="h-3.5 w-3.5" />
-            {release.status === 'available' ? t.hero.pillAvailable(release.release.version) : t.hero.pillSoon}
-          </span>
+            {release.status === 'available' && Number(release.release.version.split('.')[0]) >= 2 ? t.hero.pillAi(release.release.version) : t.hero.pillNext}
+          </a>
         </Reveal>
 
         <Reveal delay={0.25}>

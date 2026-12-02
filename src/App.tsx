@@ -3,6 +3,7 @@ import { t } from './content';
 import { Nav } from './components/Nav';
 import { Hero } from './components/Hero';
 import { Features } from './components/Features';
+import { AiCoach } from './components/AiCoach';
 import { HowItWorks } from './components/HowItWorks';
 import { Showcase } from './components/Showcase';
 import { Download } from './components/Download';
@@ -20,6 +21,7 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
+        <AiCoach />
         <Features />
         <HowItWorks />
         <Showcase />

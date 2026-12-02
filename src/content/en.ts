@@ -9,6 +9,7 @@ export const en = {
     home: 'Home',
     features: 'Features',
     how: 'How it works',
+    ai: 'AI Coach',
     changelog: 'Changelog',
     faq: 'FAQ',
     discord: 'Discord',
@@ -20,10 +21,14 @@ export const en = {
   hero: {
     pillSoon: 'Windows desktop app · Coming soon',
     pillAvailable: (v: string) => `Version ${v} is available`,
+    /** shown while the newest published release is older than 2.0 */
+    pillNext: 'Coming soon: AIMZU 2.0 with your own AI coach',
+    /** shown once 2.x is published */
+    pillAi: (v: string) => `AIMZU ${v} · Your AI coach is here`,
     title1: 'TRAIN SMARTER.',
     title2: 'PLAY BETTER.',
     subtitle: 'Your competitive performance, all in one place.',
-    text: 'Track your Valorant performance, analyze your aim training and build better routines with AIMZU.',
+    text: 'Track your Valorant performance, analyze your aim training and get an AI coach that explains every round – running right on your PC.',
     download: 'Download AIMZU',
     explore: 'Explore Features',
     note: 'Built for competitive players.'
@@ -90,8 +95,69 @@ export const en = {
       { key: 'goals', title: 'Goals', text: 'Rank and performance goals with automatic progress tracking.' },
       { key: 'behavior', title: 'Play patterns', text: 'Sessions, tilt and time-of-day effects – only statistically supported insights.' },
       { key: 'weapons', title: 'Weapon stats', text: 'Kills, efficiency and round win rate for every weapon you use.' },
-      { key: 'ai', title: 'Optional AI analysis', text: 'Opt-in written analysis with Anthropic Claude and your own API key – you see exactly what is sent.' }
+      { key: 'ai', title: 'Optional cloud analysis', text: 'In addition to the local AI coach: an opt-in written analysis with Anthropic Claude and your own API key – you see exactly what is sent.' }
     ]
+  },
+  ai: {
+    eyebrow: 'New in AIMZU 2.0',
+    title: 'YOUR AI COACH. ON YOUR PC.',
+    text: 'AIMZU 2.0 brings its own AI coach. It explains every round, sums up your matches and answers your questions – running completely on your own computer. No cloud, no account, no API key.',
+    pillars: [
+      { key: 'rounds', title: 'Every round explained', text: 'Why did you win or lose? The coach walks through the round – first blood, trades, buys, the decisive moment – and gives you a concrete tip.' },
+      { key: 'match', title: 'Match summary', text: 'A short verdict, the three points that mattered most and one measurable focus for your next match.' },
+      { key: 'chat', title: 'Ask follow-up questions', text: '“Was our buy right?” “What decided the round?” Ask in your own words – answers stay grounded in your match data.' },
+      { key: 'honest', title: 'Honest by design', text: 'Every statement is labelled. An automatic check downgrades anything your data doesn’t support – including numbers that appear nowhere in the match.' },
+      { key: 'private', title: 'Private & offline', text: 'The model runs on your graphics card or processor. Your matches never leave your PC.' },
+      { key: 'game', title: 'Zero impact while you play', text: 'Game mode unloads the AI the moment Valorant starts and frees all graphics memory. One switch turns it off completely.' }
+    ],
+    labels: { confirmed: 'Confirmed', strong: 'Strong estimate', guess: 'Guess', insufficient: 'Insufficient data' } as Record<string, string>,
+    example: {
+      title: 'Round explanation',
+      badge: 'Real output',
+      round: 'Bind · Round 4 · Attack · lost',
+      caption:
+        'Real, unedited output of the local model (Qwen3.5 9B on an RTX 4060, 15 seconds) for a lost round from a real match. Labels and sources (E = event, F = round analysis, M = match pattern) were checked automatically.',
+      lines: [
+        { kind: 'heading', text: 'What happened' },
+        { kind: 'item', text: 'The enemy started strong by killing your teammate at A Teleporter, leaving you isolated at A Short.', label: 'confirmed', sources: ['E1','F2'] },
+        { kind: 'item', text: 'You planted the spike at B Site and survived a 1v3 clutch attempt before dying alone.', label: 'confirmed', sources: ['E4','E7','E8','E9','F13'] },
+        { kind: 'item', text: 'After killing an enemy, you stayed in the same spot and died 1.2 seconds later.', label: 'strong', sources: ['E8','E9','F6','M3'] },
+        { kind: 'item', text: 'Your team failed to trade kills, resulting in a final score of 0v2 after the defuse.', label: 'confirmed', sources: ['E10','F8','F12'] },
+        { kind: 'heading', text: 'What you can do better' },
+        { kind: 'item', text: 'After securing a kill, immediately change your position to avoid being predictable.', label: 'strong', sources: ['F6','M3'] },
+        { kind: 'item', text: 'In Force buys against full enemy teams, consider saving credits for better utility or armor.', label: 'strong', sources: ['F1','M4'] },
+        { kind: 'item', text: 'Coordinate with teammates to trade kills instead of dying alone in 1v3 situations.', label: 'strong', sources: ['F8','M1'] },
+        { kind: 'heading', text: 'Next similar round' },
+        { kind: 'item', text: 'Watch for the enemy to return to A Site, as they frequently held that position in previous rounds.', label: 'guess', sources: ['F10'] }
+      ] as { kind: 'heading' | 'item'; text: string; label?: 'confirmed' | 'strong' | 'guess' | 'insufficient'; sources?: string[] }[]
+    },
+    finder: {
+      eyebrow: 'Model finder',
+      title: 'Which model fits my PC?',
+      text: 'AIMZU offers three model sizes. After installation it measures your hardware and recommends one automatically – here is a quick estimate.',
+      detecting: 'Looking for your graphics card …',
+      detected: (name: string, gb: number) => `Detected: ${name} – typically ${gb} GB VRAM.`,
+      detectedUnknown: (name: string) => `Detected: ${name}. Select your graphics memory below.`,
+      integrated: (name: string) => `Detected: ${name} (integrated graphics) – the AI would run on your processor.`,
+      notDetected: 'Your browser doesn’t reveal the graphics card. Select your graphics memory below.',
+      vram: 'Graphics memory (VRAM)',
+      ram: 'System memory (RAM)',
+      noGpu: 'No dedicated GPU',
+      recommended: 'Recommended for you',
+      onGpu: 'on your graphics card',
+      onCpu: 'on your processor',
+      reason: {
+        small: 'Fast and light – fits graphics cards with 4–6 GB.',
+        medium: 'The best balance of quality and speed for 8 GB graphics cards and up.',
+        large: 'The most capable model. Uses graphics memory and RAM together – needs 12 GB VRAM and 32 GB RAM or more.',
+        cpu: 'Without a suitable graphics card the small model runs on your processor – it works, just slower.'
+      } as Record<string, string>,
+      tier: { small: 'Small', medium: 'Medium', large: 'Large' } as Record<string, string>,
+      fit: { gpu: 'Runs on GPU', partial: 'GPU + RAM', cpu: 'CPU only · slow', no: 'Not enough memory' },
+      note: 'Estimate based on typical memory sizes. The graphics card is read by your browser on this device only – nothing is sent anywhere.',
+      runtime: (name: string, version: string, license: string) =>
+        `Runs with ${name} ${version} (${license}) and Qwen models (Apache 2.0). Downloads are pinned to fixed versions and checked with SHA-256.`
+    }
   },
   how: {
     eyebrow: 'How it works',
@@ -183,7 +249,8 @@ export const en = {
     requirements: [
       'Windows 10 or Windows 11 (64-bit)',
       'Internet connection only for optional features (Valorant sync, official game icons)',
-      "KovaaK's FPS Aim Trainer (optional, for aim analytics)"
+      "KovaaK's FPS Aim Trainer (optional, for aim analytics)",
+      'AI coach (optional): 8 GB RAM and 3–21 GB of disk space depending on the model. Recommended: a graphics card with 8 GB VRAM or more (NVIDIA, AMD or Intel via Vulkan) – without one the AI runs on the processor.'
     ],
     unsigned: 'The installer is not code-signed yet – Windows SmartScreen may show “Unknown publisher”.'
   },
@@ -223,6 +290,22 @@ export const en = {
         q: 'Is AIMZU free?',
         a: 'AIMZU has not been publicly released yet. Details about availability and pricing will be published on this website with the first release.',
         aReleased: 'Yes – AIMZU is currently free to download and use.'
+      },
+      {
+        q: 'What can the AI coach do?',
+        a: 'It explains each round of your matches (what happened, what you can do better, what to watch next time), writes a match summary with the three most important points and a focus for your next match, and answers follow-up questions about a round. It only uses the data of your match and marks every statement as Confirmed, Strong estimate, Guess or Insufficient data.'
+      },
+      {
+        q: 'Does the AI run on my PC?',
+        a: 'Yes. AIMZU downloads an open model (Qwen, Apache 2.0) and the llama.cpp runtime once and runs them locally on your graphics card or processor. Your match data is not sent to any AI service. Positions between kills, utility usage and voice comms are not in the data – the coach never claims anything about them.'
+      },
+      {
+        q: 'Which graphics card do I need for the AI?',
+        a: 'None is required – the small model also runs on the processor. For fast answers: 4–6 GB VRAM → small model, 8 GB VRAM (e.g. RTX 4060 / RX 7600) → medium model, 12 GB VRAM and 32 GB RAM or more → large model. Use the model finder above for an estimate; AIMZU recommends a model automatically after measuring your PC. Measured on an RTX 4060 (8 GB): about 10–15 seconds per round explanation; on a modern processor without graphics card about one minute.'
+      },
+      {
+        q: 'Does the AI affect my game performance?',
+        a: 'No. With game mode (on by default) the model is unloaded as soon as Valorant starts – graphics memory and RAM are freed and no AI work or downloads run while you play. The model only loads when you ask for an explanation, runs with low process priority and unloads itself after a few idle minutes. You can also switch the AI off completely with one click in the sidebar.'
       },
       {
         q: 'Which games are supported?',
