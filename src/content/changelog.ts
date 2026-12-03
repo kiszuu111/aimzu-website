@@ -33,6 +33,52 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.2.0',
+    status: 'released',
+    date: '2026-12-03',
+    text: {
+      en: {
+        title: 'Smarter analysis, smarter training',
+        added: [
+          'Daily training: swap a scenario, streak shield (one missed day per week is forgiven), a 10-minute warm-up before ranked as a KovaaK’s playlist and a break hint when your scores drop.',
+          'Stats: trend of your last 10 matches, compare two matches side by side and your personal tilt profile with stop rules.',
+          'Rounds: your impact on the round, entry success and clutches.',
+          'Match analysis: your top 3 mistakes of the match with a jump to the round.',
+          'Agents: how you develop on each agent over time.',
+          'Rank & RR: rank goal planner – an estimate from your real matches, clearly labelled.'
+        ],
+        improved: ['Card subtitles wrap instead of being cut off; all new texts in English, German and French.'],
+        fixed: ['A few texts (play patterns, KovaaK’s folder messages) stayed German in English/French.']
+      },
+      de: {
+        title: 'Klügere Analyse, klügeres Training',
+        added: [
+          'Tagestraining: Szenario tauschen, Streak-Schutz (ein verpasster Tag pro Woche zählt nicht), 10-Minuten-Warm-up vor Ranked als KovaaK’s-Playlist und Pausenhinweis, wenn deine Scores fallen.',
+          'Stats: Trend deiner letzten 10 Matches, zwei Matches nebeneinander vergleichen und dein persönliches Tilt-Profil mit Stopp-Regeln.',
+          'Runden: dein Einfluss auf die Runde, Entry-Quote und Clutches.',
+          'Match-Analyse: deine Top-3-Fehler im Match mit Sprung zur Runde.',
+          'Agents: wie du dich auf jedem Agent über die Zeit entwickelst.',
+          'Rank & RR: Rank-Ziel-Planer – eine Schätzung aus deinen echten Matches, klar gekennzeichnet.'
+        ],
+        improved: ['Karten-Untertitel brechen um statt abgeschnitten zu werden; alle neuen Texte auf Deutsch, Englisch und Französisch.'],
+        fixed: ['Einige Texte (Spielverhalten, KovaaK’s-Ordnermeldungen) blieben in Englisch/Französisch deutsch.']
+      },
+      fr: {
+        title: 'Analyse plus fine, entraînement plus malin',
+        added: [
+          'Entraînement du jour : échanger un scénario, protection de série (un jour manqué par semaine est pardonné), échauffement de 10 minutes avant le classé en playlist KovaaK’s et conseil de pause quand tes scores baissent.',
+          'Stats : tendance de tes 10 derniers matchs, comparaison de deux matchs côte à côte et ton profil de tilt personnel avec règles d’arrêt.',
+          'Manches : ton influence sur la manche, réussite en entry et clutchs.',
+          'Analyse de match : tes 3 principales erreurs du match avec saut vers la manche.',
+          'Agents : ta progression sur chaque agent au fil du temps.',
+          'Rang & RR : planificateur d’objectif de rang – une estimation à partir de tes vrais matchs, clairement indiquée.'
+        ],
+        improved: ['Les sous-titres des cartes passent à la ligne au lieu d’être coupés ; tous les nouveaux textes en anglais, allemand et français.'],
+        fixed: ['Quelques textes (habitudes de jeu, messages du dossier KovaaK’s) restaient en allemand en anglais/français.']
+      }
+    }
+  },
+  {
     version: '2.1.2',
     status: 'released',
     date: '2026-12-03',
