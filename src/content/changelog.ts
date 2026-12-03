@@ -33,6 +33,46 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.3.0',
+    status: 'released',
+    date: '2026-12-03',
+    text: {
+      en: {
+        title: 'Faster, more comfortable, more yours',
+        added: [
+          'Command palette (Ctrl+K): find pages, actions, scenarios and matches instantly.',
+          'Customize home: show or hide tiles and change their order.',
+          'Rank-up and record celebrations, 4 new accent colours and a compact mode for small screens (e.g. 1366×768).',
+          'Tray icon, a daily training reminder at your chosen time and a notification after every match.'
+        ],
+        improved: ['Updates install automatically when you quit.', 'Faster start, loading placeholders instead of spinners, better keyboard navigation (Alt+← back, Ctrl+, settings).'],
+        fixed: []
+      },
+      de: {
+        title: 'Schneller, bequemer, mehr deins',
+        added: [
+          'Befehlspalette (Strg+K): Seiten, Aktionen, Szenarien und Matches sofort finden.',
+          'Startseite anpassen: Kacheln ein- oder ausblenden und die Reihenfolge ändern.',
+          'Rank-Up- und Rekord-Feier, 4 neue Akzentfarben und ein Kompaktmodus für kleine Bildschirme (z. B. 1366×768).',
+          'Tray-Symbol, tägliche Trainings-Erinnerung zur Wunschzeit und Benachrichtigung nach jedem Match.'
+        ],
+        improved: ['Updates werden beim Beenden automatisch installiert.', 'Schnellerer Start, Lade-Platzhalter statt Ladekreisel, bessere Tastaturbedienung (Alt+← zurück, Strg+, Einstellungen).'],
+        fixed: []
+      },
+      fr: {
+        title: 'Plus rapide, plus confortable, plus à toi',
+        added: [
+          'Palette de commandes (Ctrl+K) : trouve pages, actions, scénarios et matchs instantanément.',
+          'Accueil personnalisable : affiche ou masque les tuiles et change leur ordre.',
+          'Célébration des rank-ups et records, 4 nouvelles couleurs d’accent et un mode compact pour petits écrans (p. ex. 1366×768).',
+          'Icône dans la zone de notification, rappel d’entraînement quotidien à l’heure choisie et notification après chaque match.'
+        ],
+        improved: ['Les mises à jour s’installent automatiquement à la fermeture.', 'Démarrage plus rapide, espaces réservés pendant le chargement, meilleure navigation au clavier (Alt+← retour, Ctrl+, paramètres).'],
+        fixed: []
+      }
+    }
+  },
+  {
     version: '2.2.0',
     status: 'released',
     date: '2026-12-03',
