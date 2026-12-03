@@ -33,6 +33,31 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.1.2',
+    status: 'released',
+    date: '2026-12-03',
+    text: {
+      en: {
+        title: 'Everything in your language',
+        added: [],
+        improved: ['After switching the language, the daily training plan now shows its reasons and goals in the new language too.'],
+        fixed: ['Long scenario names on the Agents page no longer break letter by letter.', 'Player counter uses the singular for one player.']
+      },
+      de: {
+        title: 'Alles in deiner Sprache',
+        added: [],
+        improved: ['Nach einem Sprachwechsel zeigt der Tagesplan Begründungen und Ziele jetzt auch in der neuen Sprache.'],
+        fixed: ['Lange Szenario-Namen auf der Agents-Seite brechen nicht mehr buchstabenweise um.', 'Die Spielerzahl steht bei einem Spieler im Singular.']
+      },
+      fr: {
+        title: 'Tout dans ta langue',
+        added: [],
+        improved: ['Après un changement de langue, le plan du jour affiche désormais aussi ses raisons et objectifs dans la nouvelle langue.'],
+        fixed: ['Les noms de scénarios longs sur la page Agents ne se coupent plus lettre par lettre.', 'Le compteur de joueurs utilise le singulier pour un seul joueur.']
+      }
+    }
+  },
+  {
     version: '2.1.1',
     status: 'released',
     date: '2026-12-03',
