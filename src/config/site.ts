@@ -18,7 +18,7 @@ export const site = {
   name: 'AIMZU',
 
   /** Discord invite link (https://discord.gg/…). null = shown as "coming soon". */
-  discordInvite: null as string | null,
+  discordInvite: 'https://discord.gg/ER9WSdBwdZ' as string | null,
 
   /** Public GitHub repository, e.g. { owner: 'your-name', repo: 'aimzu' }. null = GitHub link hidden. */
   github: { owner: 'kiszuu111', repo: 'aimzu-website' } as { owner: string; repo: string } | null,
