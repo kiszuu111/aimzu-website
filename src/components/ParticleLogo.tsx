@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { LOGO_HEIGHT, LOGO_POLYGONS, LOGO_WIDTH } from '../lib/logo';
 import { StaticHeroLogo } from './LogoMark';
+import { t } from '../content';
 
 function sampleLogo(target: number): { points: Float32Array; width: number; height: number } {
   const pad = 20;
@@ -270,7 +271,7 @@ export default function ParticleLogo({ height }: { height: number }) {
   if (mode === 'static') return <StaticHeroLogo height={height} />;
   // The logo forms from the spheres – the canvas fades in with the first rendered frame
   return (
-    <div className="relative w-full" style={{ height }} role="img" aria-label="AIMZU logo">
+    <div className="relative w-full" style={{ height }} role="img" aria-label={t.meta.logoLabel}>
       <div ref={hostRef} className={`absolute inset-0 transition-opacity duration-500 ${ready ? 'opacity-100' : 'opacity-0'}`} />
     </div>
   );

@@ -58,19 +58,20 @@ export function Nav({ base = '' }: { base?: string }) {
 
   return (
     <header className={cx('fixed inset-x-0 top-0 z-50 transition-all duration-500', scrolled || open ? 'border-b border-line bg-bg/75 backdrop-blur-xl' : 'border-b border-transparent')}>
-      <nav className="container-x flex h-[72px] items-center justify-between gap-6" aria-label="Main">
-        <a href={`${base}#home`} className="shrink-0" aria-label="AIMZU – Home">
+      <nav className="container-x flex h-[72px] items-center justify-between gap-6" aria-label={t.meta.navLabel}>
+        <a href={`${base}#home`} className="shrink-0" aria-label={t.meta.homeLabel}>
           <Wordmark />
         </a>
 
-        <ul className="hidden items-center gap-1 rounded-full border border-line bg-white/[0.02] p-1 lg:flex">
+        {/* Menüpunkte erst ab xl: auf DE/FR sind sie deutlich länger als auf EN – darunter Menü-Knopf */}
+        <ul className="hidden items-center gap-1 rounded-full border border-line bg-white/[0.02] p-1 xl:flex">
           {links.map((l) => (
             <li key={l.id}>
               <a
                 href={`${base}#${l.id}`}
                 aria-current={!base && active === l.id ? 'true' : undefined}
                 className={cx(
-                  'relative block rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-300',
+                  'relative block rounded-full px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors duration-300 xl:px-4',
                   !base && active === l.id ? 'text-text' : 'text-muted hover:text-text'
                 )}
               >
@@ -84,11 +85,11 @@ export function Nav({ base = '' }: { base?: string }) {
         <div className="hidden items-center gap-2 lg:flex">
           <LangSelect />
           {discord ? (
-            <Button href={discord} variant="ghost" icon={<DiscordIcon className="h-4 w-4" />}>
+            <Button href={discord} variant="ghost" className="xl:hidden 2xl:inline-flex" icon={<DiscordIcon className="h-4 w-4" />}>
               {t.nav.discord}
             </Button>
           ) : (
-            <span className="inline-flex h-10 items-center gap-2 px-3 text-sm font-medium text-faint" title={t.nav.soon}>
+            <span className="inline-flex h-10 items-center gap-2 px-3 text-sm font-medium text-faint xl:hidden 2xl:inline-flex" title={t.nav.soon}>
               <DiscordIcon className="h-4 w-4" /> {t.nav.discord}
               <span className="rounded-full border border-line px-2 py-0.5 text-[10px] uppercase tracking-wider">{t.nav.soon}</span>
             </span>
@@ -99,7 +100,7 @@ export function Nav({ base = '' }: { base?: string }) {
         </div>
 
         <button
-          className="grid h-10 w-10 place-items-center rounded-full border border-line text-text lg:hidden"
+          className="grid h-10 w-10 place-items-center rounded-full border border-line text-text xl:hidden"
           aria-label={open ? t.nav.close : t.nav.menu}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -117,7 +118,7 @@ export function Nav({ base = '' }: { base?: string }) {
             animate={{ opacity: 1, height: '100dvh' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-t border-line bg-bg/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-t border-line bg-bg/95 backdrop-blur-xl xl:hidden"
           >
             <div className="container-x pt-4">
               <LangSelect />

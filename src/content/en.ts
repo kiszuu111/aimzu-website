@@ -2,7 +2,14 @@
 
 export const en = {
   meta: {
-    skip: 'Skip to content'
+    skip: 'Skip to content',
+    title: 'AIMZU – Train smarter. Play better.',
+    privacyTitle: 'Privacy – AIMZU',
+    heroAlt: 'AIMZU home dashboard showing rank, win rate, K/D, ACS and a weekly comparison',
+    navLabel: 'Main',
+    footerLabel: 'Footer',
+    homeLabel: 'AIMZU – Home',
+    logoLabel: 'AIMZU logo'
   },
   nav: {
     home: 'Home',
@@ -163,6 +170,7 @@ export const en = {
       tier: { small: 'Small', medium: 'Medium', large: 'Large' } as Record<string, string>,
       fit: { gpu: 'Runs on GPU', partial: 'GPU + RAM', cpu: 'CPU only · slow', no: 'Not enough memory' },
       note: 'Estimate based on typical memory sizes. The graphics card is read by your browser on this device only – nothing is sent anywhere.',
+      active: (n: string) => `${n} active`,
       runtime: (name: string, version: string, license: string) =>
         `Runs with ${name} ${version} (${license}) and Qwen models (Apache 2.0). Downloads are pinned to fixed versions and checked with SHA-256.`
     }
@@ -382,6 +390,8 @@ export const en = {
     copyright: '© 2026 AIMZU. All rights reserved.',
     riot:
       "AIMZU isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.",
+    /** translation of the Riot notice; null for English (the original wording above is required) */
+    riotTranslation: null as string | null,
     kovaaks: "KovaaK's is a trademark of its respective owner. AIMZU is an independent project and is not affiliated with KovaaK's."
   }
 };

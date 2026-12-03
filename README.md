@@ -6,8 +6,8 @@ Static site, free hosting on **Cloudflare Pages** (`*.pages.dev`), source on **G
 ```
 website/
 ├─ index.html, privacy.html      pages (SEO + Open Graph meta tags)
-├─ public/                       favicon, icons, og-image.png, screens/*.webp, _headers (security headers)
-├─ assets-src/screens-raw/       raw 2880×1800 app screenshots (not committed, see .gitignore)
+├─ public/                       favicon, icons, og-image.png, screens/<lang>/*.webp, _headers (security headers)
+├─ assets-src/screens-raw/       raw 2880×1800 app screenshots per language: en/, de/, fr/ (not committed, see .gitignore)
 ├─ scripts/build-images.mjs      generates icons, og-image and WebP screenshots
 └─ src/
    ├─ config/site.ts             ← links (Discord, GitHub) and release settings – edit here

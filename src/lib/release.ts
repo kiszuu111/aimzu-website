@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
 import { site, type PinnedRelease } from '../config/site';
+import { lang, type Lang } from '../content';
+
+const DATE_LOCALE: Record<Lang, string> = { en: 'en-US', de: 'de-DE', fr: 'fr-FR' };
 
 export type ReleaseState = { status: 'loading' } | { status: 'none' } | { status: 'available'; release: PinnedRelease };
 
@@ -44,5 +47,5 @@ export function useRelease(): ReleaseState {
 export const formatSize = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 export const formatDate = (iso: string) => {
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? '—' : d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  return Number.isNaN(d.getTime()) ? '—' : d.toLocaleDateString(DATE_LOCALE[lang], { year: 'numeric', month: 'long', day: 'numeric' });
 };

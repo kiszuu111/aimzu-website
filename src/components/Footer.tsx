@@ -15,7 +15,7 @@ export function Footer({ base = '' }: { base?: string }) {
     { href: `${import.meta.env.BASE_URL}privacy`, label: t.footer.privacy }
   ];
   return (
-    <footer className="relative border-t border-line bg-bg pt-16 pb-10" aria-label="Footer">
+    <footer className="relative border-t border-line bg-bg pt-16 pb-10" aria-label={t.meta.footerLabel}>
       <div className="container-x">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -91,7 +91,10 @@ export function Footer({ base = '' }: { base?: string }) {
         <div className="hairline mt-14" />
         <div className="mt-8 flex flex-col gap-4 text-xs leading-relaxed text-faint">
           <p className="text-muted">{t.footer.copyright}</p>
-          <p className="max-w-4xl">{t.footer.riot}</p>
+          <p className="max-w-4xl">
+            <span lang="en">{t.footer.riot}</span>
+            {t.footer.riotTranslation && <span className="mt-1 block">{t.footer.riotTranslation}</span>}
+          </p>
           <p className="max-w-4xl">{t.footer.kovaaks}</p>
         </div>
       </div>

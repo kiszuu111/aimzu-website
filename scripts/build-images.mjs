@@ -62,22 +62,28 @@ for (const [file, size, opts] of [
 console.log('icons ✓');
 
 // ───────────── Screenshots → WebP ─────────────
-const raws = existsSync(RAW) ? readdirSync(RAW).filter((f) => f.endsWith('.png')) : [];
-for (const f of raws) {
-  const name = basename(f, '.png');
-  for (const w of [1600, 960]) {
-    await sharp(join(RAW, f)).resize({ width: w }).webp({ quality: 84, effort: 6, smartSubsample: true }).toFile(join(SCREENS, `${name}-${w}.webp`));
+// Ein Unterordner je Website-Sprache (en/de/fr) – die App wird in derselben Sprache gezeigt wie die Seite.
+let shots = 0;
+for (const lng of existsSync(RAW) ? readdirSync(RAW).filter((d) => /^[a-z]{2}$/.test(d)) : []) {
+  const out = join(SCREENS, lng);
+  mkdirSync(out, { recursive: true });
+  for (const f of readdirSync(join(RAW, lng)).filter((x) => x.endsWith('.png'))) {
+    const name = basename(f, '.png');
+    for (const w of [1600, 960]) {
+      await sharp(join(RAW, lng, f)).resize({ width: w }).webp({ quality: 84, effort: 6, smartSubsample: true }).toFile(join(out, `${name}-${w}.webp`));
+    }
+    shots++;
   }
 }
-console.log(`screens ✓ (${raws.length})`);
+console.log(`screens ✓ (${shots})`);
 
 // ───────────── Open Graph image 1200×630 ─────────────
 const W = 1200;
 const H = 630;
 const shotW = 700;
 const shotH = Math.round(shotW * (1800 / 2880));
-const shot = existsSync(join(RAW, 'home.png'))
-  ? await sharp(join(RAW, 'home.png'))
+const shot = existsSync(join(RAW, 'en', 'home.png'))
+  ? await sharp(join(RAW, 'en', 'home.png'))
       .resize({ width: shotW })
       .composite([{ input: Buffer.from(`<svg width="${shotW}" height="${shotH}"><rect width="${shotW}" height="${shotH}" rx="14" fill="#fff"/></svg>`), blend: 'dest-in' }])
       .png()

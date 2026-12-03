@@ -179,7 +179,7 @@ function ModelFinder() {
                       </div>
                       <div className="mt-0.5 flex items-center gap-1.5 text-xs text-faint">
                         <HardDriveDownload className="h-3.5 w-3.5" />
-                        {gib(m.sizeBytes).toFixed(1)} GB · {m.params} · {m.license}
+                        {gib(m.sizeBytes).toFixed(1)} GB · {m.params}{m.activeParams ? ` · ${f.active(m.activeParams)}` : ''} · {m.license}
                       </div>
                     </div>
                     <span className={cx('rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider', FIT_STYLE[fit])}>{f.fit[fit]}</span>

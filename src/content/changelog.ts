@@ -1,4 +1,4 @@
-// Changelog entries – newest first.
+// Changelog entries – newest first, every text in English, German and French (the page shows the selected language).
 // To add an update: copy the template below, fill it in and put it at the top of the list.
 // Only list versions that are actually published (status "released") with their real date.
 //
@@ -6,11 +6,21 @@
 //     version: '1.7.0',
 //     status: 'released',
 //     date: '2027-02-01',
-//     title: 'Short headline',
-//     added: ['…'],
-//     improved: ['…'],
-//     fixed: ['…']
+//     text: {
+//       en: { title: 'Short headline', added: ['…'], improved: ['…'], fixed: [] },
+//       de: { title: 'Kurze Überschrift', added: ['…'], improved: ['…'], fixed: [] },
+//       fr: { title: 'Titre court', added: ['…'], improved: ['…'], fixed: [] }
+//     }
 //   },
+
+import type { Lang } from './index';
+
+export interface ChangelogText {
+  title: string;
+  added: string[];
+  improved: string[];
+  fixed: string[];
+}
 
 export interface ChangelogEntry {
   version: string;
@@ -18,10 +28,7 @@ export interface ChangelogEntry {
   status: 'released' | 'upcoming';
   /** ISO date – required for released versions, null for upcoming ones */
   date: string | null;
-  title: string;
-  added: string[];
-  improved: string[];
-  fixed: string[];
+  text: Record<Lang, ChangelogText>;
 }
 
 export const changelog: ChangelogEntry[] = [
@@ -29,84 +36,235 @@ export const changelog: ChangelogEntry[] = [
     version: '2.1.1',
     status: 'released',
     date: '2026-12-03',
-    title: 'Sign in with Discord or e-mail',
-    added: [
-      'Free online account on first start: sign in with Discord or e-mail (replaces the local password login).',
-      'Stays signed in without internet – the app keeps working offline and reconnects later.'
-    ],
-    improved: [
-      'Your existing local data is kept and synced automatically after signing in.',
-      'Online and total player counters now include every installation.'
-    ],
-    fixed: []
+    text: {
+      en: {
+        title: 'Sign in with Discord or e-mail',
+        added: [
+          'Free online account on first start: sign in with Discord or e-mail (replaces the local password login).',
+          'Stays signed in without internet – the app keeps working offline and reconnects later.'
+        ],
+        improved: ['Your existing local data is kept and synced automatically after signing in.', 'Online and total player counters now include every installation.'],
+        fixed: []
+      },
+      de: {
+        title: 'Anmeldung mit Discord oder E-Mail',
+        added: [
+          'Kostenloses Online-Konto beim ersten Start: Anmeldung mit Discord oder E-Mail (ersetzt das lokale Passwort-Konto).',
+          'Ohne Internet bleibst du angemeldet – die App funktioniert offline weiter und verbindet sich später neu.'
+        ],
+        improved: ['Deine vorhandenen lokalen Daten bleiben erhalten und werden nach der Anmeldung automatisch synchronisiert.', 'Online-Anzeige und Gesamtzahl der Spieler zählen jetzt jede Installation.'],
+        fixed: []
+      },
+      fr: {
+        title: 'Connexion avec Discord ou par e-mail',
+        added: [
+          'Compte en ligne gratuit au premier démarrage : connexion avec Discord ou par e-mail (remplace le compte local avec mot de passe).',
+          'Tu restes connecté sans internet – l’application continue de fonctionner hors ligne et se reconnecte plus tard.'
+        ],
+        improved: ['Tes données locales existantes sont conservées et synchronisées automatiquement après la connexion.', 'Le compteur en ligne et le nombre total de joueurs incluent désormais chaque installation.'],
+        fixed: []
+      }
+    }
   },
   {
     version: '2.1.0',
     status: 'released',
     date: '2026-12-03',
-    title: 'Setup assistant, demo mode, live AI answers and agent pool',
-    added: [
-      'Setup assistant on first start: language, Valorant, KovaaK’s folder, local AI and training level – every step optional.',
-      'Demo mode: explore AIMZU with clearly marked sample data; it is replaced automatically as soon as your own data arrives and is never synced.',
-      'Share cards in portrait 9:16 (1080×1920) for TikTok and stories.',
-      'Save today’s training plan as a KovaaK’s playlist – all scenarios with the right number of runs.',
-      '“Explain this page” for Stats, Rank & RR and Agents – your local AI coach explains the numbers in simple words, every statement checked.',
-      'Agent pool planner: three agents with different roles plus a backup for the fourth, based on your own matches.'
-    ],
-    improved: [
-      'Training level adapts: AIMZU suggests moving up or down based on completed days and your score trend.',
-      'AI answers now appear word by word while they are written; the checked version replaces the preview.'
-    ],
-    fixed: []
+    text: {
+      en: {
+        title: 'Setup assistant, demo mode, live AI answers and agent pool',
+        added: [
+          'Setup assistant on first start: language, Valorant, KovaaK’s folder, local AI and training level – every step optional.',
+          'Demo mode: explore AIMZU with clearly marked sample data; it is replaced automatically as soon as your own data arrives and is never synced.',
+          'Share cards in portrait 9:16 (1080×1920) for TikTok and stories.',
+          'Save today’s training plan as a KovaaK’s playlist – all scenarios with the right number of runs.',
+          '“Explain this page” for Stats, Rank & RR and Agents – your local AI coach explains the numbers in simple words, every statement checked.',
+          'Agent pool planner: three agents with different roles plus a backup for the fourth, based on your own matches.'
+        ],
+        improved: [
+          'Training level adapts: AIMZU suggests moving up or down based on completed days and your score trend.',
+          'AI answers now appear word by word while they are written; the checked version replaces the preview.'
+        ],
+        fixed: []
+      },
+      de: {
+        title: 'Einrichtungs-Assistent, Demo-Modus, KI-Antworten live und Agent-Pool',
+        added: [
+          'Einrichtungs-Assistent beim ersten Start: Sprache, Valorant, KovaaK’s-Ordner, lokale KI und Trainingsstufe – jeder Schritt optional.',
+          'Demo-Modus: AIMZU mit klar gekennzeichneten Beispieldaten ausprobieren; sie werden automatisch ersetzt, sobald deine eigenen Daten da sind, und nie synchronisiert.',
+          'Share-Karten im Hochformat 9:16 (1080×1920) für TikTok und Storys.',
+          'Heutigen Trainingsplan als KovaaK’s-Playlist speichern – alle Szenarien mit der richtigen Anzahl Runs.',
+          '„Erklär mir diese Seite“ für Stats, Rank & RR und Agents – dein lokaler KI-Coach erklärt die Zahlen in einfachen Worten, jede Aussage geprüft.',
+          'Agent-Pool-Planer: drei Agents mit verschiedenen Rollen plus Ersatz für die vierte, auf Basis deiner eigenen Matches.'
+        ],
+        improved: [
+          'Die Trainingsstufe passt sich an: AIMZU schlägt anhand geschaffter Tage und deiner Score-Entwicklung vor, hoch- oder runterzugehen.',
+          'KI-Antworten erscheinen jetzt Wort für Wort, während sie geschrieben werden; die geprüfte Fassung ersetzt die Vorschau.'
+        ],
+        fixed: []
+      },
+      fr: {
+        title: 'Assistant de configuration, mode démo, réponses IA en direct et pool d’agents',
+        added: [
+          'Assistant de configuration au premier démarrage : langue, Valorant, dossier KovaaK’s, IA locale et niveau d’entraînement – chaque étape est facultative.',
+          'Mode démo : découvre AIMZU avec des données d’exemple clairement signalées ; elles sont remplacées automatiquement dès que tes propres données arrivent et ne sont jamais synchronisées.',
+          'Cartes de partage en portrait 9:16 (1080×1920) pour TikTok et les stories.',
+          'Enregistre le plan d’entraînement du jour comme playlist KovaaK’s – tous les scénarios avec le bon nombre de sessions.',
+          '« Explique-moi cette page » pour Stats, Rang & RR et Agents – ton coach IA local explique les chiffres simplement, chaque affirmation est vérifiée.',
+          'Planificateur de pool d’agents : trois agents de rôles différents plus un remplaçant pour le quatrième, basé sur tes propres matchs.'
+        ],
+        improved: [
+          'Le niveau d’entraînement s’adapte : AIMZU propose de monter ou de descendre selon les jours réussis et l’évolution de tes scores.',
+          'Les réponses de l’IA s’affichent désormais mot par mot pendant leur rédaction ; la version vérifiée remplace l’aperçu.'
+        ],
+        fixed: []
+      }
+    }
   },
   {
     version: '2.0.0',
     status: 'released',
     date: '2026-12-02',
-    title: 'Your own AI coach, daily training, agents and online features',
-    added: [
-      'Agents page: your best agents for ranked (from your own competitive matches, with RR balance), best pick per role and per map – plus matching KovaaK’s scenarios for every agent (Flicking, Tracking, Target Switching).',
-      'Daily training: a new KovaaK’s plan every day in four levels (Beginner, Intermediate, Advanced, Master) – ticked off automatically from your runs, with a daily streak.',
-      'Ask your coach: questions about your whole profile with clickable suggestions, plus a 7-day plan at the push of a button and an automatic match summary after every game.',
-      'Achievements and levels: 22 achievements and XP calculated from your real data; friends leaderboard via friend code.',
-      'Monthly recap and share cards for TikTok, Instagram and Discord.',
-      'Discord status (“Playing AIMZU” with streak, rank and level).',
-      'Sensitivity calculator (eDPI, cm/360, check against your KovaaK’s sensitivity), rank forecast and a live session coach that suggests breaks.',
-      'Optional free online account (e-mail or Discord): sync between PCs, online counter, export and deletion at any time.',
-      'Automatic updates: new versions download in the background and install on the next start.',
-      'Local AI coach: explains every round (what happened, what to do better, what to watch next time) – directly in the match analysis.',
-      'Match summary: a short verdict, the three most important points and one measurable focus for your next match.',
-      'Follow-up questions per round in a chat, with suggested questions and saved history.',
-      'Honest labels on every statement (Confirmed, Strong estimate, Guess, Insufficient data) plus an automatic check that downgrades claims the data does not support.',
-      'Three model sizes (Qwen3.5 4B, Qwen3.5 9B, Qwen3.6 35B-A3B; Apache 2.0) with llama.cpp – hardware detection with a recommendation for your graphics card, resumable downloads verified by SHA-256.',
-      'Game mode: the AI unloads the moment Valorant starts and pauses downloads – no impact on FPS or ping. On/off switch in the sidebar.',
-      'New round-analysis engine: buy phase, first blood, trades, decisive moment, enemy buy and site forecasts with hit rate, match patterns.'
-    ],
-    improved: [
-      'Simpler navigation and no more manual input: rank, RR and matches arrive automatically, weapons and play patterns are tabs in Stats.',
-      'The whole app is available in English, German and French – the website too.',
-      'The optional Claude analysis is now only shown once it is set up – the local AI is the default.',
-      'App messages follow the selected language.'
-    ],
-    fixed: []
+    text: {
+      en: {
+        title: 'Your own AI coach, daily training, agents and online features',
+        added: [
+          'Agents page: your best agents for ranked (from your own competitive matches, with RR balance), best pick per role and per map – plus matching KovaaK’s scenarios for every agent (Flicking, Tracking, Target Switching).',
+          'Daily training: a new KovaaK’s plan every day in four levels (Beginner, Intermediate, Advanced, Master) – ticked off automatically from your runs, with a daily streak.',
+          'Ask your coach: questions about your whole profile with clickable suggestions, plus a 7-day plan at the push of a button and an automatic match summary after every game.',
+          'Achievements and levels: 22 achievements and XP calculated from your real data; friends leaderboard via friend code.',
+          'Monthly recap and share cards for TikTok, Instagram and Discord.',
+          'Discord status (“Playing AIMZU” with streak, rank and level).',
+          'Sensitivity calculator (eDPI, cm/360, check against your KovaaK’s sensitivity), rank forecast and a live session coach that suggests breaks.',
+          'Optional free online account (e-mail or Discord): sync between PCs, online counter, export and deletion at any time.',
+          'Automatic updates: new versions download in the background and install with one click.',
+          'Local AI coach: explains every round (what happened, what to do better, what to watch next time) – directly in the match analysis.',
+          'Match summary: a short verdict, the three most important points and one measurable focus for your next match.',
+          'Follow-up questions per round in a chat, with suggested questions and saved history.',
+          'Honest labels on every statement (Confirmed, Strong estimate, Guess, Insufficient data) plus an automatic check that downgrades claims the data does not support.',
+          'Three model sizes (Qwen3.5 4B, Qwen3.5 9B, Qwen3.6 35B-A3B; Apache 2.0) with llama.cpp – hardware detection with a recommendation for your graphics card, resumable downloads verified by SHA-256.',
+          'Game mode: the AI unloads the moment Valorant starts and pauses downloads – no impact on FPS or ping. On/off switch in the sidebar.',
+          'New round-analysis engine: buy phase, first blood, trades, decisive moment, enemy buy and site forecasts with hit rate, match patterns.'
+        ],
+        improved: [
+          'Simpler navigation and no more manual input: rank, RR and matches arrive automatically, weapons and play patterns are tabs in Stats.',
+          'The whole app is available in English, German and French – the website too.',
+          'The optional Claude analysis is now only shown once it is set up – the local AI is the default.',
+          'App messages follow the selected language.'
+        ],
+        fixed: []
+      },
+      de: {
+        title: 'Dein eigener KI-Coach, Tagestraining, Agents und Online-Funktionen',
+        added: [
+          'Agents-Seite: deine besten Agents für Ranked (aus deinen eigenen Competitive-Matches, mit RR-Bilanz), beste Wahl je Rolle und je Map – plus passende KovaaK’s-Szenarien für jeden Agent (Flicking, Tracking, Target Switching).',
+          'Tagestraining: jeden Tag ein neuer KovaaK’s-Plan in vier Stufen (Beginner, Intermediate, Advanced, Master) – automatisch abgehakt anhand deiner Runs, mit Tages-Streak.',
+          'Frag deinen Coach: Fragen zu deinem ganzen Profil mit anklickbaren Vorschlägen, dazu ein 7-Tage-Plan auf Knopfdruck und eine automatische Match-Zusammenfassung nach jedem Spiel.',
+          'Erfolge und Level: 22 Erfolge und XP, berechnet aus deinen echten Daten; Freundes-Rangliste per Freundescode.',
+          'Monatsrückblick und Share-Karten für TikTok, Instagram und Discord.',
+          'Discord-Status („Spielt AIMZU“ mit Streak, Rank und Level).',
+          'Sensi-Rechner (eDPI, cm/360, Abgleich mit deiner KovaaK’s-Sensitivity), Rank-Prognose und ein Live-Session-Coach, der Pausen vorschlägt.',
+          'Optionales kostenloses Online-Konto (E-Mail oder Discord): Sync zwischen PCs, Online-Anzeige, Export und Löschen jederzeit.',
+          'Automatische Updates: neue Versionen laden im Hintergrund und werden mit einem Klick installiert.',
+          'Lokaler KI-Coach: erklärt jede Runde (was passiert ist, was du besser machen kannst, worauf du nächstes Mal achtest) – direkt in der Match-Analyse.',
+          'Match-Zusammenfassung: ein kurzes Fazit, die drei wichtigsten Punkte und ein messbarer Fokus für dein nächstes Match.',
+          'Rückfragen pro Runde im Chat, mit Fragevorschlägen und gespeichertem Verlauf.',
+          'Ehrliche Kennzeichnung jeder Aussage (Bestätigt, Starke Einschätzung, Vermutung, Zu wenig Daten) plus automatische Prüfung, die Aussagen ohne Datenbasis herabstuft.',
+          'Drei Modellgrößen (Qwen3.5 4B, Qwen3.5 9B, Qwen3.6 35B-A3B; Apache 2.0) mit llama.cpp – Hardware-Erkennung mit Empfehlung für deine Grafikkarte, fortsetzbare Downloads mit SHA-256-Prüfung.',
+          'Spielmodus: Die KI wird entladen, sobald Valorant startet, und Downloads pausieren – kein Einfluss auf FPS oder Ping. Ein/Aus-Schalter in der Seitenleiste.',
+          'Neue Rundenanalyse: Kaufphase, First Blood, Trades, entscheidender Moment, gegnerischer Kauf und Site-Prognosen mit Trefferquote, Match-Muster.'
+        ],
+        improved: [
+          'Einfachere Navigation und keine manuelle Eingabe mehr: Rank, RR und Matches kommen automatisch, Waffen und Spielverhalten sind Tabs in Stats.',
+          'Die ganze App gibt es auf Englisch, Deutsch und Französisch – die Website auch.',
+          'Die optionale Claude-Analyse erscheint nur noch, wenn sie eingerichtet ist – Standard ist die lokale KI.',
+          'App-Meldungen folgen der gewählten Sprache.'
+        ],
+        fixed: []
+      },
+      fr: {
+        title: 'Ton propre coach IA, entraînement du jour, agents et fonctions en ligne',
+        added: [
+          'Page Agents : tes meilleurs agents pour le classé (d’après tes propres matchs compétitifs, avec bilan RR), meilleur choix par rôle et par carte – plus des scénarios KovaaK’s adaptés à chaque agent (Flicking, Tracking, Target Switching).',
+          'Entraînement du jour : un nouveau plan KovaaK’s chaque jour sur quatre niveaux (Débutant, Intermédiaire, Avancé, Maître) – coché automatiquement d’après tes sessions, avec une série quotidienne.',
+          'Demande à ton coach : des questions sur tout ton profil avec des suggestions cliquables, un plan sur 7 jours en un clic et un résumé de match automatique après chaque partie.',
+          'Succès et niveaux : 22 succès et de l’XP calculés à partir de tes vraies données ; classement entre amis via code ami.',
+          'Bilan mensuel et cartes de partage pour TikTok, Instagram et Discord.',
+          'Statut Discord (« Joue à AIMZU » avec série, rang et niveau).',
+          'Calculateur de sensibilité (eDPI, cm/360, comparaison avec ta sensibilité KovaaK’s), prévision de rang et coach de session en direct qui propose des pauses.',
+          'Compte en ligne gratuit et facultatif (e-mail ou Discord) : synchronisation entre PC, compteur en ligne, export et suppression à tout moment.',
+          'Mises à jour automatiques : les nouvelles versions se téléchargent en arrière-plan et s’installent en un clic.',
+          'Coach IA local : explique chaque manche (ce qui s’est passé, ce que tu peux améliorer, à quoi faire attention la prochaine fois) – directement dans l’analyse de match.',
+          'Résumé de match : un verdict court, les trois points les plus importants et un objectif mesurable pour ton prochain match.',
+          'Questions de suivi par manche dans un chat, avec questions suggérées et historique enregistré.',
+          'Étiquettes honnêtes sur chaque affirmation (Confirmé, Estimation solide, Supposition, Données insuffisantes) plus une vérification automatique qui rétrograde ce que les données ne justifient pas.',
+          'Trois tailles de modèle (Qwen3.5 4B, Qwen3.5 9B, Qwen3.6 35B-A3B ; Apache 2.0) avec llama.cpp – détection du matériel avec recommandation pour ta carte graphique, téléchargements reprenables vérifiés par SHA-256.',
+          'Mode jeu : l’IA se décharge dès que Valorant démarre et met les téléchargements en pause – aucun impact sur les FPS ou le ping. Interrupteur dans la barre latérale.',
+          'Nouveau moteur d’analyse des manches : phase d’achat, first blood, trades, moment décisif, achat adverse et prévisions de site avec taux de réussite, tendances de match.'
+        ],
+        improved: [
+          'Navigation simplifiée et plus aucune saisie manuelle : rang, RR et matchs arrivent automatiquement, armes et habitudes de jeu sont des onglets dans Stats.',
+          'Toute l’application est disponible en anglais, allemand et français – le site aussi.',
+          'L’analyse Claude facultative n’apparaît plus qu’une fois configurée – l’IA locale est l’option par défaut.',
+          'Les messages de l’application suivent la langue choisie.'
+        ],
+        fixed: []
+      }
+    }
   },
   {
     version: '1.6.0',
     status: 'released',
     date: '2026-12-01',
-    title: 'First public release',
-    added: [
-      'Valorant statistics: K/D, ACS, ADR, headshot %, KAST, opening duels, clutches, multi-kills, agent and map analysis, rounds by side and buy type, weapons and teammates.',
-      'Automatic Valorant match sync via your Riot ID and a free HenrikDev API key – or manual entry and CSV import.',
-      'RR tracking with rank progression chart, RR per match, rank-up/-down detection and break-even win rate.',
-      'Match analysis: replay each round on the official minimap with player positions from real kill, plant and defuse snapshots, round hints and a death heatmap per map.',
-      "KovaaK's analytics: automatic detection of new runs, playlist codes, daily candlestick charts, personal records and milestones.",
-      'Training plan with KovaaK’s scenarios matched to your Valorant weaknesses.',
-      'Warm-up routines with timed steps, goals, a rule-based local coach and to-do list.',
-      'Optional AI analysis (Anthropic Claude, your own API key) – only after explicit consent, with a preview before anything is sent.',
-      'Local account with password, optional auto-login, local backups.'
-    ],
-    improved: [],
-    fixed: []
+    text: {
+      en: {
+        title: 'First public release',
+        added: [
+          'Valorant statistics: K/D, ACS, ADR, headshot %, KAST, opening duels, clutches, multi-kills, agent and map analysis, rounds by side and buy type, weapons and teammates.',
+          'Automatic Valorant match sync via your Riot ID and a free HenrikDev API key – or manual entry and CSV import.',
+          'RR tracking with rank progression chart, RR per match, rank-up/-down detection and break-even win rate.',
+          'Match analysis: replay each round on the official minimap with player positions from real kill, plant and defuse snapshots, round hints and a death heatmap per map.',
+          "KovaaK's analytics: automatic detection of new runs, playlist codes, daily candlestick charts, personal records and milestones.",
+          'Training plan with KovaaK’s scenarios matched to your Valorant weaknesses.',
+          'Warm-up routines with timed steps, goals, a rule-based local coach and to-do list.',
+          'Optional AI analysis (Anthropic Claude, your own API key) – only after explicit consent, with a preview before anything is sent.',
+          'Local account with password, optional auto-login, local backups.'
+        ],
+        improved: [],
+        fixed: []
+      },
+      de: {
+        title: 'Erste öffentliche Version',
+        added: [
+          'Valorant-Statistiken: K/D, ACS, ADR, Headshot-%, KAST, Eröffnungsduelle, Clutches, Multi-Kills, Agent- und Map-Analyse, Runden nach Seite und Kauftyp, Waffen und Mitspieler.',
+          'Automatischer Valorant-Match-Sync über deine Riot-ID und einen kostenlosen HenrikDev-API-Schlüssel – oder manuelle Eingabe und CSV-Import.',
+          'RR-Tracking mit Rank-Verlauf, RR pro Match, Erkennung von Auf- und Abstieg und Break-even-Winrate.',
+          'Match-Analyse: jede Runde auf der offiziellen Minimap nachspielen, mit Spielerpositionen aus echten Kill-, Plant- und Defuse-Momenten, Rundenhinweisen und einer Todes-Heatmap pro Map.',
+          "KovaaK's-Analyse: automatische Erkennung neuer Runs, Playlist-Codes, tägliche Candlestick-Charts, persönliche Rekorde und Meilensteine.",
+          'Trainingsplan mit KovaaK’s-Szenarien passend zu deinen Valorant-Schwächen.',
+          'Warm-up-Routinen mit getimten Schritten, Zielen, einem regelbasierten lokalen Coach und Aufgabenliste.',
+          'Optionale KI-Analyse (Anthropic Claude, eigener API-Schlüssel) – nur nach ausdrücklicher Zustimmung, mit Vorschau vor jedem Senden.',
+          'Lokales Konto mit Passwort, optionaler automatischer Anmeldung und lokalen Backups.'
+        ],
+        improved: [],
+        fixed: []
+      },
+      fr: {
+        title: 'Première version publique',
+        added: [
+          'Statistiques Valorant : K/D, ACS, ADR, % de headshots, KAST, duels d’ouverture, clutchs, multi-kills, analyse par agent et par carte, manches par camp et type d’achat, armes et coéquipiers.',
+          'Synchronisation automatique des matchs Valorant via ton Riot ID et une clé API HenrikDev gratuite – ou saisie manuelle et import CSV.',
+          'Suivi des RR avec courbe de progression du rang, RR par match, détection des montées/descentes et taux de victoire d’équilibre.',
+          'Analyse de match : rejoue chaque manche sur la minimap officielle avec les positions des joueurs issues des vrais kills, plants et désamorçages, des conseils par manche et une carte de chaleur des morts par carte.',
+          "Analyse KovaaK's : détection automatique des nouvelles sessions, codes de playlist, graphiques en chandeliers quotidiens, records personnels et paliers.",
+          'Plan d’entraînement avec des scénarios KovaaK’s adaptés à tes faiblesses sur Valorant.',
+          'Routines d’échauffement avec étapes chronométrées, objectifs, coach local basé sur des règles et liste de tâches.',
+          'Analyse IA facultative (Anthropic Claude, ta propre clé API) – uniquement avec ton accord explicite, avec aperçu avant tout envoi.',
+          'Compte local avec mot de passe, connexion automatique facultative, sauvegardes locales.'
+        ],
+        improved: [],
+        fixed: []
+      }
+    }
   }
 ];

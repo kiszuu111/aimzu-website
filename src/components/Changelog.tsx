@@ -1,4 +1,4 @@
-import { t } from '../content';
+import { lang, t } from '../content';
 import { changelog } from '../content/changelog';
 import { formatDate, useRelease } from '../lib/release';
 import { Reveal, SectionHeading, cx } from './ui';
@@ -32,7 +32,7 @@ export function Changelog() {
                       </time>
                     )}
                   </header>
-                  <h3 className="mt-3 text-lg font-semibold text-text">{e.title}</h3>
+                  <h3 className="mt-3 text-lg font-semibold text-text">{e.text[lang].title}</h3>
                   {(
                     [
                       ['added', t.changelog.added, 'text-cyan'],
@@ -40,11 +40,11 @@ export function Changelog() {
                       ['fixed', t.changelog.fixed, 'text-[#7ee0b5]']
                     ] as const
                   ).map(([k, label, color]) =>
-                    e[k].length ? (
+                    e.text[lang][k].length ? (
                       <div key={k} className="mt-5">
                         <div className={cx('text-[11px] font-semibold uppercase tracking-[0.18em]', color)}>{label}</div>
                         <ul className="mt-2.5 space-y-2">
-                          {e[k].map((line) => (
+                          {e.text[lang][k].map((line) => (
                             <li key={line} className="flex gap-3 text-[15px] leading-relaxed text-muted">
                               <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-faint" aria-hidden="true" />
                               {line}

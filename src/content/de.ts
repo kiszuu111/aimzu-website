@@ -2,7 +2,16 @@
 import type { Content } from './en';
 
 export const de: Content = {
-  meta: { skip: 'Zum Inhalt springen' },
+  meta: {
+    skip: 'Zum Inhalt springen',
+    title: 'AIMZU – Smarter trainieren. Besser spielen.',
+    privacyTitle: 'Datenschutz – AIMZU',
+    heroAlt: 'AIMZU-Startseite mit Rank, Winrate, K/D, ACS und Wochenvergleich',
+    navLabel: 'Hauptnavigation',
+    footerLabel: 'Fußzeile',
+    homeLabel: 'AIMZU – Startseite',
+    logoLabel: 'AIMZU-Logo'
+  },
   nav: {
     home: 'Start',
     features: 'Funktionen',
@@ -160,6 +169,7 @@ export const de: Content = {
       tier: { small: 'Klein', medium: 'Mittel', large: 'Groß' },
       fit: { gpu: 'Läuft auf der GPU', partial: 'GPU + RAM', cpu: 'Nur CPU · langsam', no: 'Zu wenig Speicher' },
       note: 'Schätzung anhand typischer Speichergrößen. Die Grafikkarte liest nur dein Browser auf diesem Gerät aus – es wird nichts gesendet.',
+      active: (n: string) => `${n} aktiv`,
       runtime: (name: string, version: string, license: string) =>
         `Läuft mit ${name} ${version} (${license}) und Qwen-Modellen (Apache 2.0). Downloads sind auf feste Versionen festgelegt und werden per SHA-256 geprüft.`
     }
@@ -378,6 +388,7 @@ export const de: Content = {
     copyright: '© 2026 AIMZU. Alle Rechte vorbehalten.',
     riot:
       "AIMZU isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.",
+    riotTranslation: 'Übersetzung: AIMZU wird nicht von Riot Games unterstützt und gibt nicht die Ansichten oder Meinungen von Riot Games oder einer offiziell an der Produktion oder Verwaltung von Riot-Games-Eigentum beteiligten Person wieder. Riot Games und alle zugehörigen Eigentümer sind Marken oder eingetragene Marken von Riot Games, Inc.',
     kovaaks: "KovaaK's ist eine Marke des jeweiligen Inhabers. AIMZU ist ein unabhängiges Projekt und nicht mit KovaaK's verbunden."
   }
 };

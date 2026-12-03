@@ -1,5 +1,6 @@
 import { LogoMark } from './LogoMark';
 import { cx } from './ui';
+import { lang } from '../content';
 
 /** Desktop window frame around a real app screenshot (responsive WebP via srcset). */
 export function AppWindow({ image, alt, className, priority = false }: { image: string; alt: string; className?: string; priority?: boolean }) {
@@ -21,8 +22,8 @@ export function AppWindow({ image, alt, className, priority = false }: { image: 
         </span>
       </div>
       <img
-        src={`${import.meta.env.BASE_URL}screens/${image}-1600.webp`}
-        srcSet={`${import.meta.env.BASE_URL}screens/${image}-960.webp 960w, ${import.meta.env.BASE_URL}screens/${image}-1600.webp 1600w`}
+        src={`${import.meta.env.BASE_URL}screens/${lang}/${image}-1600.webp`}
+        srcSet={`${import.meta.env.BASE_URL}screens/${lang}/${image}-960.webp 960w, ${import.meta.env.BASE_URL}screens/${lang}/${image}-1600.webp 1600w`}
         sizes="(min-width: 1200px) 1100px, 100vw"
         width={1600}
         height={1000}

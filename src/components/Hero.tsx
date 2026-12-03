@@ -90,7 +90,7 @@ function ProductPreview() {
       <div ref={ref} className="relative mx-auto max-w-[1100px] [perspective:1600px]">
         <div className="pointer-events-none absolute inset-x-[8%] -bottom-10 top-[20%] -z-10 rounded-[40px] bg-[radial-gradient(closest-side,rgb(57_123_255/0.35),transparent)] blur-3xl" aria-hidden="true" />
         <motion.div style={{ rotateX, scale, opacity, transformOrigin: '50% 0%' }}>
-          <AppWindow image="home" alt="AIMZU home dashboard showing rank, win rate, K/D, ACS and a weekly comparison" priority />
+          <AppWindow image="home" alt={t.meta.heroAlt} priority />
         </motion.div>
         <div className="absolute -top-3 right-4 md:right-8">
           <span className="chip border-line-strong bg-bg/80 backdrop-blur">{t.preview.badge}</span>

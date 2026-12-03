@@ -2,7 +2,16 @@
 import type { Content } from './en';
 
 export const fr: Content = {
-  meta: { skip: 'Aller au contenu' },
+  meta: {
+    skip: 'Aller au contenu',
+    title: 'AIMZU – Entraîne-toi mieux. Joue mieux.',
+    privacyTitle: 'Confidentialité – AIMZU',
+    heroAlt: 'Accueil d’AIMZU avec rang, taux de victoire, K/D, ACS et comparaison de la semaine',
+    navLabel: 'Navigation principale',
+    footerLabel: 'Pied de page',
+    homeLabel: 'AIMZU – Accueil',
+    logoLabel: 'Logo AIMZU'
+  },
   nav: {
     home: 'Accueil',
     features: 'Fonctionnalités',
@@ -160,6 +169,7 @@ export const fr: Content = {
       tier: { small: 'Petit', medium: 'Moyen', large: 'Grand' },
       fit: { gpu: 'Tourne sur le GPU', partial: 'GPU + RAM', cpu: 'CPU seul · lent', no: 'Mémoire insuffisante' },
       note: 'Estimation basée sur des tailles de mémoire typiques. La carte graphique est lue uniquement par ton navigateur sur cet appareil – rien n’est envoyé.',
+      active: (n: string) => `${n} actifs`,
       runtime: (name: string, version: string, license: string) =>
         `Fonctionne avec ${name} ${version} (${license}) et les modèles Qwen (Apache 2.0). Les téléchargements sont figés sur des versions précises et vérifiés par SHA-256.`
     }
@@ -378,6 +388,7 @@ export const fr: Content = {
     copyright: '© 2026 AIMZU. Tous droits réservés.',
     riot:
       "AIMZU isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.",
+    riotTranslation: 'Traduction : AIMZU n’est pas approuvé par Riot Games et ne reflète pas les points de vue ou opinions de Riot Games ni de quiconque officiellement impliqué dans la production ou la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques commerciales ou des marques déposées de Riot Games, Inc.',
     kovaaks: "KovaaK's est une marque de son propriétaire respectif. AIMZU est un projet indépendant, non affilié à KovaaK's."
   }
 };

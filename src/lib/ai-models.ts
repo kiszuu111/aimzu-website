@@ -9,6 +9,8 @@ export interface AiModel {
   id: ModelId;
   name: string;
   params: string;
+  /** MoE: aktive Parameter pro Token (Text kommt übersetzt aus dem Content) */
+  activeParams?: string;
   /** download size in bytes */
   sizeBytes: number;
   /** extra memory for context/buffers (GiB) */
@@ -20,7 +22,7 @@ export interface AiModel {
 export const MODELS: AiModel[] = [
   { id: 'small', name: 'Qwen3.5 4B', params: '4B', sizeBytes: 3_032_091_584, overheadGiB: 1.0, moe: false, license: 'Apache 2.0' },
   { id: 'medium', name: 'Qwen3.5 9B', params: '9B', sizeBytes: 5_680_522_464, overheadGiB: 1.2, moe: false, license: 'Apache 2.0' },
-  { id: 'large', name: 'Qwen3.6 35B-A3B', params: '35B MoE · 3B active', sizeBytes: 20_542_732_576, overheadGiB: 2.0, moe: true, license: 'Apache 2.0' }
+  { id: 'large', name: 'Qwen3.6 35B-A3B', params: '35B MoE', activeParams: '3B', sizeBytes: 20_542_732_576, overheadGiB: 2.0, moe: true, license: 'Apache 2.0' }
 ];
 
 export const RUNTIME = { name: 'llama.cpp', version: 'v1.1.0', license: 'MIT' };

@@ -23,15 +23,24 @@ function detect(): Lang {
 
 export const lang: Lang = typeof window === 'undefined' ? 'en' : detect();
 export const t: Content = LANGS[lang];
-if (typeof document !== 'undefined') document.documentElement.lang = lang;
+if (typeof document !== 'undefined') {
+  document.documentElement.lang = lang;
+  document.title = location.pathname.includes('privacy') ? t.meta.privacyTitle : t.meta.title;
+}
 
 export function setLang(l: Lang): void {
+  if (l === lang) return;
+  let saved = false;
   try {
     localStorage.setItem('aimzu-lang', l);
+    saved = localStorage.getItem('aimzu-lang') === l;
   } catch {
-    /* ignorieren */
+    /* Speicher gesperrt → Sprache über die Adresse */
   }
   const url = new URL(location.href);
-  url.searchParams.delete('lang');
-  location.replace(url.toString());
+  if (saved) url.searchParams.delete('lang');
+  else url.searchParams.set('lang', l);
+  // Nur der #Anker gleich → location.replace würde nur scrollen, nicht neu laden
+  if (url.href === location.href) location.reload();
+  else location.replace(url.href);
 }
