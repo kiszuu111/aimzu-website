@@ -49,3 +49,60 @@ export const formatDate = (iso: string) => {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? '—' : d.toLocaleDateString(DATE_LOCALE[lang], { year: 'numeric', month: 'long', day: 'numeric' });
 };
+
+/** Summe der Installer-Downloads aller Releases (GitHub zählt jeden Abruf der .exe, auch durch Auto-Updates). */
+export function sumInstallerDownloads(releases: { assets?: { name: string; download_count?: number }[] }[]): number {
+  return releases.reduce((sum, r) => sum + (r.assets ?? []).filter((a) => site.installerPattern.test(a.name)).reduce((s, a) => s + (a.download_count ?? 0), 0), 0);
+}
+
+// 'no-cache' = immer beim Server nachfragen (ETag → unveränderte Antworten zählen nicht gegen GitHubs Limit)
+function fetchDownloads(owner: string, repo: string): Promise<number | null> {
+  return fetch(`https://api.github.com/repos/${owner}/${repo}/releases?per_page=100`, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j: unknown) => (Array.isArray(j) && j.length ? sumInstallerDownloads(j) : null))
+    .catch(() => null);
+}
+
+const REFRESH_MS = 120_000;
+type Listener = (n: number | null) => void;
+const listeners = new Set<Listener>();
+let current: number | null = null;
+let started = false;
+
+function refresh(): void {
+  const gh = site.github;
+  if (!gh) return;
+  void fetchDownloads(gh.owner, gh.repo).then((v) => {
+    if (v === null || v <= 0) return; // Fehler/Limit → letzten echten Wert behalten
+    current = Math.max(current ?? 0, v); // Zähler geht nie zurück
+    listeners.forEach((l) => l(current));
+  });
+}
+
+/** Einmal pro Seite: sofort laden, bei sichtbarer Seite alle 2 Min. und kurz nach einem Download-Klick erneut. */
+function start(): void {
+  if (started || typeof window === 'undefined') return;
+  started = true;
+  refresh();
+  setInterval(() => document.visibilityState === 'visible' && refresh(), REFRESH_MS);
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && refresh());
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+    if (a && /\.exe(\?|$)/i.test(a.href)) [15_000, 45_000].forEach((ms) => setTimeout(refresh, ms));
+  });
+}
+
+/** Gesamte Downloads (echter Wert von GitHub) – null, solange unbekannt; dann wird nichts angezeigt. */
+export function useDownloads(): number | null {
+  const [n, setN] = useState<number | null>(current);
+  useEffect(() => {
+    listeners.add(setN);
+    start();
+    return () => {
+      listeners.delete(setN);
+    };
+  }, []);
+  return n;
+}
+
+export const formatCount = (n: number) => n.toLocaleString(DATE_LOCALE[lang]);

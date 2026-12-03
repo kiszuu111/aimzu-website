@@ -1,0 +1,27 @@
+name: Discord download counter
+# Alle 5 Minuten (kürzester Abstand bei GitHub; geplante Läufe können sich etwas verzögern).
+# Der Kanal wird nur umbenannt, wenn sich die Zahl geändert hat (Discord erlaubt 2 Umbenennungen pro 10 Min.).
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+concurrency:
+  group: discord-downloads
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Kanal „📥 Downloads“ aktualisieren
+        run: node scripts/discord-downloads.mjs
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_GUILD_ID: ${{ secrets.DISCORD_GUILD_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

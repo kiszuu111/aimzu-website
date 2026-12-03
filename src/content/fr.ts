@@ -278,6 +278,8 @@ export const fr: Content = {
     labels: { platform: 'Plateforme', version: 'Version', size: 'Taille', date: 'Publiée le' },
     platform: 'Windows 10 / 11 · 64 bits',
     notYet: 'Pas encore publiée',
+    count: (n: string) => `${n} téléchargements`,
+    countHint: 'Tous les téléchargements de l’installateur, toutes versions confondues, sur GitHub (mises à jour automatiques comprises)',
     requirementsTitle: 'Configuration requise',
     requirements: [
       'Windows 10 ou Windows 11 (64 bits)',

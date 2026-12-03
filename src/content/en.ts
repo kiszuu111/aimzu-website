@@ -279,6 +279,8 @@ export const en = {
     labels: { platform: 'Platform', version: 'Version', size: 'File size', date: 'Released' },
     platform: 'Windows 10 / 11 · 64-bit',
     notYet: 'Not released yet',
+    count: (n: string) => `${n} downloads`,
+    countHint: 'All installer downloads of every version on GitHub (including auto-updates)',
     requirementsTitle: 'System requirements',
     requirements: [
       'Windows 10 or Windows 11 (64-bit)',

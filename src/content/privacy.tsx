@@ -54,7 +54,7 @@ export const privacy: Record<Lang, PrivacyContent> = {
               Sprache erscheint. Er wird an niemanden übertragen. Cookies gibt es nicht; Schriften und Bilder kommen von dieser Website selbst.
             </p>
             <p>
-              <strong>Download-Infos.</strong> Für den Download-Knopf fragt dein Browser öffentliche Release-Informationen direkt bei der GitHub-API (api.github.com) ab.
+              <strong>Download-Infos.</strong> Für den Download-Knopf und den Download-Zähler fragt dein Browser öffentliche Release-Informationen direkt bei der GitHub-API (api.github.com) ab.
             </p>
             <p>
               <strong>Externe Links.</strong> Links zu Discord, GitHub und anderen Seiten öffnen Dienste mit eigenen Datenschutzbestimmungen. Daten fließen erst, wenn du klickst.
@@ -162,7 +162,7 @@ export const privacy: Record<Lang, PrivacyContent> = {
               <strong>Language choice.</strong> If you pick a language, only that value (e.g. “en”) is kept in your browser’s local storage so the site opens in your language next time. It is not
               sent anywhere. There are no cookies; fonts and images are served from this website itself.
             </p>
-            <p><strong>Download information.</strong> For the download button your browser requests public release information directly from the GitHub API (api.github.com).</p>
+            <p><strong>Download information.</strong> For the download button and the download counter your browser requests public release information directly from the GitHub API (api.github.com).</p>
             <p><strong>External links.</strong> Links to Discord, GitHub and other sites open services with their own privacy policies. No data is sent unless you click.</p>
           </>
         )
@@ -258,7 +258,7 @@ export const privacy: Record<Lang, PrivacyContent> = {
               <strong>Choix de langue.</strong> Si tu choisis une langue, seule cette valeur (par ex. « fr ») est conservée dans le stockage local de ton navigateur pour afficher le site dans ta langue
               la prochaine fois. Elle n’est transmise à personne. Pas de cookies ; polices et images proviennent de ce site.
             </p>
-            <p><strong>Infos de téléchargement.</strong> Pour le bouton de téléchargement, ton navigateur interroge directement l’API publique de GitHub (api.github.com).</p>
+            <p><strong>Infos de téléchargement.</strong> Pour le bouton et le compteur de téléchargements, ton navigateur interroge directement l’API publique de GitHub (api.github.com).</p>
             <p><strong>Liens externes.</strong> Les liens vers Discord, GitHub et d’autres sites ouvrent des services avec leurs propres règles. Aucune donnée n’est envoyée avant ton clic.</p>
           </>
         )

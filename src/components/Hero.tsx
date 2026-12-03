@@ -2,7 +2,7 @@ import { lazy, Suspense, useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { ArrowRight, Download, Sparkles } from 'lucide-react';
 import { t } from '../content';
-import { useRelease } from '../lib/release';
+import { formatCount, useDownloads, useRelease } from '../lib/release';
 import { Starfield } from './Starfield';
 import { AppWindow } from './AppWindow';
 import { Button, Reveal } from './ui';
@@ -11,6 +11,7 @@ const ParticleLogo = lazy(() => import('./ParticleLogo'));
 
 export function Hero() {
   const release = useRelease();
+  const downloads = useDownloads();
   const logoH = typeof window !== 'undefined' && window.innerWidth < 640 ? 180 : window.innerHeight < 860 ? 210 : 250;
 
   return (
@@ -59,7 +60,15 @@ export function Hero() {
               {t.hero.explore}
             </Button>
           </div>
-          <p className="mt-5 text-sm tracking-wide text-faint">{t.hero.note}</p>
+          <p className="mt-5 text-sm tracking-wide text-faint">
+            {t.hero.note}
+            {downloads !== null && (
+              <span title={t.download.countHint}>
+                {' · '}
+                <span className="font-semibold text-muted tabular-nums">{t.download.count(formatCount(downloads))}</span>
+              </span>
+            )}
+          </p>
         </Reveal>
       </div>
 

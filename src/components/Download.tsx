@@ -1,11 +1,12 @@
-import { Calendar, Cpu, HardDrive, Info, Loader2, Tag } from 'lucide-react';
+import { Calendar, Cpu, Download as DownloadIcon, HardDrive, Info, Loader2, Tag } from 'lucide-react';
 import { t } from '../content';
-import { formatDate, formatSize, useRelease } from '../lib/release';
+import { formatCount, formatDate, formatSize, useDownloads, useRelease } from '../lib/release';
 import { WindowsIcon } from './icons';
 import { Button, Reveal } from './ui';
 
 export function Download() {
   const release = useRelease();
+  const downloads = useDownloads();
   const r = release.status === 'available' ? release.release : null;
   const details = [
     { icon: Cpu, label: t.download.labels.platform, value: t.download.platform },
@@ -45,6 +46,12 @@ export function Download() {
                   </Button>
                 )}
               </div>
+              {downloads !== null && (
+                <p className="mt-4 flex items-center justify-center gap-1.5 text-sm text-muted" title={t.download.countHint}>
+                  <DownloadIcon className="h-4 w-4 text-cyan" aria-hidden="true" />
+                  <span className="font-semibold text-text tabular-nums">{t.download.count(formatCount(downloads))}</span>
+                </p>
+              )}
               {!r && release.status !== 'loading' && <p className="mx-auto mt-5 max-w-lg text-sm text-muted">{t.download.soonNote}</p>}
 
               <dl className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line text-left md:grid-cols-4">
