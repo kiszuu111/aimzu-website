@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react';
 import type { Lang } from './index';
 
-export const PRIVACY_UPDATED: Record<Lang, string> = { de: '2. Dezember 2026', en: 'December 2, 2026', fr: '2 décembre 2026' };
+export const PRIVACY_UPDATED: Record<Lang, string> = { de: '3. Dezember 2026', en: 'December 3, 2026', fr: '3 décembre 2026' };
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 const code = (s: string) => <code className="rounded bg-white/[0.06] px-1.5 py-0.5 text-[13px] text-text">{s}</code>;
@@ -35,7 +35,7 @@ export const privacy: Record<Lang, PrivacyContent> = {
           <ul>
             <li>Diese Website nutzt <strong>keine Cookies, keine Analyse, kein Tracking und keine Werbung</strong>. Gespeichert wird nur deine Sprachwahl – lokal in deinem Browser.</li>
             <li>Die AIMZU-Desktop-App speichert deine Daten <strong>lokal auf deinem PC</strong> und enthält keine Telemetrie und keine Werbung.</li>
-            <li>Das <strong>Online-Konto ist freiwillig</strong>. Nur wenn du es nutzt, werden die unten genannten Daten bei Supabase (Server in der EU, Irland) gespeichert. Du kannst sie jederzeit exportieren und löschen.</li>
+            <li>Für die App ist ein <strong>kostenloses Online-Konto</strong> (Discord oder E-Mail) nötig. Dafür werden die unten genannten Kontodaten bei Supabase (Server in der EU, Irland) gespeichert; welche Spieldaten synchronisiert werden, wählst du selbst. Du kannst alles jederzeit exportieren und löschen.</li>
             <li>Verbindungen zu weiteren Diensten entstehen nur, wenn du die jeweilige Funktion nutzt.</li>
           </ul>
         )
@@ -72,10 +72,10 @@ export const privacy: Record<Lang, PrivacyContent> = {
         )
       },
       {
-        title: 'Optionales Online-Konto (Supabase)',
+        title: 'Online-Konto (Supabase)',
         body: (
           <>
-            <p>Wenn du dich in der App mit E-Mail oder Discord anmeldest, speichern wir bei Supabase, Inc. (Rechenzentrum in Irland, EU):</p>
+            <p>Für die Nutzung der App meldest du dich mit E-Mail oder Discord an. Dabei speichern wir bei Supabase, Inc. (Rechenzentrum in Irland, EU):</p>
             <ul>
               <li><strong>Konto:</strong> E-Mail-Adresse (bei Discord: Discord-ID, Discord-Name und – falls vorhanden – E-Mail), Anmeldezeitpunkte, gehashtes Passwort bei E-Mail-Anmeldung.</li>
               <li><strong>Profil:</strong> Spielname, Freundescode, Level, XP, Trainings-Streak, Aim-Minuten der letzten 7 Tage, aktueller Rank.</li>
@@ -84,7 +84,7 @@ export const privacy: Record<Lang, PrivacyContent> = {
               <li><strong>Freunde:</strong> wen du per Freundescode hinzugefügt hast. Freunde sehen deinen Spielnamen, Level, Streak, Rank und Aim-Minuten.</li>
             </ul>
             <p>
-              Zweck ist die Bereitstellung der von dir gewünschten Funktionen (Art. 6 Abs. 1 lit. b DSGVO). Der Zugriff ist per Row-Level-Security auf dein eigenes Konto beschränkt. Für
+              Zweck ist die Bereitstellung der App und ihrer Online-Funktionen (Konto, Online-Anzeige, Freunde, Sync) – Art. 6 Abs. 1 lit. b DSGVO; die Spielerzahlen werden nur als Summen ausgewertet. Der Zugriff ist per Row-Level-Security auf dein eigenes Konto beschränkt. Für
               Bestätigungs- und Passwort-Mails nutzt Supabase deine E-Mail-Adresse. In der App kannst du alle Cloud-Daten <strong>als JSON exportieren</strong> und dein Konto{' '}
               <strong>mit allen Cloud-Daten sofort löschen</strong>; lokale Daten bleiben erhalten. Details: <a href={L.supa} {...ext}>Supabase Privacy Policy</a>.
             </p>
@@ -145,7 +145,7 @@ export const privacy: Record<Lang, PrivacyContent> = {
           <ul>
             <li>This website uses <strong>no cookies, no analytics, no tracking and no advertising</strong>. Only your language choice is stored – locally in your browser.</li>
             <li>The AIMZU desktop app stores your data <strong>locally on your PC</strong> and contains no telemetry and no ads.</li>
-            <li>The <strong>online account is optional</strong>. Only if you use it is the data listed below stored at Supabase (servers in the EU, Ireland). You can export and delete it at any time.</li>
+            <li>The app requires a <strong>free online account</strong> (Discord or e-mail). The account data listed below is stored at Supabase (servers in the EU, Ireland); you choose which game data is synced. You can export and delete everything at any time.</li>
             <li>Connections to other services only happen when you use the matching feature.</li>
           </ul>
         )
@@ -177,10 +177,10 @@ export const privacy: Record<Lang, PrivacyContent> = {
         )
       },
       {
-        title: 'Optional online account (Supabase)',
+        title: 'Online account (Supabase)',
         body: (
           <>
-            <p>If you sign in in the app with e-mail or Discord, the following is stored at Supabase, Inc. (data centre in Ireland, EU):</p>
+            <p>To use the app you sign in with e-mail or Discord. The following is stored at Supabase, Inc. (data centre in Ireland, EU):</p>
             <ul>
               <li><strong>Account:</strong> e-mail address (with Discord: Discord ID, Discord name and – if available – e-mail), sign-in times, hashed password for e-mail sign-in.</li>
               <li><strong>Profile:</strong> player name, friend code, level, XP, training streak, aim minutes of the last 7 days, current rank.</li>
@@ -189,7 +189,7 @@ export const privacy: Record<Lang, PrivacyContent> = {
               <li><strong>Friends:</strong> who you added by friend code. Friends see your player name, level, streak, rank and aim minutes.</li>
             </ul>
             <p>
-              The purpose is to provide the features you asked for (Art. 6(1)(b) GDPR). Row-level security limits access to your own account. Supabase uses your e-mail for confirmation and password
+              The purpose is to provide the app and its online features (account, online counter, friends, sync) – Art. 6(1)(b) GDPR; player numbers are only evaluated as totals. Row-level security limits access to your own account. Supabase uses your e-mail for confirmation and password
               e-mails. In the app you can <strong>export all cloud data as JSON</strong> and <strong>delete your account with all cloud data immediately</strong>; local data stays. Details:{' '}
               <a href={L.supa} {...ext}>Supabase Privacy Policy</a>.
             </p>
@@ -241,7 +241,7 @@ export const privacy: Record<Lang, PrivacyContent> = {
           <ul>
             <li>Ce site n’utilise <strong>ni cookies, ni analyse, ni suivi, ni publicité</strong>. Seul ton choix de langue est enregistré – localement dans ton navigateur.</li>
             <li>L’application AIMZU enregistre tes données <strong>localement sur ton PC</strong> et ne contient ni télémétrie ni publicité.</li>
-            <li>Le <strong>compte en ligne est facultatif</strong>. Uniquement si tu l’utilises, les données ci-dessous sont stockées chez Supabase (serveurs dans l’UE, Irlande). Tu peux les exporter et les supprimer à tout moment.</li>
+            <li>L’application nécessite un <strong>compte en ligne gratuit</strong> (Discord ou e-mail). Les données de compte ci-dessous sont stockées chez Supabase (serveurs dans l’UE, Irlande) ; tu choisis quelles données de jeu sont synchronisées. Tu peux tout exporter et supprimer à tout moment.</li>
             <li>Les connexions à d’autres services n’ont lieu que si tu utilises la fonction correspondante.</li>
           </ul>
         )
@@ -273,10 +273,10 @@ export const privacy: Record<Lang, PrivacyContent> = {
         )
       },
       {
-        title: 'Compte en ligne facultatif (Supabase)',
+        title: 'Compte en ligne (Supabase)',
         body: (
           <>
-            <p>Si tu te connectes dans l’application par e-mail ou Discord, les données suivantes sont stockées chez Supabase, Inc. (centre de données en Irlande, UE) :</p>
+            <p>Pour utiliser l’application, tu te connectes par e-mail ou Discord. Les données suivantes sont stockées chez Supabase, Inc. (centre de données en Irlande, UE) :</p>
             <ul>
               <li><strong>Compte :</strong> adresse e-mail (avec Discord : ID, nom Discord et – si disponible – e-mail), heures de connexion, mot de passe haché pour la connexion par e-mail.</li>
               <li><strong>Profil :</strong> nom de joueur, code ami, niveau, XP, série d’entraînement, minutes de visée des 7 derniers jours, rang actuel.</li>
@@ -285,7 +285,7 @@ export const privacy: Record<Lang, PrivacyContent> = {
               <li><strong>Amis :</strong> les personnes ajoutées par code ami. Tes amis voient ton nom de joueur, niveau, série, rang et minutes de visée.</li>
             </ul>
             <p>
-              Finalité : fournir les fonctions que tu demandes (art. 6, par. 1, point b du RGPD). La sécurité au niveau des lignes limite l’accès à ton propre compte. Supabase utilise ton e-mail pour les
+              Finalité : fournir l’application et ses fonctions en ligne (compte, compteur en ligne, amis, synchronisation) – art. 6, par. 1, point b du RGPD ; le nombre de joueurs n’est évalué qu’en totaux. La sécurité au niveau des lignes limite l’accès à ton propre compte. Supabase utilise ton e-mail pour les
               messages de confirmation et de mot de passe. Dans l’application, tu peux <strong>exporter toutes tes données cloud en JSON</strong> et <strong>supprimer immédiatement ton compte avec toutes ses données cloud</strong> ;
               les données locales restent. Détails : <a href={L.supa} {...ext}>politique de confidentialité Supabase</a>.
             </p>

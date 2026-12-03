@@ -98,7 +98,7 @@ export const de: Content = {
       { key: 'recap', title: 'Monatsrückblick & Share-Karten', text: 'Dein Monat in Zahlen – bester Agent, bestes Match, RR und Training – als Seite und als Bilder für TikTok, Instagram und Discord.' },
       { key: 'discord', title: 'Discord-Status', text: 'Freunde sehen „Spielt AIMZU“ mit deiner Trainings-Streak, deinem Rank und Level.' },
       { key: 'tools', title: 'Sensi, Prognose, Session-Coach', text: 'cm/360 und eDPI mit Abgleich deiner KovaaK’s-Sensi, eine Rank-Prognose und ein Coach, der in langen Sessions Pausen empfiehlt.' },
-      { key: 'cloud', title: 'Optionales Online-Konto', text: 'Mit E-Mail oder Discord anmelden, zwischen PCs synchronisieren und Freunde hinzufügen. Kostenlos und optional – alles funktioniert auch ohne.' },
+      { key: 'cloud', title: 'Kostenloses Online-Konto', text: 'Einmal mit Discord oder E-Mail anmelden – danach zwischen PCs synchronisieren, Freunde hinzufügen und sehen, wer gerade online ist. Deine Daten bleiben lokal, was synchronisiert wird, wählst du selbst.' },
       { key: 'goals', title: 'Ziele', text: 'Rank- und Leistungsziele mit automatischer Fortschrittsanzeige.' },
       { key: 'ai', title: 'Optionale Cloud-Analyse', text: 'Zusätzlich zum lokalen KI-Coach: eine freiwillige schriftliche Analyse mit Anthropic Claude und deinem eigenen API-Schlüssel – du siehst genau, was gesendet wird.' }
     ]
@@ -271,7 +271,7 @@ export const de: Content = {
     requirementsTitle: 'Systemanforderungen',
     requirements: [
       'Windows 10 oder Windows 11 (64-Bit)',
-      'Internet nur für optionale Funktionen (Valorant-Sync, Online-Konto, offizielle Spiel-Icons)',
+      'Internet für die erste Anmeldung (Discord oder E-Mail), Valorant-Sync und offizielle Spiel-Icons – danach auch offline nutzbar',
       "KovaaK's FPS Aim Trainer (optional, für die Aim-Analyse)",
       'KI-Coach (optional): 8 GB RAM und je nach Modell 3–21 GB Speicherplatz. Empfohlen: eine Grafikkarte mit 8 GB VRAM oder mehr (NVIDIA, AMD oder Intel über Vulkan) – ohne läuft die KI auf dem Prozessor.'
     ],
@@ -347,7 +347,7 @@ export const de: Content = {
       },
       {
         q: 'Brauche ich ein Konto?',
-        a: 'Nein. AIMZU funktioniert komplett lokal mit einem lokalen Profil. Das kostenlose Online-Konto (E-Mail oder Discord) ist optional – es synchronisiert deine Daten zwischen PCs und schaltet die Freundes-Rangliste frei. Du kannst es jederzeit exportieren oder löschen.'
+        a: 'Ja, ein kostenloses Online-Konto (Discord oder E-Mail) – die Anmeldung dauert wenige Sekunden. Deine Spieldaten bleiben lokal auf deinem PC; das Konto synchronisiert deine Daten zwischen PCs und schaltet die Freundes-Rangliste frei. Du kannst es jederzeit exportieren oder löschen.'
       },
       {
         q: 'In welcher Sprache ist die App?',

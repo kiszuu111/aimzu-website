@@ -98,7 +98,7 @@ export const fr: Content = {
       { key: 'recap', title: 'Bilan mensuel & cartes à partager', text: 'Ton mois en chiffres – meilleur agent, meilleur match, RR et entraînement – en page et en images pour TikTok, Instagram et Discord.' },
       { key: 'discord', title: 'Statut Discord', text: 'Tes amis voient « Joue à AIMZU » avec ta série d’entraînement, ton rang et ton niveau.' },
       { key: 'tools', title: 'Sensibilité, prévision, coach de session', text: 'cm/360 et eDPI avec vérification de ta sensibilité KovaaK’s, une prévision de rang et un coach qui conseille des pauses pendant les longues sessions.' },
-      { key: 'cloud', title: 'Compte en ligne optionnel', text: 'Connecte-toi par e-mail ou Discord pour synchroniser plusieurs PC et ajouter des amis. Gratuit et optionnel – tout fonctionne aussi sans.' },
+      { key: 'cloud', title: 'Compte en ligne gratuit', text: 'Connecte-toi une fois avec Discord ou par e-mail – puis synchronise plusieurs PC, ajoute des amis et vois qui est en ligne. Tes données restent en local et tu choisis ce qui est synchronisé.' },
       { key: 'goals', title: 'Objectifs', text: 'Objectifs de rang et de performance avec suivi automatique.' },
       { key: 'ai', title: 'Analyse cloud optionnelle', text: 'En plus du coach IA local : une analyse écrite facultative avec Anthropic Claude et ta propre clé API – tu vois exactement ce qui est envoyé.' }
     ]
@@ -271,7 +271,7 @@ export const fr: Content = {
     requirementsTitle: 'Configuration requise',
     requirements: [
       'Windows 10 ou Windows 11 (64 bits)',
-      'Internet uniquement pour les fonctions optionnelles (synchro Valorant, compte en ligne, icônes officielles)',
+      'Internet pour la première connexion (Discord ou e-mail), la synchro Valorant et les icônes officielles – utilisable hors ligne ensuite',
       "KovaaK's FPS Aim Trainer (optionnel, pour l’analyse de visée)",
       'Coach IA (optionnel) : 8 Go de RAM et 3 à 21 Go d’espace disque selon le modèle. Recommandé : une carte graphique avec 8 Go de VRAM ou plus (NVIDIA, AMD ou Intel via Vulkan) – sinon l’IA tourne sur le processeur.'
     ],
@@ -347,7 +347,7 @@ export const fr: Content = {
       },
       {
         q: 'Ai-je besoin d’un compte ?',
-        a: 'Non. AIMZU fonctionne entièrement en local avec un profil local. Le compte en ligne gratuit (e-mail ou Discord) est optionnel – il synchronise tes données entre plusieurs PC et active le classement entre amis. Tu peux l’exporter ou le supprimer à tout moment.'
+        a: 'Oui, un compte en ligne gratuit (Discord ou e-mail) – l’inscription prend quelques secondes. Tes données de jeu restent en local sur ton PC ; le compte synchronise tes données entre plusieurs PC et active le classement entre amis. Tu peux l’exporter ou le supprimer à tout moment.'
       },
       {
         q: 'En quelle langue est l’application ?',

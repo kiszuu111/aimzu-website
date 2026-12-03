@@ -26,6 +26,21 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.1.1',
+    status: 'released',
+    date: '2026-12-03',
+    title: 'Sign in with Discord or e-mail',
+    added: [
+      'Free online account on first start: sign in with Discord or e-mail (replaces the local password login).',
+      'Stays signed in without internet – the app keeps working offline and reconnects later.'
+    ],
+    improved: [
+      'Your existing local data is kept and synced automatically after signing in.',
+      'Online and total player counters now include every installation.'
+    ],
+    fixed: []
+  },
+  {
     version: '2.1.0',
     status: 'released',
     date: '2026-12-03',

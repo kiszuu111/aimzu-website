@@ -101,7 +101,7 @@ export const en = {
       { key: 'recap', title: 'Monthly recap & share cards', text: 'Your month in numbers – best agent, best match, RR and training – as a page and as images for TikTok, Instagram and Discord.' },
       { key: 'discord', title: 'Discord status', text: 'Friends see “Playing AIMZU” with your daily training streak, rank and level.' },
       { key: 'tools', title: 'Sensitivity, forecast, session coach', text: 'cm/360 and eDPI with a check against your KovaaK’s sensitivity, a rank forecast and a coach that suggests breaks during long sessions.' },
-      { key: 'cloud', title: 'Optional online account', text: 'Sign in with e-mail or Discord to sync between PCs and add friends. Free and optional – everything works locally without it.' },
+      { key: 'cloud', title: 'Free online account', text: 'Sign in once with Discord or e-mail – then sync between PCs, add friends and see who is online. Your data stays local and you choose what gets synced.' },
       { key: 'goals', title: 'Goals', text: 'Rank and performance goals with automatic progress tracking.' },
       { key: 'ai', title: 'Optional cloud analysis', text: 'In addition to the local AI coach: an opt-in written analysis with Anthropic Claude and your own API key – you see exactly what is sent.' }
     ]
@@ -274,7 +274,7 @@ export const en = {
     requirementsTitle: 'System requirements',
     requirements: [
       'Windows 10 or Windows 11 (64-bit)',
-      'Internet connection only for optional features (Valorant sync, official game icons)',
+      'Internet connection for the first sign-in (Discord or e-mail), Valorant sync and official game icons – works offline afterwards',
       "KovaaK's FPS Aim Trainer (optional, for aim analytics)",
       'AI coach (optional): 8 GB RAM and 3–21 GB of disk space depending on the model. Recommended: a graphics card with 8 GB VRAM or more (NVIDIA, AMD or Intel via Vulkan) – without one the AI runs on the processor.'
     ],
@@ -351,7 +351,7 @@ export const en = {
       },
       {
         q: 'Do I need an account?',
-        a: 'No. AIMZU works completely locally with a local profile. The free online account (e-mail or Discord) is optional – it syncs your data between PCs and enables the friends leaderboard. You can export or delete it at any time.'
+        a: 'Yes, a free online account (Discord or e-mail) – signing up takes a few seconds. Your game data stays local on your PC; the account syncs your data between PCs and enables the friends leaderboard. You can export or delete it at any time.'
       },
       {
         q: 'Which language is the app in?',
