@@ -26,6 +26,25 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.1.0',
+    status: 'released',
+    date: '2026-12-03',
+    title: 'Setup assistant, demo mode, live AI answers and agent pool',
+    added: [
+      'Setup assistant on first start: language, Valorant, KovaaK’s folder, local AI and training level – every step optional.',
+      'Demo mode: explore AIMZU with clearly marked sample data; it is replaced automatically as soon as your own data arrives and is never synced.',
+      'Share cards in portrait 9:16 (1080×1920) for TikTok and stories.',
+      'Save today’s training plan as a KovaaK’s playlist – all scenarios with the right number of runs.',
+      '“Explain this page” for Stats, Rank & RR and Agents – your local AI coach explains the numbers in simple words, every statement checked.',
+      'Agent pool planner: three agents with different roles plus a backup for the fourth, based on your own matches.'
+    ],
+    improved: [
+      'Training level adapts: AIMZU suggests moving up or down based on completed days and your score trend.',
+      'AI answers now appear word by word while they are written; the checked version replaces the preview.'
+    ],
+    fixed: []
+  },
+  {
     version: '2.0.0',
     status: 'released',
     date: '2026-12-02',
