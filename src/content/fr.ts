@@ -279,7 +279,7 @@ export const fr: Content = {
     platform: 'Windows 10 / 11 · 64 bits',
     notYet: 'Pas encore publiée',
     count: (n: string) => `${n} téléchargements`,
-    countHint: 'Tous les téléchargements de l’installateur, toutes versions confondues, sur GitHub (mises à jour automatiques comprises)',
+    countHint: 'Chaque personne compte une fois (un compte AIMZU par personne) – les mises à jour et réinstallations ne comptent pas.',
     requirementsTitle: 'Configuration requise',
     requirements: [
       'Windows 10 ou Windows 11 (64 bits)',

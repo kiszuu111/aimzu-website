@@ -50,46 +50,37 @@ export const formatDate = (iso: string) => {
   return Number.isNaN(d.getTime()) ? '—' : d.toLocaleDateString(DATE_LOCALE[lang], { year: 'numeric', month: 'long', day: 'numeric' });
 };
 
-/** Summe der Installer-Downloads aller Releases (GitHub zählt jeden Abruf der .exe, auch durch Auto-Updates). */
-export function sumInstallerDownloads(releases: { assets?: { name: string; download_count?: number }[] }[]): number {
-  return releases.reduce((sum, r) => sum + (r.assets ?? []).filter((a) => site.installerPattern.test(a.name)).reduce((s, a) => s + (a.download_count ?? 0), 0), 0);
-}
-
-// 'no-cache' = immer beim Server nachfragen (ETag → unveränderte Antworten zählen nicht gegen GitHubs Limit)
-function fetchDownloads(owner: string, repo: string): Promise<number | null> {
-  return fetch(`https://api.github.com/repos/${owner}/${repo}/releases?per_page=100`, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-cache' })
+/** Personen mit AIMZU-Konto (jede Person zählt einmal – Updates und Neuinstallationen nicht). */
+function fetchDownloads(): Promise<number | null> {
+  const st = site.stats;
+  if (!st) return Promise.resolve(null);
+  return fetch(`${st.url}/rest/v1/rpc/aimzu_stats`, { method: 'POST', headers: { apikey: st.key, 'Content-Type': 'application/json' }, body: '{}', cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
-    .then((j: unknown) => (Array.isArray(j) && j.length ? sumInstallerDownloads(j) : null))
+    .then((j: { registered?: unknown } | null) => (j && typeof j.registered === 'number' ? j.registered : null))
     .catch(() => null);
 }
 
-const REFRESH_MS = 120_000;
+const REFRESH_MS = 60_000;
 type Listener = (n: number | null) => void;
 const listeners = new Set<Listener>();
 let current: number | null = null;
 let started = false;
 
 function refresh(): void {
-  const gh = site.github;
-  if (!gh) return;
-  void fetchDownloads(gh.owner, gh.repo).then((v) => {
-    if (v === null || v <= 0) return; // Fehler/Limit → letzten echten Wert behalten
-    current = Math.max(current ?? 0, v); // Zähler geht nie zurück
+  void fetchDownloads().then((v) => {
+    if (v === null || v <= 0) return; // Fehler → letzten echten Wert behalten
+    current = v;
     listeners.forEach((l) => l(current));
   });
 }
 
-/** Einmal pro Seite: sofort laden, bei sichtbarer Seite alle 2 Min. und kurz nach einem Download-Klick erneut. */
+/** Einmal pro Seite: sofort laden, danach jede Minute (nur bei sichtbarer Seite). */
 function start(): void {
   if (started || typeof window === 'undefined') return;
   started = true;
   refresh();
   setInterval(() => document.visibilityState === 'visible' && refresh(), REFRESH_MS);
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && refresh());
-  document.addEventListener('click', (e) => {
-    const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
-    if (a && /\.exe(\?|$)/i.test(a.href)) [15_000, 45_000].forEach((ms) => setTimeout(refresh, ms));
-  });
 }
 
 /** Gesamte Downloads (echter Wert von GitHub) – null, solange unbekannt; dann wird nichts angezeigt. */

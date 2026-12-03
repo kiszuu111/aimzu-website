@@ -1,5 +1,5 @@
 // Download-Zähler im Discord: gesperrter Sprachkanal „📥 Downloads: 1.234“ ganz oben in der Kategorie „📌 AIMZU“.
-// Wert = Summe der Installer-Downloads aller GitHub-Releases (wie auf der Website, inkl. Auto-Updates).
+// Wert = Personen mit AIMZU-Konto – jede Person zählt einmal (wie auf der Website).
 // Keine Abhängigkeiten. Wird vom Workflow .github/workflows/discord-downloads.yml (alle 5 Min.) und von
 // scripts/discord-setup.mjs im App-Repo genutzt.
 //
@@ -9,26 +9,24 @@
 import { pathToFileURL } from 'node:url';
 
 const API = 'https://discord.com/api/v10';
-const REPO = 'kiszuu111/aimzu-website';
-const INSTALLER = /^AIMZU-Setup-.*\.exe$/i;
+// öffentliche Werte (Publishable Key ist für Clients gedacht, Row-Level-Security schützt die Daten)
+const STATS_URL = 'https://gabdyufrzxmvttwkcpyq.supabase.co';
+const STATS_KEY = 'sb_publishable_CPz2neN1NypWWmyA0Exndg_ZuRVsZmG';
 export const COUNTER_PREFIX = '📥';
 const CATEGORY = '📌 AIMZU';
 const VIEW = 1n << 10n;
 const CONNECT = 1n << 20n;
 
-/** Summe der Installer-Downloads aller Releases (GitHub-API, öffentlich). */
-export async function fetchDownloads(githubToken) {
-  let total = 0;
-  for (let page = 1; page <= 10; page++) {
-    const r = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100&page=${page}`, {
-      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'aimzu-downloads', ...(githubToken ? { Authorization: `Bearer ${githubToken}` } : {}) }
-    });
-    if (!r.ok) throw new Error(`GitHub-API: ${r.status}`);
-    const list = await r.json();
-    for (const rel of list) for (const a of rel.assets ?? []) if (INSTALLER.test(a.name)) total += a.download_count ?? 0;
-    if (list.length < 100) break;
-  }
-  return total;
+/**
+ * Downloads = Personen mit AIMZU-Konto (jede Person zählt einmal; Updates und Neuinstallationen nicht).
+ * Öffentliche Statistik-Funktion des Supabase-Projekts (wie in der App und auf der Website).
+ */
+export async function fetchDownloads() {
+  const r = await fetch(`${STATS_URL}/rest/v1/rpc/aimzu_stats`, { method: 'POST', headers: { apikey: STATS_KEY, 'Content-Type': 'application/json' }, body: '{}' });
+  if (!r.ok) throw new Error(`Supabase: ${r.status}`);
+  const j = await r.json();
+  if (typeof j.registered !== 'number') throw new Error('Supabase: keine Kontenzahl');
+  return j.registered;
 }
 
 export const counterName = (n) => `${COUNTER_PREFIX} Downloads: ${n.toLocaleString('de-DE')}`;
@@ -59,7 +57,7 @@ export async function syncDownloadsChannel(api, guildId, downloads, { dryRun = f
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const token = process.env.DISCORD_BOT_TOKEN?.trim();
   const guildId = process.env.DISCORD_GUILD_ID?.trim();
-  const downloads = await fetchDownloads(process.env.GITHUB_TOKEN);
+  const downloads = await fetchDownloads();
   console.log(`Downloads gesamt: ${downloads}`);
   if (!token || !guildId) {
     console.log('Kein DISCORD_BOT_TOKEN/DISCORD_GUILD_ID – Discord wird nicht geändert.');

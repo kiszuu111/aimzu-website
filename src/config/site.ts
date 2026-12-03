@@ -32,6 +32,12 @@ export const site = {
   /** Optional: pin a release manually (overrides the automatic lookup). Only use a REAL, published file. */
   release: null as PinnedRelease | null,
 
+  /**
+   * Download counter = number of AIMZU accounts (one per person; updates and reinstalls don't count).
+   * Public values of the app's Supabase project (the publishable key is meant for clients). null = counter hidden.
+   */
+  stats: { url: 'https://gabdyufrzxmvttwkcpyq.supabase.co', key: 'sb_publishable_CPz2neN1NypWWmyA0Exndg_ZuRVsZmG' } as { url: string; key: string } | null,
+
   /** Installer file name pattern inside a GitHub release */
   installerPattern: /^AIMZU-Setup-.*\.exe$/i
 } as const;
