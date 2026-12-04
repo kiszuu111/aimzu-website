@@ -33,6 +33,49 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.4.0',
+    status: 'released',
+    date: '2026-12-04',
+    text: {
+      en: {
+        title: 'Your recordings, your crosshair, your year',
+        added: [
+          'VOD jump: AIMZU finds your own recordings (NVIDIA, Xbox Game Bar, OBS, AMD, Medal …) for a match and jumps straight to round starts, your kills, deaths and spike plays.',
+          'Crosshair studio: paste a Valorant code, preview it, edit colour, outline, lines and errors, copy the code back – up to 30 profiles of your own.',
+          'Year in review: your year in numbers, highest rank, longest win streak, best month and the comparison to last year – with a share card.',
+          '19 new achievements (41 in total) and badges on your share cards.',
+          'Goal suggestions based on your own data – one click to add.'
+        ],
+        improved: ['Measurable coach tasks now tick themselves off once your next matches or runs reach the target.'],
+        fixed: ['RR history was missing new games even though your rank and RR were correct.']
+      },
+      de: {
+        title: 'Deine Aufnahmen, dein Crosshair, dein Jahr',
+        added: [
+          'VOD-Sprung: AIMZU findet deine eigenen Aufnahmen (NVIDIA, Xbox Game Bar, OBS, AMD, Medal …) zu einem Match und springt direkt zu Rundenbeginn, deinen Kills, Toden und Spike-Aktionen.',
+          'Crosshair-Studio: Valorant-Code einfügen, Vorschau ansehen, Farbe, Umrandung, Linien und Fehler bearbeiten, Code zurückkopieren – bis zu 30 eigene Profile.',
+          'Jahresrückblick: dein Jahr in Zahlen, höchster Rank, längste Siegesserie, bester Monat und der Vergleich zum Vorjahr – mit Share-Karte.',
+          '19 neue Erfolge (jetzt 41) und Abzeichen auf deinen Share-Karten.',
+          'Zielvorschläge aus deinen eigenen Daten – mit einem Klick übernehmen.'
+        ],
+        improved: ['Messbare Coach-Aufgaben haken sich jetzt selbst ab, sobald deine nächsten Matches oder Runs das Ziel erreichen.'],
+        fixed: ['Im RR-Verlauf fehlten neue Spiele, obwohl Rank und RR stimmten.']
+      },
+      fr: {
+        title: 'Tes enregistrements, ton viseur, ton année',
+        added: [
+          'Saut VOD : AIMZU trouve tes propres enregistrements (NVIDIA, Xbox Game Bar, OBS, AMD, Medal …) d’un match et saute directement aux débuts de manche, à tes kills, morts et actions avec le spike.',
+          'Studio de viseur : colle un code Valorant, prévisualise-le, modifie couleur, contour, lignes et erreurs, recopie le code – jusqu’à 30 profils personnels.',
+          'Bilan de l’année : ton année en chiffres, rang le plus haut, plus longue série de victoires, meilleur mois et comparaison avec l’année précédente – avec carte à partager.',
+          '19 nouveaux succès (41 au total) et des badges sur tes cartes à partager.',
+          'Objectifs suggérés à partir de tes propres données – à ajouter en un clic.'
+        ],
+        improved: ['Les tâches mesurables du coach se cochent désormais toutes seules dès que tes prochains matchs ou runs atteignent l’objectif.'],
+        fixed: ['L’historique RR n’affichait pas les nouvelles parties alors que ton rang et tes RR étaient corrects.']
+      }
+    }
+  },
+  {
     version: '2.3.0',
     status: 'released',
     date: '2026-12-03',
