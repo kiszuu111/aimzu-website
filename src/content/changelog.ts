@@ -33,6 +33,16 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.4.2',
+    status: 'released',
+    date: '2026-12-04',
+    text: {
+      en: { title: 'Every Riot ID works', added: [], improved: [], fixed: ['Riot IDs with umlauts or other alphabets in the tag (e.g. #Döner) were rejected. Invisible characters that come along when copying from Discord or tracker sites are now removed automatically.'] },
+      de: { title: 'Jede Riot-ID klappt', added: [], improved: [], fixed: ['Riot-IDs mit Umlauten oder anderen Schriftzeichen im Tag (z. B. #Döner) wurden abgelehnt. Unsichtbare Zeichen, die beim Kopieren aus Discord oder von Tracker-Seiten mitkommen, werden jetzt automatisch entfernt.'] },
+      fr: { title: 'Chaque Riot ID fonctionne', added: [], improved: [], fixed: ['Les Riot ID avec des trémas ou d’autres alphabets dans le tag (p. ex. #Döner) étaient refusés. Les caractères invisibles copiés depuis Discord ou des sites de stats sont maintenant supprimés automatiquement.'] }
+    }
+  },
+  {
     version: '2.4.1',
     status: 'released',
     date: '2026-12-04',
