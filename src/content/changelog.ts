@@ -33,6 +33,16 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.4.1',
+    status: 'released',
+    date: '2026-12-04',
+    text: {
+      en: { title: 'Get your key faster', added: [], improved: ['Easier first setup: a direct link to the HenrikDev dashboard and a short step-by-step guide (sign in with Discord → “Get API Key” → “Generate” → paste). The guide is open until you are connected.'], fixed: [] },
+      de: { title: 'Schneller zum Schlüssel', added: [], improved: ['Einfachere Ersteinrichtung: direkter Link zum HenrikDev-Dashboard und eine kurze Schritt-für-Schritt-Anleitung (mit Discord anmelden → „Get API Key“ → „Generate“ → einfügen). Die Anleitung ist aufgeklappt, bis du verbunden bist.'], fixed: [] },
+      fr: { title: 'Ta clé plus vite', added: [], improved: ['Première configuration plus simple : lien direct vers le tableau de bord HenrikDev et un court guide pas à pas (connexion avec Discord → « Get API Key » → « Generate » → coller). Le guide reste ouvert tant que tu n’es pas connecté.'], fixed: [] }
+    }
+  },
+  {
     version: '2.4.0',
     status: 'released',
     date: '2026-12-04',
