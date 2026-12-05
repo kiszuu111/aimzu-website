@@ -33,6 +33,16 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.4.3',
+    status: 'released',
+    date: '2026-12-05',
+    text: {
+      en: { title: 'Sync keeps going when HenrikDev hiccups', added: [], improved: [], fixed: ['"HenrikDev is currently unavailable (HTTP 500)" when connecting or updating: AIMZU now retries server errors automatically, uses a second route for the account check and keeps your saved account data when you press Update. A single failed request (rank, newest match) no longer stops the whole sync.'] },
+      de: { title: 'Sync läuft weiter, wenn HenrikDev hakt', added: [], improved: [], fixed: ['„HenrikDev ist gerade nicht verfügbar (HTTP 500)“ beim Verbinden oder Aktualisieren: AIMZU versucht es bei Serverfehlern jetzt automatisch erneut, nutzt für die Kontoprüfung einen zweiten Weg und behält beim Aktualisieren deine gespeicherten Kontodaten. Ein einzelner Ausfall (Rank, neuestes Match) bricht den Sync nicht mehr ab.'] },
+      fr: { title: 'La synchro continue quand HenrikDev flanche', added: [], improved: [], fixed: ['« HenrikDev est actuellement indisponible (HTTP 500) » lors de la connexion ou de la mise à jour : AIMZU réessaie désormais automatiquement en cas d’erreur serveur, utilise une deuxième voie pour vérifier le compte et garde tes données de compte enregistrées quand tu cliques sur Mettre à jour. Un échec isolé (rang, dernier match) n’interrompt plus toute la synchro.'] }
+    }
+  },
+  {
     version: '2.4.2',
     status: 'released',
     date: '2026-12-04',
