@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Download, Menu, X } from 'lucide-react';
 import { lang, LANG_LABELS, LANGS, setLang, t, type Lang } from '../content';
 import { site } from '../config/site';
-import { useRelease } from '../lib/release';
+import { downloadHref as releaseHref, useRelease } from '../lib/release';
 import { Wordmark } from './LogoMark';
 import { Button, cx } from './ui';
 import { DiscordIcon } from './icons';
@@ -54,7 +54,7 @@ export function Nav({ base = '' }: { base?: string }) {
   const discord = site.discordInvite;
   // Direct installer download once a release is published, otherwise jump to the download section
   const release = useRelease();
-  const downloadHref = release.status === 'available' ? release.release.url : `${base}#download`;
+  const downloadHref = releaseHref(release, `${base}#download`);
 
   return (
     <header className={cx('fixed inset-x-0 top-0 z-50 transition-all duration-500', scrolled || open ? 'border-b border-line bg-bg/75 backdrop-blur-xl' : 'border-b border-transparent')}>

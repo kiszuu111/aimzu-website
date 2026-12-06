@@ -2,7 +2,7 @@ import { lazy, Suspense, useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { ArrowRight, Download, Sparkles } from 'lucide-react';
 import { t } from '../content';
-import { formatCount, useDownloads, useRelease } from '../lib/release';
+import { downloadHref, formatCount, useDownloads, useRelease } from '../lib/release';
 import { Starfield } from './Starfield';
 import { AppWindow } from './AppWindow';
 import { Button, Reveal } from './ui';
@@ -53,7 +53,7 @@ export function Hero() {
 
         <Reveal delay={0.45}>
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
-            <Button href={release.status === 'available' ? release.release.url : '#download'} size="lg" icon={<Download className="h-[18px] w-[18px]" />}>
+            <Button href={downloadHref(release, '#download')} size="lg" icon={<Download className="h-[18px] w-[18px]" />}>
               {t.hero.download}
             </Button>
             <Button href="#features" size="lg" variant="secondary" iconRight={<ArrowRight className="h-4 w-4" />}>

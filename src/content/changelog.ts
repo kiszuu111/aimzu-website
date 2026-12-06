@@ -24,6 +24,8 @@ export interface ChangelogText {
 
 export interface ChangelogEntry {
   version: string;
+  /** "website" = fix of this website only (shown as "Website Fix <version>", no app version, no app update) */
+  kind?: 'app' | 'website';
   /** "upcoming" = in development, not published yet */
   status: 'released' | 'upcoming';
   /** ISO date – required for released versions, null for upcoming ones */
@@ -32,6 +34,17 @@ export interface ChangelogEntry {
 }
 
 export const changelog: ChangelogEntry[] = [
+  {
+    version: '1.1',
+    kind: 'website',
+    status: 'released',
+    date: '2026-12-06',
+    text: {
+      en: { title: '', added: [], improved: [], fixed: [] },
+      de: { title: '', added: [], improved: [], fixed: [] },
+      fr: { title: '', added: [], improved: [], fixed: [] }
+    }
+  },
   {
     version: '2.4.3',
     status: 'released',

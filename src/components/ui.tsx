@@ -14,7 +14,8 @@ type BtnProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 
 /** Link styled as a button (all actions on this site are navigations). External links open safely in a new tab. */
 export function Button({ variant = 'primary', size = 'md', icon, iconRight, disabled, className, children, href, ...rest }: BtnProps) {
-  const external = href?.startsWith('http');
+  // Direct file downloads (installer) stay in the same tab: a new tab would stay empty or get caught by popup blockers / in-app browsers
+  const external = !!href?.startsWith('http') && !/\/releases\/download\//.test(href);
   const cls = cx(
     'group relative inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-wide transition-all duration-300 ease-out-expo',
     size === 'lg' ? 'h-13 px-7 text-[15px]' : 'h-10 px-5 text-sm',

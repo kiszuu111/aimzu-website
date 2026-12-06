@@ -1,26 +1,68 @@
 import { useEffect, useState } from 'react';
-import { site, type PinnedRelease } from '../config/site';
+import { githubUrl, site, type PinnedRelease } from '../config/site';
 import { lang, type Lang } from '../content';
 
 const DATE_LOCALE: Record<Lang, string> = { en: 'en-US', de: 'de-DE', fr: 'fr-FR' };
 
-export type ReleaseState = { status: 'loading' } | { status: 'none' } | { status: 'available'; release: PinnedRelease };
+/**
+ * loading   – GitHub is being asked
+ * none      – GitHub answered: no published installer yet
+ * unknown   – GitHub could not be asked (rate limit of 60 requests/hour per IP, blocker, offline) –
+ *             the download button then links to the public releases page instead of being disabled
+ * available – installer found
+ */
+export type ReleaseState = { status: 'loading' } | { status: 'none' } | { status: 'unknown' } | { status: 'available'; release: PinnedRelease };
+
+/** Public page of the newest release – works without the API (no rate limit). */
+export const releasesPageUrl = githubUrl ? `${githubUrl}/releases/latest` : null;
+
+/** Link for every download button: the installer itself, otherwise the releases page / download section. */
+export function downloadHref(state: ReleaseState, fallback: string): string {
+  if (state.status === 'available') return state.release.url;
+  if (state.status !== 'none' && releasesPageUrl) return releasesPageUrl;
+  return fallback;
+}
+
+const CACHE_KEY = 'aimzu-release';
+
+function readCache(): PinnedRelease | null {
+  try {
+    const r = JSON.parse(localStorage.getItem(CACHE_KEY) ?? 'null') as PinnedRelease | null;
+    return r && typeof r.url === 'string' && r.url.startsWith('https://') && typeof r.version === 'string' ? r : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCache(r: PinnedRelease): void {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(r));
+  } catch {
+    /* private mode – no cache */
+  }
+}
 
 let pending: Promise<ReleaseState> | null = null;
 
 /** Newest published GitHub release with an installer asset (public API, no key). Fetched once per page view. */
 function fetchLatest(owner: string, repo: string): Promise<ReleaseState> {
+  const failed = (): ReleaseState => {
+    // last release this browser saw (a real, published file) – better than no button at all
+    const cached = readCache();
+    return cached ? { status: 'available', release: cached } : { status: 'unknown' };
+  };
   pending ??= fetch(`https://api.github.com/repos/${owner}/${repo}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((j: { tag_name?: string; published_at?: string; assets?: { name: string; size: number; browser_download_url: string }[] } | null): ReleaseState => {
+    .then(async (r): Promise<ReleaseState> => {
+      if (r.status === 404) return { status: 'none' };
+      if (!r.ok) return failed();
+      const j = (await r.json()) as { tag_name?: string; published_at?: string; assets?: { name: string; size: number; browser_download_url: string }[] } | null;
       const asset = j?.assets?.find((a) => site.installerPattern.test(a.name));
       if (!j || !asset || !asset.browser_download_url.startsWith('https://')) return { status: 'none' };
-      return {
-        status: 'available',
-        release: { version: (j.tag_name ?? '').replace(/^v/i, ''), date: j.published_at ?? '', sizeBytes: asset.size, url: asset.browser_download_url }
-      };
+      const release = { version: (j.tag_name ?? '').replace(/^v/i, ''), date: j.published_at ?? '', sizeBytes: asset.size, url: asset.browser_download_url };
+      writeCache(release);
+      return { status: 'available', release };
     })
-    .catch((): ReleaseState => ({ status: 'none' }));
+    .catch(failed);
   return pending;
 }
 
@@ -83,7 +125,7 @@ function start(): void {
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && refresh());
 }
 
-/** Gesamte Downloads (echter Wert von GitHub) – null, solange unbekannt; dann wird nichts angezeigt. */
+/** Personen mit AIMZU-Konto (echter Wert aus Supabase) – null, solange unbekannt; dann wird nichts angezeigt. */
 export function useDownloads(): number | null {
   const [n, setN] = useState<number | null>(current);
   useEffect(() => {

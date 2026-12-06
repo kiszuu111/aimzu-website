@@ -16,7 +16,7 @@ const PAGES = ['/', '/privacy'];
 // Static hosts like GitHub Pages cannot send custom headers (public/_headers only works on Cloudflare),
 // so the same Content-Security-Policy is also delivered as a meta tag.
 const CSP =
-  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests";
+  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://gabdyufrzxmvttwkcpyq.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests";
 
 function sitePlugin(): Plugin {
   return {

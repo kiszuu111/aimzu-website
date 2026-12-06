@@ -7,7 +7,7 @@ export function Changelog() {
   const release = useRelease();
   // Eine als "upcoming" eingetragene Version gilt als veröffentlicht, sobald genau diese Version auf GitHub erschienen ist.
   const entries = changelog.map((e) =>
-    e.status === 'upcoming' && release.status === 'available' && release.release.version === e.version ? { ...e, status: 'released' as const, date: release.release.date } : e
+    e.status === 'upcoming' && e.kind !== 'website' && release.status === 'available' && release.release.version === e.version ? { ...e, status: 'released' as const, date: release.release.date } : e
   );
   return (
     <section id="changelog" className="relative border-t border-line bg-bg-2/60 py-24 md:py-32" aria-labelledby="changelog-title">
@@ -15,7 +15,7 @@ export function Changelog() {
         <SectionHeading id="changelog-title" eyebrow={t.changelog.eyebrow} title={t.changelog.title} />
         <ol className="relative space-y-6 border-l border-line pl-6 md:pl-10">
           {entries.map((e) => (
-            <li key={e.version} className="relative">
+            <li key={`${e.kind ?? 'app'}-${e.version}`} className="relative">
               <span
                 className={cx('absolute top-7 -left-[29px] h-3 w-3 rounded-full border-2 border-bg md:-left-[45px]', e.status === 'released' ? 'bg-cyan' : 'bg-accent shadow-[0_0_0_4px_rgb(57_123_255/0.2)]')}
                 aria-hidden="true"
@@ -23,7 +23,7 @@ export function Changelog() {
               <Reveal>
                 <article className="card p-6 md:p-8">
                   <header className="flex flex-wrap items-center gap-3">
-                    <span className="font-display text-2xl font-bold text-text">v{e.version}</span>
+                    <span className="font-display text-2xl font-bold text-text">{e.kind === 'website' ? `Website Fix ${e.version}` : `v${e.version}`}</span>
                     {e.status === 'upcoming' ? (
                       <span className="chip border-accent/30 bg-accent/10 text-[#9fc2ff]">{t.changelog.upcoming}</span>
                     ) : (
@@ -32,7 +32,7 @@ export function Changelog() {
                       </time>
                     )}
                   </header>
-                  <h3 className="mt-3 text-lg font-semibold text-text">{e.text[lang].title}</h3>
+                  {e.text[lang].title && <h3 className="mt-3 text-lg font-semibold text-text">{e.text[lang].title}</h3>}
                   {(
                     [
                       ['added', t.changelog.added, 'text-cyan'],

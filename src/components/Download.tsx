@@ -1,6 +1,6 @@
 import { Calendar, Cpu, Download as DownloadIcon, HardDrive, Info, Loader2, Tag } from 'lucide-react';
 import { t } from '../content';
-import { formatCount, formatDate, formatSize, useDownloads, useRelease } from '../lib/release';
+import { formatCount, formatDate, formatSize, releasesPageUrl, useDownloads, useRelease } from '../lib/release';
 import { WindowsIcon } from './icons';
 import { Button, Reveal } from './ui';
 
@@ -40,6 +40,10 @@ export function Download() {
                   <Button href={r.url} size="lg" className="h-15 px-9 text-base" icon={<WindowsIcon className="h-5 w-5" />}>
                     {t.download.button}
                   </Button>
+                ) : release.status === 'unknown' && releasesPageUrl ? (
+                  <Button href={releasesPageUrl} size="lg" className="h-15 px-9 text-base" icon={<WindowsIcon className="h-5 w-5" />}>
+                    {t.download.button}
+                  </Button>
                 ) : (
                   <Button size="lg" disabled className="h-15 px-9 text-base" icon={<WindowsIcon className="h-5 w-5" />}>
                     {t.download.soonButton}
@@ -52,7 +56,7 @@ export function Download() {
                   <span className="font-semibold text-text tabular-nums">{t.download.count(formatCount(downloads))}</span>
                 </p>
               )}
-              {!r && release.status !== 'loading' && <p className="mx-auto mt-5 max-w-lg text-sm text-muted">{t.download.soonNote}</p>}
+              {release.status === 'none' && <p className="mx-auto mt-5 max-w-lg text-sm text-muted">{t.download.soonNote}</p>}
 
               <dl className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line text-left md:grid-cols-4">
                 {details.map((d) => (
