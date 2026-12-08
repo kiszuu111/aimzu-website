@@ -35,6 +35,55 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.5.0',
+    status: 'released',
+    date: '2026-12-08',
+    text: {
+      en: {
+        title: 'The new AI coach',
+        added: [
+          'AI coach section: one place for overview, weekly report, coach chat, matches & rounds, decisions, maps, opponents, economy, training plan and local AI – with 7/30/90 days or all time.',
+          'Mistake analysis across all your matches: biggest weaknesses, what really costs you rounds, trends with a significance test, map profiles and combined insights. Only computed from your real match data.',
+          'Decision analyzer: decisions are judged only with what was known at that moment (score, round time, spike), with a better alternative and a jump to the round.',
+          'Your training follows your matches: the coach focus points steer daily training and warm-up, and after every match a match check shows whether you hit your goals.',
+          'Progress over the last 10, 25 and 50 matches, long-term coaching over 12 weeks and a sessions tab that compares good and bad sessions.',
+          'Match analysis: rotations and enemy tendencies, likely paths on the minimap and animated movement between snapshots (marked as calculated, not measured).',
+          'Economy estimate: buy duels, force-buy cost and predicted credits for both teams.'
+        ],
+        improved: ['Valorant terms like in the game (plant, entry, rotates).', 'The AI runs only locally – the old cloud AI option was removed, saved keys are deleted.'],
+        fixed: ['Attack/defence was often wrong because HenrikDev does not always send the side. Sides are now derived from plant/defuse and the half-time rule, saved matches are repaired once.']
+      },
+      de: {
+        title: 'Der neue KI Coach',
+        added: [
+          'Abteilung „KI Coach“: Überblick, Wochenbericht, Coach-Chat, Matches & Runden, Entscheidungen, Maps, Gegner, Economy, Trainingsplan und lokale KI an einem Ort – für 7/30/90 Tage oder gesamt.',
+          'Fehleranalyse über alle deine Matches: größte Schwächen, was dich wirklich Runden kostet, Trends mit Signifikanztest, Map-Profile und kombinierte Erkenntnisse. Nur aus deinen echten Matchdaten berechnet.',
+          'Decision Analyzer: Entscheidungen werden nur mit dem Wissen im jeweiligen Moment bewertet (Spielstand, Rundenzeit, Spike) – mit besserer Alternative und Sprung in die Runde.',
+          'Dein Training folgt deinen Matches: Die Coach-Schwerpunkte steuern Tagestraining und Warm-up, und nach jedem Match zeigt ein Match-Check, ob du deine Ziele erreicht hast.',
+          'Fortschritt über die letzten 10, 25 und 50 Matches, Langzeit-Coaching über 12 Wochen und ein Sessions-Reiter, der gute und schlechte Sessions vergleicht.',
+          'Match-Analyse: Rotationen und Gegner-Tendenzen, wahrscheinliche Laufwege auf der Minimap und animierte Bewegung zwischen den Momentaufnahmen (als berechnet, nicht gemessen gekennzeichnet).',
+          'Economy-Schätzung: Kauf-Duelle, Kosten von Force-Buys und vorhergesagte Credits beider Teams.'
+        ],
+        improved: ['Valorant-Begriffe wie im Spiel (planten, Entry, Rotates).', 'Die KI läuft nur noch lokal – die alte Cloud-KI-Option wurde entfernt, gespeicherte Schlüssel werden gelöscht.'],
+        fixed: ['Angriff/Verteidigung war oft falsch, weil HenrikDev die Seite nicht immer mitschickt. Die Seite wird jetzt aus Plant/Defuse und der Halbzeit-Regel bestimmt, gespeicherte Matches werden einmalig repariert.']
+      },
+      fr: {
+        title: 'Le nouveau coach IA',
+        added: [
+          "Section « Coach IA » : vue d'ensemble, bilan hebdo, chat du coach, matchs & manches, décisions, maps, adversaires, économie, plan d'entraînement et IA locale au même endroit – sur 7/30/90 jours ou au total.",
+          "Analyse des erreurs sur tous tes matchs : plus grosses faiblesses, ce qui te coûte vraiment des manches, tendances avec test de significativité, profils de maps et enseignements combinés. Calculé uniquement à partir de tes vraies données de match.",
+          "Analyseur de décisions : chaque décision est jugée uniquement avec ce qu'on savait à ce moment-là (score, temps de manche, spike), avec une meilleure alternative et un saut vers la manche.",
+          "Ton entraînement suit tes matchs : les axes du coach pilotent l'entraînement du jour et l'échauffement, et après chaque match un check montre si tu as atteint tes objectifs.",
+          'Progrès sur les 10, 25 et 50 derniers matchs, coaching à long terme sur 12 semaines et un onglet Sessions qui compare les bonnes et les mauvaises sessions.',
+          'Analyse de match : rotations et tendances adverses, trajets probables sur la minimap et mouvement animé entre les instantanés (indiqué comme calculé, pas mesuré).',
+          "Estimation de l'économie : duels d'achat, coût des force-buys et crédits prévus pour les deux équipes."
+        ],
+        improved: ['Termes Valorant comme dans le jeu (plant, entry, rotates).', "L'IA tourne uniquement en local – l'ancienne option d'IA dans le cloud a été retirée, les clés enregistrées sont supprimées."],
+        fixed: ["Attaque/défense était souvent faux car HenrikDev n'envoie pas toujours le camp. Il est maintenant déduit du plant/defuse et de la règle de mi-temps, les matchs enregistrés sont réparés une fois."]
+      }
+    }
+  },
+  {
     version: '2.4.4',
     status: 'released',
     date: '2026-12-08',
