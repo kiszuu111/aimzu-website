@@ -35,6 +35,16 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.4.4',
+    status: 'released',
+    date: '2026-12-08',
+    text: {
+      en: { title: 'News in the app', added: ['News button on the home page: every AIMZU update at a glance, a preview of what is coming next and the latest official Valorant news right in the app (via HenrikDev, opens in your browser). Also available with Ctrl+K → "Open news".'], improved: [], fixed: [] },
+      de: { title: 'News in der App', added: ['News-Knopf auf der Startseite: alle AIMZU-Updates auf einen Blick, eine Vorschau auf die nächsten Updates und die aktuellen offiziellen Valorant-News direkt in der App (über HenrikDev, öffnet im Browser). Auch über Strg+K → „News öffnen“.'], improved: [], fixed: [] },
+      fr: { title: "Les actus dans l'appli", added: ["Bouton Actus sur l'accueil : toutes les mises à jour d'AIMZU en un coup d'œil, un aperçu des prochaines mises à jour et les dernières actus officielles de Valorant directement dans l'appli (via HenrikDev, s'ouvre dans le navigateur). Aussi avec Ctrl+K → « Ouvrir les actus »."], improved: [], fixed: [] }
+    }
+  },
+  {
     version: '1.1',
     kind: 'website',
     status: 'released',
