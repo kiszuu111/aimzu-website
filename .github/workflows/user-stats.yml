@@ -1,0 +1,45 @@
+name: User stats
+# Stündlich: Konten (Supabase aimzu_stats → registered/online) + Installer-Downloads (GitHub Releases)
+# als Zeile an stats/history.csv im Branch „stats“ anhängen. Der Branch löst kein Website-Deployment aus.
+# Auswertung lokal: im App-Ordner `npm run users` (neu heute / gestern / 7 Tage).
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: user-stats
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Branch „stats“ holen (beim ersten Lauf anlegen)
+        run: |
+          git init -q stats && cd stats
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          if git fetch -q --depth 1 origin stats; then git checkout -q -b stats FETCH_HEAD; else git checkout -q --orphan stats; fi
+          mkdir -p stats
+          [ -f stats/history.csv ] || echo "time_utc,registered,online,installer_downloads" > stats/history.csv
+      - name: Werte abrufen und anhängen
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          cd stats
+          S=$(curl -sf -X POST "$SUPABASE_URL/rest/v1/rpc/aimzu_stats" -H "apikey: $SUPABASE_ANON_KEY" -H "Content-Type: application/json" -d '{}')
+          REG=$(echo "$S" | jq -r '.registered')
+          ON=$(echo "$S" | jq -r '.online')
+          DL=$(curl -sf -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/releases?per_page=100" | jq '[.[].assets[] | select(.name | endswith(".exe")) | .download_count] | add')
+          echo "$(date -u +%Y-%m-%dT%H:%M:%SZ),$REG,$ON,$DL" >> stats/history.csv
+          tail -1 stats/history.csv
+      - name: Speichern
+        run: |
+          cd stats
+          git config user.name "aimzu-stats"
+          git config user.email "actions@users.noreply.github.com"
+          git add stats/history.csv
+          git commit -q -m "stats $(date -u +%Y-%m-%dT%H:%M)"
+          git push -q origin stats
