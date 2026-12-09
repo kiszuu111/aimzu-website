@@ -2,6 +2,8 @@
 //   roles     Rollen anlegen/angleichen (alle englisch; alte deutsche Namen werden umbenannt)
 //   members   jedes Mitglied ohne „Member“ bekommt „Member“, jeder Bot bekommt „Bot“ (neue wie alte)
 //   reminder  alle 4 Tage in #announcements an die Update-Suche in AIMZU erinnern (mit Bild); --force = sofort
+//   watch     dauerhaft laufen (lokal, z. B. per scripts/discord-watch.mjs im App-Repo): Rollen innerhalb von Sekunden statt
+//             erst beim nächsten (von GitHub oft um 1–2 h verzögerten) Workflow-Lauf
 // Läuft im Workflow .github/workflows/discord-community.yml; wird auch von scripts/discord-setup.mjs im App-Repo genutzt.
 //
 //   DISCORD_BOT_TOKEN=… DISCORD_GUILD_ID=… node scripts/discord-community.mjs members [--dry-run]
@@ -115,7 +117,7 @@ export async function listMembers(api, guildId) {
 }
 
 /** Menschen ohne „Member“ bekommen „Member“, Bots ohne „Bot“ bekommen „Bot“. */
-export async function assignRoles(api, guildId, { dryRun = false, log = console.log } = {}) {
+export async function assignRoles(api, guildId, { dryRun = false, log = console.log, quiet = false } = {}) {
   const roles = await api('GET', `/guilds/${guildId}/roles`);
   const byName = (n) => roles.find((r) => r.name === n)?.id;
   let ids = { member: byName('Member'), bot: byName('Bot') };
@@ -130,8 +132,33 @@ export async function assignRoles(api, guildId, { dryRun = false, log = console.
     if (!dryRun) await api('PUT', `/guilds/${guildId}/members/${m.user.id}/roles/${want}`).catch((e) => log(`    nicht möglich: ${e.message.slice(0, 120)}`));
     given++;
   }
-  log(`Mitglieder: ${members.length} · neu vergeben: ${given}`);
+  if (!quiet || given) log(`Mitglieder: ${members.length} · neu vergeben: ${given}`);
   return given;
+}
+
+/**
+ * Dauerbetrieb: alle checkMs die (eine) Abfrage der Mitgliederzahl – ändert sie sich, sofort Rollen vergeben;
+ * unabhängig davon alle fullMs ein voller Abgleich (Zahl kann bei Discord kurz nachhinken). Läuft, bis der Prozess endet.
+ */
+export async function watchMembers(api, guildId, { log = console.log, checkMs = 20000, fullMs = 5 * 60000 } = {}) {
+  let lastCount = null;
+  let lastFull = 0;
+  log(`Wächter gestartet (Zahl alle ${checkMs / 1000} s, voller Abgleich alle ${fullMs / 60000} min)`);
+  for (;;) {
+    try {
+      const g = await api('GET', `/guilds/${guildId}?with_counts=true`);
+      const count = g.approximate_member_count;
+      if (count !== lastCount || Date.now() - lastFull >= fullMs) {
+        if (lastCount !== null && count !== lastCount) log(`Mitgliederzahl ${lastCount} → ${count}`);
+        await assignRoles(api, guildId, { log, quiet: true });
+        lastCount = count;
+        lastFull = Date.now();
+      }
+    } catch (e) {
+      log('Fehler: ' + (e instanceof Error ? e.message : String(e)).slice(0, 200));
+    }
+    await sleep(checkMs);
+  }
 }
 
 // ───────────── Erinnerung an die Update-Suche ─────────────
@@ -196,8 +223,9 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (task === 'roles') await syncRoles(api, guildId);
   else if (task === 'members') await assignRoles(api, guildId, { dryRun });
   else if (task === 'reminder') await postReminder(api, guildId, { force: process.argv.includes('--force'), dryRun });
+  else if (task === 'watch') await watchMembers(api, guildId);
   else {
-    console.error('Aufruf: node scripts/discord-community.mjs roles|members|reminder [--force] [--dry-run]');
+    console.error('Aufruf: node scripts/discord-community.mjs roles|members|reminder|watch [--force] [--dry-run]');
     process.exit(2);
   }
 }
