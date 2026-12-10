@@ -35,6 +35,64 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.6.0',
+    status: 'released',
+    date: '2026-12-10',
+    text: {
+      en: {
+        title: "Daily training from over 4,000 KovaaK's scenarios",
+        added: [
+          "Daily training now picks from over 4,000 KovaaK's scenarios (every scenario with at least 3,000 players, exact names) plus the scenarios installed on your PC – instead of a fixed list of 23.",
+          'Eight aim skills instead of four groups: wide flicks, reactive flicks, micro-adjustments, head height & timing, fast switching, switching on moving targets, strafe tracking and smooth tracking. Your Valorant weaknesses decide which ones you train.',
+          "Real KovaaK's leaderboards: for the scenarios you play regularly AIMZU shows how many players your high score beats – and your weakest skill gets priority.",
+          'Tilt light: during a session AIMZU warns you when your data points to tilt (losing streak, RR loss, ACS drop, early deaths, late at night). Plus your best time to play by time of day and weekday.',
+          'Duels & crouch in the AI coach: duels by distance and weapon, 1v1 vs. several enemies, death after a kill – with clear advice on when crouch spraying helps and when it does not.',
+          'Deathmatch duels: your last deathmatches are analysed separately (never mixed into stats, RR or the mistake analysis).',
+          'Optional key analysis per duel (off by default): a small helper reads only left mouse, your crouch key and W/A/S/D while Valorant is in the foreground and matches it to your kills – crouched, moving while shooting, tap/burst/spray, standing still after the kill.'
+        ],
+        improved: [
+          'Much more variety: at most one familiar scenario per category (to measure progress), the rest is new; scenarios from the last three days take a break.',
+          'Every scenario in the plan shows the skill it trains; the focus card shows what you train today.'
+        ],
+        fixed: ['Some scenario names in the old base list did not exist in KovaaK\'s under that exact name.']
+      },
+      de: {
+        title: "Tagestraining aus über 4.000 KovaaK's-Szenarien",
+        added: [
+          "Das Tagestraining wählt jetzt aus über 4.000 KovaaK's-Szenarien (alle mit mindestens 3.000 Spielern, exakte Namen) plus den Szenarien, die auf deinem PC installiert sind – statt aus einer festen Liste mit 23.",
+          'Acht Aim-Fähigkeiten statt vier Gruppen: weite Flicks, Reaktions-Flicks, Mikro-Korrekturen, Kopfhöhe & Timing, schneller Zielwechsel, Zielwechsel in Bewegung, Strafe-Tracking und ruhiges Tracking. Deine Valorant-Schwächen bestimmen, was du trainierst.',
+          "Echte KovaaK's-Bestenlisten: Für deine regelmäßig gespielten Szenarien zeigt AIMZU, wie viele Spieler dein Highscore schlägt – und deine schwächste Fähigkeit bekommt Vorrang.",
+          'Tilt-Ampel: AIMZU warnt dich während der Session, wenn deine Daten auf Tilt hindeuten (Niederlagen in Folge, RR-Verlust, ACS-Einbruch, frühe Tode, spät nachts). Dazu deine beste Spielzeit nach Tageszeit und Wochentag.',
+          'Duelle & Crouch im KI Coach: Duelle nach Entfernung und Waffe, 1 gegen 1 vs. mehrere Gegner, Tod nach dem Kill – mit klaren Hinweisen, wann Crouch-Spray hilft und wann nicht.',
+          'Deathmatch-Duelle: deine letzten Deathmatches werden getrennt ausgewertet (nie in Stats, RR oder Fehleranalyse gemischt).',
+          'Optionale Tasten-Auswertung je Duell (standardmäßig aus): Ein kleines Hilfsprogramm liest nur linke Maustaste, deine Crouch-Taste und W/A/S/D, solange Valorant im Vordergrund ist, und gleicht sie mit deinen Kills ab – geduckt, beim Schießen gelaufen, Tap/Burst/Spray, nach dem Kill stehen geblieben.'
+        ],
+        improved: [
+          'Viel mehr Abwechslung: höchstens ein vertrautes Szenario je Kategorie (damit Fortschritt messbar bleibt), der Rest ist neu; Szenarien der letzten drei Tage setzen aus.',
+          'Jedes Szenario im Plan zeigt, welche Fähigkeit es trainiert; die Schwerpunkt-Karte zeigt, was du heute gezielt trainierst.'
+        ],
+        fixed: ["Einige Szenarionamen der alten Grundliste gab es in KovaaK's nicht unter genau diesem Namen."]
+      },
+      fr: {
+        title: "Entraînement quotidien parmi plus de 4 000 scénarios KovaaK's",
+        added: [
+          "L'entraînement quotidien choisit désormais parmi plus de 4 000 scénarios KovaaK's (tous ceux avec au moins 3 000 joueurs, noms exacts) plus les scénarios installés sur ton PC – au lieu d'une liste fixe de 23.",
+          "Huit compétences d'aim au lieu de quatre groupes : flicks larges, flicks réactifs, micro-ajustements, hauteur de tête & timing, changement de cible rapide, changement de cible en mouvement, tracking de strafe et tracking fluide. Tes faiblesses sur Valorant décident de ce que tu travailles.",
+          "Vrais classements KovaaK's : pour les scénarios que tu joues régulièrement, AIMZU montre combien de joueurs ton meilleur score bat – et ta compétence la plus faible passe en priorité.",
+          'Feu anti-tilt : pendant la session, AIMZU te prévient quand tes données indiquent un tilt (défaites d’affilée, perte de RR, chute d’ACS, morts rapides, tard la nuit). En plus, ton meilleur moment pour jouer selon l’heure et le jour.',
+          'Duels & crouch dans le coach IA : duels par distance et par arme, 1 contre 1 vs plusieurs ennemis, mort après un kill – avec des conseils clairs sur quand le crouch spray aide et quand non.',
+          'Duels de deathmatch : tes derniers deathmatchs sont analysés à part (jamais mélangés aux stats, au RR ou à l’analyse des erreurs).',
+          'Analyse optionnelle des touches par duel (désactivée par défaut) : un petit programme lit seulement le clic gauche, ta touche d’accroupissement et W/A/S/D quand Valorant est au premier plan, et les associe à tes kills – accroupi, en mouvement en tirant, tap/burst/spray, immobile après le kill.'
+        ],
+        improved: [
+          'Beaucoup plus de variété : au plus un scénario connu par catégorie (pour mesurer les progrès), le reste est nouveau ; les scénarios des trois derniers jours font une pause.',
+          "Chaque scénario du plan indique la compétence qu'il entraîne ; la carte de l'objectif montre ce que tu travailles aujourd'hui."
+        ],
+        fixed: ["Certains noms de scénarios de l'ancienne liste de base n'existaient pas sous ce nom exact dans KovaaK's."]
+      }
+    }
+  },
+  {
     version: '2.5.0',
     status: 'released',
     date: '2026-12-08',
