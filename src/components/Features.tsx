@@ -1,4 +1,4 @@
-import { BarChart3, Bot, CalendarHeart, Cloud, Crosshair, Dumbbell, Flag, Flame, Gauge, ListChecks, Map as MapIcon, MessageCircle, Sparkles, Swords, Target, TrendingUp, Trophy, Users, type LucideIcon } from 'lucide-react';
+import { Activity, BarChart3, Bot, CalendarHeart, Cloud, Crosshair, Dumbbell, Flag, Flame, Gauge, ListChecks, Map as MapIcon, MessageCircle, Sparkles, Swords, Target, TrendingUp, Trophy, Users, type LucideIcon } from 'lucide-react';
 import { t } from '../content';
 import { Reveal, SectionHeading, spotlight } from './ui';
 
@@ -21,7 +21,8 @@ const ICONS: Record<string, LucideIcon> = {
   recap: CalendarHeart,
   discord: MessageCircle,
   tools: Gauge,
-  cloud: Cloud
+  cloud: Cloud,
+  tilt: Activity
 };
 
 export function Features() {

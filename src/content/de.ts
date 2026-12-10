@@ -30,7 +30,7 @@ export const de: Content = {
     pillSoon: 'Windows-Desktop-App · Bald verfügbar',
     pillAvailable: (v: string) => `Version ${v} ist verfügbar`,
     pillNext: 'Bald: AIMZU 2.0 mit deinem eigenen KI-Coach',
-    pillAi: (v: string) => `AIMZU ${v} · Dein KI-Coach ist da`,
+    pillAi: (v: string) => `AIMZU ${v} · KI Coach & Tagestraining aus 4.000+ Szenarien`,
     title1: 'SMARTER TRAINIEREN.',
     title2: 'BESSER SPIELEN.',
     subtitle: 'Deine Competitive-Performance an einem Ort.',
@@ -76,8 +76,8 @@ export const de: Content = {
         key: 'training',
         title: 'Trainiere jeden Tag.',
         label: 'Tagestraining',
-        text: 'Jeden Tag ein neuer KovaaK’s-Plan für deine Valorant-Schwächen – wird beim Spielen automatisch abgehakt, mit Streak zum Dranbleiben.',
-        points: ['Beginner bis Master', 'Runs automatisch erkannt', 'Tägliche Streak', 'Weitere Vorschläge']
+        text: 'Jeden Tag ein neuer KovaaK’s-Plan aus über 4.000 Szenarien – passend zu deinen Valorant-Schwächen und dem Schwerpunkt deines KI-Coachs. Wird beim Spielen automatisch abgehakt, mit Streak zum Dranbleiben.',
+        points: ['Über 4.000 Szenarien', 'Beginner bis Master', 'Runs automatisch erkannt', 'Tägliche Streak']
       },
       {
         key: 'agents',
@@ -89,16 +89,16 @@ export const de: Content = {
       {
         key: 'coach',
         title: 'Wisse, woran du arbeiten musst.',
-        label: 'Performance-Coach',
-        text: 'Mach aus deinen Leistungsdaten konkrete Trainingsempfehlungen.',
-        points: ['Stärken', 'Schwächen', 'Trainingsempfehlungen', 'Persönliche Ziele']
+        label: 'KI Coach',
+        text: 'Deine größten Fehler aus echten Matches – wie viele Runden sie dich kosten und was du stattdessen machst. Dazu Entscheidungen, Maps, Gegner, Economy, Duelle und ein Wochenbericht.',
+        points: ['Größte Fehler', 'Entscheidungen & Economy', 'Maps & Gegner', 'Duelle & Crouch', 'Rotationen', 'Wochenbericht']
       },
       {
         key: 'achievements',
         title: 'Steig im Level auf.',
         label: 'Erfolge & Level',
         text: 'Sammle XP und Erfolge aus echten Matches, Trainingstagen und Highscores – und vergleiche deine Streak mit Freunden.',
-        points: ['22 Erfolge', 'XP & Level', 'Freundes-Rangliste', 'Monatsrückblick']
+        points: ['47 Erfolge', 'XP & Level', 'Freundes-Rangliste', 'Monatsrückblick']
       }
     ],
     moreTitle: 'Außerdem in AIMZU',
@@ -109,16 +109,16 @@ export const de: Content = {
       { key: 'tools', title: 'Sensi, Prognose, Session-Coach', text: 'cm/360 und eDPI mit Abgleich deiner KovaaK’s-Sensi, eine Rank-Prognose und ein Coach, der in langen Sessions Pausen empfiehlt.' },
       { key: 'cloud', title: 'Kostenloses Online-Konto', text: 'Einmal mit Discord oder E-Mail anmelden – danach zwischen PCs synchronisieren, Freunde hinzufügen und sehen, wer gerade online ist. Deine Daten bleiben lokal, was synchronisiert wird, wählst du selbst.' },
       { key: 'goals', title: 'Ziele', text: 'Rank- und Leistungsziele mit automatischer Fortschrittsanzeige.' },
-      { key: 'ai', title: 'Optionale Cloud-Analyse', text: 'Zusätzlich zum lokalen KI-Coach: eine freiwillige schriftliche Analyse mit Anthropic Claude und deinem eigenen API-Schlüssel – du siehst genau, was gesendet wird.' }
+      { key: 'tilt', title: 'Tilt-Ampel & beste Spielzeit', text: 'Eine Ampel aus deinen letzten Matches zeigt, wann eine Pause besser ist als das nächste Ranked-Spiel – mit Gründen. Dazu, zu welcher Tageszeit und an welchen Tagen du messbar besser spielst.' }
     ]
   },
   ai: {
-    eyebrow: 'Neu in AIMZU 2.0',
+    eyebrow: 'KI Coach · neu in 2.5 & 2.6',
     title: 'DEIN KI-COACH. AUF DEINEM PC.',
-    text: 'AIMZU 2.0 bringt einen eigenen KI-Coach mit. Er erklärt jede Runde, fasst deine Matches zusammen und beantwortet deine Fragen – komplett auf deinem eigenen Computer. Keine Cloud, kein Konto, kein API-Schlüssel.',
+    text: 'Der KI-Coach findet deine größten Fehler in echten Matches, zeigt, wie viele Runden sie kosten und was du stattdessen machst – dazu Entscheidungen, Maps, Gegner, Economy, Duelle und Rotationen. Er erklärt jede Runde und beantwortet deine Fragen – komplett auf deinem eigenen Computer. Keine Cloud-KI, kein API-Schlüssel.',
     pillars: [
       { key: 'rounds', title: 'Jede Runde erklärt', text: 'Warum hast du gewonnen oder verloren? Der Coach geht die Runde durch – First Blood, Trades, Kauf, der entscheidende Moment – und gibt dir einen konkreten Tipp.' },
-      { key: 'match', title: 'Match-Zusammenfassung', text: 'Ein kurzes Fazit, die drei wichtigsten Punkte und ein messbarer Fokus fürs nächste Match – auf Wunsch automatisch nach jedem Spiel.' },
+      { key: 'match', title: 'Deine größten Fehler', text: 'Aus all deinen Matches: welche Fehler am häufigsten passieren, wie viele Runden sie dich kosten und was du stattdessen machst – dazu Fortschritt, Sessions und ein Wochenbericht.' },
       { key: 'chat', title: 'Frag deinen Coach alles', text: '„Welche Agents soll ich in Ranked spielen?“ „Wie komme ich zum nächsten Rank?“ Vorschlagsfrage anklicken oder selbst fragen – zu einer Runde oder deinem ganzen Profil. Dazu ein 7-Tage-Plan per Knopfdruck.' },
       { key: 'honest', title: 'Ehrlich von Grund auf', text: 'Jede Aussage ist gekennzeichnet. Eine automatische Prüfung stuft alles herab, was deine Daten nicht belegen – auch Zahlen, Agents oder Maps, die im Match gar nicht vorkommen.' },
       { key: 'private', title: 'Privat & offline', text: 'Das Modell läuft auf deiner Grafikkarte oder deinem Prozessor. Deine Matches verlassen deinen PC nie.' },
@@ -251,8 +251,8 @@ export const de: Content = {
         key: 'training',
         label: 'Tagestraining',
         title: 'Vorbereitet in jedes Match.',
-        text: 'Wähle deine Stufe von Beginner bis Master und bekomm jeden Tag einen frischen KovaaK’s-Plan. Runs werden automatisch erkannt – schaffst du den Plan, wächst deine Streak.',
-        points: ['4 Stufen', 'Automatisch abgehakt', 'Streak & Rückblick'],
+        text: 'Wähle deine Stufe von Beginner bis Master und bekomm jeden Tag einen frischen KovaaK’s-Plan aus über 4.000 Szenarien – ausgerichtet auf deinen Schwerpunkt, mit Bestenlisten-Vergleich. Runs werden automatisch erkannt – schaffst du den Plan, wächst deine Streak.',
+        points: ['4 Stufen', 'Über 4.000 Szenarien', 'Automatisch abgehakt', 'Streak & Rückblick'],
         image: 'training',
         alt: 'AIMZU-Trainingsseite mit Schwerpunkt, Plan und Trainingsbalance'
       },
@@ -260,8 +260,8 @@ export const de: Content = {
         key: 'achievements',
         label: 'Erfolge & Level',
         title: 'Fortschritt, den du siehst.',
-        text: 'Sammle XP und 22 Erfolge aus Matches, Trainingstagen und Highscores und vergleiche deine Streak mit Freunden.',
-        points: ['XP & Level', '22 Erfolge', 'Freundes-Rangliste'],
+        text: 'Sammle XP und 47 Erfolge aus Matches, Trainingstagen und Highscores und vergleiche deine Streak mit Freunden.',
+        points: ['XP & Level', '47 Erfolge', 'Freundes-Rangliste'],
         image: 'achievements',
         alt: 'AIMZU-Erfolgsseite mit Level, XP-Quellen und freigeschalteten Erfolgen'
       }
@@ -303,7 +303,7 @@ export const de: Content = {
     text: 'Vernetze dich mit anderen Competitive-Spielern, gib Feedback und bleib auf dem Laufenden.',
     button: 'DISCORD BEITRETEN',
     soonButton: 'DISCORD BALD VERFÜGBAR',
-    planned: 'Geplante Kanäle',
+    planned: 'Kanäle auf dem Server',
     channels: [
       { key: 'announcements', title: 'Ankündigungen', text: 'Release-News und wichtige Infos.' },
       { key: 'updates', title: 'Updates', text: 'Changelogs und Vorschau auf neue Funktionen.' },
@@ -377,7 +377,7 @@ export const de: Content = {
       },
       {
         q: 'Wo bekomme ich Hilfe?',
-        a: 'Support gibt es bald auf dem AIMZU-Discord-Server. Der Einladungslink erscheint auf dieser Website.'
+        a: 'Auf dem AIMZU-Discord-Server (Link oben unter „Discord“) – mit Kanälen für Support, Fehlermeldungen und Vorschläge.'
       }
     ]
   },

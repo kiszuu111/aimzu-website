@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react';
 import type { Lang } from './index';
 
-export const PRIVACY_UPDATED: Record<Lang, string> = { de: '3. Dezember 2026', en: 'December 3, 2026', fr: '3 décembre 2026' };
+export const PRIVACY_UPDATED: Record<Lang, string> = { de: '10. Dezember 2026', en: 'December 10, 2026', fr: '10 décembre 2026' };
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 const code = (s: string) => <code className="rounded bg-white/[0.06] px-1.5 py-0.5 text-[13px] text-text">{s}</code>;
@@ -10,7 +10,6 @@ const L = {
   gh: 'https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement',
   supa: 'https://supabase.com/privacy',
   discord: 'https://discord.com/privacy',
-  anthropic: 'https://www.anthropic.com/legal/privacy',
   hf: 'https://huggingface.co/privacy'
 };
 
@@ -114,7 +113,7 @@ export const privacy: Record<Lang, PrivacyContent> = {
             <li><strong>Valorant-Sync</strong>: Riot-ID und dein eigener HenrikDev-Schlüssel gehen an api.henrikdev.xyz (Community-Dienst, nicht mit Riot Games verbunden), um Matches und RR abzurufen.</li>
             <li><strong>KovaaK's-Playlist-Suche</strong>: nur der eingegebene Playlist-Code geht an kovaaks.com, wenn er lokal nicht gefunden wird – abschaltbar. Deine Stats-Dateien werden nur lokal gelesen.</li>
             <li><strong>Lokale KI</strong>: Laufzeit und Modell werden einmalig von GitHub bzw. Hugging Face heruntergeladen (<a href={L.hf} {...ext}>Datenschutz Hugging Face</a>). Danach läuft die KI offline; deine Spieldaten verlassen den PC nicht.</li>
-            <li><strong>Optionale Claude-Auswertung</strong>: eine anonymisierte Zusammenfassung (keine Riot-ID, kein Name, keine Mitspieler) geht mit deinem eigenen Schlüssel an Anthropic – nur nach Zustimmung und jedes Mal mit Vorschau. <a href={L.anthropic} {...ext}>Datenschutz Anthropic</a>.</li>
+            <li><strong>Tasten-Mechanik</strong> (optional, standardmäßig aus): Nur wenn du sie einschaltest und nur solange VALORANT das aktive Fenster ist, erfasst AIMZU, wann linke Maustaste, Crouch-Taste und W/A/S/D gedrückt werden, um deine Duelle auszuwerten. Die Rohdaten bleiben 14 Tage auf deinem PC, werden nicht synchronisiert und an niemanden gesendet.</li>
           </ul>
         )
       },
@@ -213,7 +212,7 @@ export const privacy: Record<Lang, PrivacyContent> = {
             <li><strong>Valorant sync</strong>: your Riot ID and your own HenrikDev key are sent to api.henrikdev.xyz (community service, not affiliated with Riot Games) to retrieve matches and RR.</li>
             <li><strong>KovaaK's playlist lookup</strong>: only the playlist code you enter is sent to kovaaks.com if it is not found locally – can be turned off. Your stats files are read locally only.</li>
             <li><strong>Local AI</strong>: runtime and model are downloaded once from GitHub and Hugging Face (<a href={L.hf} {...ext}>Hugging Face privacy</a>). Afterwards the AI runs offline; your game data never leaves your PC.</li>
-            <li><strong>Optional Claude analysis</strong>: an anonymized summary (no Riot ID, name or teammates) is sent to Anthropic with your own key – only after consent and each time with a preview. <a href={L.anthropic} {...ext}>Anthropic privacy</a>.</li>
+            <li><strong>Key mechanics</strong> (optional, off by default): only when you turn it on and only while VALORANT is the active window, AIMZU records when the left mouse button, crouch key and W/A/S/D are pressed to analyse your duels. The raw data stays on your PC for 14 days, is never synced and never sent to anyone.</li>
           </ul>
         )
       },
@@ -309,7 +308,7 @@ export const privacy: Record<Lang, PrivacyContent> = {
             <li><strong>Synchro Valorant</strong> : ton Riot ID et ta propre clé HenrikDev sont envoyés à api.henrikdev.xyz (service communautaire, non affilié à Riot Games) pour récupérer matchs et RR.</li>
             <li><strong>Recherche de playlist KovaaK's</strong> : seul le code saisi est envoyé à kovaaks.com s’il n’est pas trouvé en local – désactivable. Tes fichiers de stats ne sont lus qu’en local.</li>
             <li><strong>IA locale</strong> : moteur et modèle sont téléchargés une fois depuis GitHub et Hugging Face (<a href={L.hf} {...ext}>confidentialité Hugging Face</a>). Ensuite l’IA tourne hors ligne ; tes données de jeu ne quittent pas ton PC.</li>
-            <li><strong>Analyse Claude facultative</strong> : un résumé anonymisé (sans Riot ID, nom ni coéquipiers) est envoyé à Anthropic avec ta propre clé – seulement après accord et à chaque fois avec un aperçu. <a href={L.anthropic} {...ext}>Confidentialité Anthropic</a>.</li>
+            <li><strong>Mécanique des touches</strong> (facultative, désactivée par défaut) : seulement si tu l’actives et uniquement quand VALORANT est la fenêtre active, AIMZU enregistre quand le clic gauche, la touche accroupi et W/A/S/D sont pressés pour analyser tes duels. Les données brutes restent 14 jours sur ton PC, ne sont jamais synchronisées ni envoyées à qui que ce soit.</li>
           </ul>
         )
       },

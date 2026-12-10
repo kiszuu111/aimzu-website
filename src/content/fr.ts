@@ -30,7 +30,7 @@ export const fr: Content = {
     pillSoon: 'Application Windows · Bientôt disponible',
     pillAvailable: (v: string) => `La version ${v} est disponible`,
     pillNext: 'Bientôt : AIMZU 2.0 avec ton propre coach IA',
-    pillAi: (v: string) => `AIMZU ${v} · Ton coach IA est là`,
+    pillAi: (v: string) => `AIMZU ${v} · Coach IA & entraînement parmi 4 000+ scénarios`,
     title1: 'ENTRAÎNE-TOI MIEUX.',
     title2: 'JOUE MIEUX.',
     subtitle: 'Toute ta performance compétitive au même endroit.',
@@ -76,8 +76,8 @@ export const fr: Content = {
         key: 'training',
         title: 'Entraîne-toi chaque jour.',
         label: 'Entraînement du jour',
-        text: 'Un nouveau plan KovaaK’s chaque jour pour tes faiblesses sur Valorant – coché automatiquement pendant que tu joues, avec une série pour tenir le rythme.',
-        points: ['Débutant à Maître', 'Runs détectés automatiquement', 'Série quotidienne', 'Autres suggestions']
+        text: 'Un nouveau plan KovaaK’s chaque jour parmi plus de 4 000 scénarios – adapté à tes faiblesses sur Valorant et à la priorité de ton coach IA. Coché automatiquement pendant que tu joues, avec une série pour tenir le rythme.',
+        points: ['4 000+ scénarios', 'Débutant à Maître', 'Runs détectés automatiquement', 'Série quotidienne']
       },
       {
         key: 'agents',
@@ -89,16 +89,16 @@ export const fr: Content = {
       {
         key: 'coach',
         title: 'Sache quoi améliorer.',
-        label: 'Coach de performance',
-        text: 'Transforme tes données en recommandations d’entraînement concrètes.',
-        points: ['Points forts', 'Points faibles', 'Recommandations', 'Objectifs personnels']
+        label: 'Coach IA',
+        text: 'Tes plus grosses erreurs tirées de vrais matchs – combien de manches elles te coûtent et quoi faire à la place. Plus décisions, maps, adversaires, économie, duels et un rapport hebdomadaire.',
+        points: ['Plus grosses erreurs', 'Décisions & économie', 'Maps & adversaires', 'Duels & accroupi', 'Rotations', 'Rapport hebdo']
       },
       {
         key: 'achievements',
         title: 'Monte en niveau.',
         label: 'Succès & niveau',
         text: 'Gagne de l’XP et des succès grâce à tes vrais matchs, jours d’entraînement et records – et compare ta série avec tes amis.',
-        points: ['22 succès', 'XP & niveau', 'Classement entre amis', 'Bilan mensuel']
+        points: ['47 succès', 'XP & niveau', 'Classement entre amis', 'Bilan mensuel']
       }
     ],
     moreTitle: 'Aussi dans AIMZU',
@@ -109,16 +109,16 @@ export const fr: Content = {
       { key: 'tools', title: 'Sensibilité, prévision, coach de session', text: 'cm/360 et eDPI avec vérification de ta sensibilité KovaaK’s, une prévision de rang et un coach qui conseille des pauses pendant les longues sessions.' },
       { key: 'cloud', title: 'Compte en ligne gratuit', text: 'Connecte-toi une fois avec Discord ou par e-mail – puis synchronise plusieurs PC, ajoute des amis et vois qui est en ligne. Tes données restent en local et tu choisis ce qui est synchronisé.' },
       { key: 'goals', title: 'Objectifs', text: 'Objectifs de rang et de performance avec suivi automatique.' },
-      { key: 'ai', title: 'Analyse cloud optionnelle', text: 'En plus du coach IA local : une analyse écrite facultative avec Anthropic Claude et ta propre clé API – tu vois exactement ce qui est envoyé.' }
+      { key: 'tilt', title: 'Feu anti-tilt & meilleur moment pour jouer', text: 'Un feu tricolore basé sur tes derniers matchs montre quand une pause vaut mieux que la prochaine ranked – avec les raisons. Et à quelle heure et quels jours tu joues mesurablement mieux.' }
     ]
   },
   ai: {
-    eyebrow: 'Nouveau dans AIMZU 2.0',
+    eyebrow: 'Coach IA · nouveau en 2.5 & 2.6',
     title: 'TON COACH IA. SUR TON PC.',
-    text: 'AIMZU 2.0 intègre son propre coach IA. Il explique chaque manche, résume tes matchs et répond à tes questions – entièrement sur ton ordinateur. Pas de cloud, pas de compte, pas de clé API.',
+    text: 'Le coach IA trouve tes plus grosses erreurs dans de vrais matchs, montre combien de manches elles coûtent et quoi faire à la place – plus décisions, maps, adversaires, économie, duels et rotations. Il explique chaque manche et répond à tes questions – entièrement sur ton ordinateur. Pas d’IA dans le cloud, pas de clé API.',
     pillars: [
       { key: 'rounds', title: 'Chaque manche expliquée', text: 'Pourquoi as-tu gagné ou perdu ? Le coach reprend la manche – first blood, trades, achats, le moment décisif – et te donne un conseil concret.' },
-      { key: 'match', title: 'Résumé du match', text: 'Un bilan court, les trois points clés et un objectif mesurable pour ton prochain match – automatiquement après chaque partie si tu le souhaites.' },
+      { key: 'match', title: 'Tes plus grosses erreurs', text: 'Sur tous tes matchs : quelles erreurs reviennent le plus, combien de manches elles te coûtent et quoi faire à la place – plus progression, sessions et rapport hebdomadaire.' },
       { key: 'chat', title: 'Demande tout à ton coach', text: '« Quels agents jouer en classé ? » « Comment atteindre le rang suivant ? » Clique sur une question suggérée ou pose la tienne – sur une manche ou sur tout ton profil. Plus un plan sur 7 jours en un clic.' },
       { key: 'honest', title: 'Honnête par conception', text: 'Chaque affirmation est étiquetée. Une vérification automatique déclasse tout ce que tes données ne prouvent pas – y compris des chiffres, agents ou cartes absents du match.' },
       { key: 'private', title: 'Privé & hors ligne', text: 'Le modèle tourne sur ta carte graphique ou ton processeur. Tes matchs ne quittent jamais ton PC.' },
@@ -251,8 +251,8 @@ export const fr: Content = {
         key: 'training',
         label: 'Entraînement du jour',
         title: 'Arrive préparé.',
-        text: 'Choisis ton niveau de Débutant à Maître et reçois chaque jour un nouveau plan KovaaK’s. Les runs sont détectés automatiquement – termine le plan et ta série grandit.',
-        points: ['4 niveaux', 'Coché automatiquement', 'Série & bilan'],
+        text: 'Choisis ton niveau de Débutant à Maître et reçois chaque jour un nouveau plan KovaaK’s parmi plus de 4 000 scénarios – aligné sur ta priorité, avec comparaison aux classements. Les runs sont détectés automatiquement – termine le plan et ta série grandit.',
+        points: ['4 niveaux', '4 000+ scénarios', 'Coché automatiquement', 'Série & bilan'],
         image: 'training',
         alt: 'Page d’entraînement AIMZU avec priorité, plan et équilibre d’entraînement'
       },
@@ -260,8 +260,8 @@ export const fr: Content = {
         key: 'achievements',
         label: 'Succès & niveau',
         title: 'Une progression visible.',
-        text: 'Gagne de l’XP et 22 succès grâce aux matchs, jours d’entraînement et records, et compare ta série avec tes amis.',
-        points: ['XP & niveau', '22 succès', 'Classement entre amis'],
+        text: 'Gagne de l’XP et 47 succès grâce aux matchs, jours d’entraînement et records, et compare ta série avec tes amis.',
+        points: ['XP & niveau', '47 succès', 'Classement entre amis'],
         image: 'achievements',
         alt: 'Page des succès d’AIMZU avec niveau, sources d’XP et succès débloqués'
       }
@@ -303,7 +303,7 @@ export const fr: Content = {
     text: 'Échange avec d’autres joueurs compétitifs, donne ton avis et reste informé.',
     button: 'REJOINDRE NOTRE DISCORD',
     soonButton: 'DISCORD BIENTÔT',
-    planned: 'Salons prévus',
+    planned: 'Salons du serveur',
     channels: [
       { key: 'announcements', title: 'Annonces', text: 'Sorties et informations importantes.' },
       { key: 'updates', title: 'Mises à jour', text: 'Notes de version et aperçus des prochaines fonctionnalités.' },
@@ -377,7 +377,7 @@ export const fr: Content = {
       },
       {
         q: 'Où obtenir de l’aide ?',
-        a: 'Le support sera bientôt disponible sur le serveur Discord d’AIMZU. Le lien d’invitation sera publié sur ce site.'
+        a: 'Sur le serveur Discord d’AIMZU (lien en haut sous « Discord ») – avec des salons pour le support, les bugs et les suggestions.'
       }
     ]
   },

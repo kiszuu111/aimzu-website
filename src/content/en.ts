@@ -31,7 +31,7 @@ export const en = {
     /** shown while the newest published release is older than 2.0 */
     pillNext: 'Coming soon: AIMZU 2.0 with your own AI coach',
     /** shown once 2.x is published */
-    pillAi: (v: string) => `AIMZU ${v} · Your AI coach is here`,
+    pillAi: (v: string) => `AIMZU ${v} · AI coach & daily training from 4,000+ scenarios`,
     title1: 'TRAIN SMARTER.',
     title2: 'PLAY BETTER.',
     subtitle: 'Your competitive performance, all in one place.',
@@ -77,8 +77,8 @@ export const en = {
         key: 'training',
         title: 'Train Every Day.',
         label: 'Daily Training',
-        text: 'A new KovaaK’s plan every day for your Valorant weaknesses – ticked off automatically while you play, with a streak to keep you going.',
-        points: ['Beginner to Master', 'Auto-detected runs', 'Daily streak', 'More suggestions']
+        text: 'A fresh KovaaK’s plan every day from more than 4,000 scenarios – matched to your Valorant weaknesses and your AI coach’s focus. Ticked off automatically while you play, with a streak to keep you going.',
+        points: ['4,000+ scenarios', 'Beginner to Master', 'Runs detected automatically', 'Daily streak']
       },
       {
         key: 'agents',
@@ -90,16 +90,16 @@ export const en = {
       {
         key: 'coach',
         title: 'Know What to Improve.',
-        label: 'Performance Coach',
-        text: 'Turn your performance data into actionable training recommendations.',
-        points: ['Strengths', 'Weaknesses', 'Training Recommendations', 'Personal Goals']
+        label: 'AI Coach',
+        text: 'Your biggest mistakes from real matches – how many rounds they cost you and what to do instead. Plus decisions, maps, opponents, economy, duels and a weekly report.',
+        points: ['Biggest mistakes', 'Decisions & economy', 'Maps & opponents', 'Duels & crouch', 'Rotations', 'Weekly report']
       },
       {
         key: 'achievements',
         title: 'Level Up.',
         label: 'Achievements & Level',
         text: 'Earn XP and achievements from real matches, training days and highscores – and compare streaks with your friends.',
-        points: ['22 achievements', 'XP & level', 'Friends leaderboard', 'Monthly recap']
+        points: ['47 achievements', 'XP & level', 'Friends leaderboard', 'Monthly recap']
       }
     ],
     moreTitle: 'Also inside AIMZU',
@@ -110,16 +110,16 @@ export const en = {
       { key: 'tools', title: 'Sensitivity, forecast, session coach', text: 'cm/360 and eDPI with a check against your KovaaK’s sensitivity, a rank forecast and a coach that suggests breaks during long sessions.' },
       { key: 'cloud', title: 'Free online account', text: 'Sign in once with Discord or e-mail – then sync between PCs, add friends and see who is online. Your data stays local and you choose what gets synced.' },
       { key: 'goals', title: 'Goals', text: 'Rank and performance goals with automatic progress tracking.' },
-      { key: 'ai', title: 'Optional cloud analysis', text: 'In addition to the local AI coach: an opt-in written analysis with Anthropic Claude and your own API key – you see exactly what is sent.' }
+      { key: 'tilt', title: 'Tilt light & best time to play', text: 'A traffic light built from your recent matches shows when a break beats the next ranked game – with reasons. Plus the time of day and days of the week you measurably play best.' }
     ]
   },
   ai: {
-    eyebrow: 'New in AIMZU 2.0',
+    eyebrow: 'AI Coach · new in 2.5 & 2.6',
     title: 'YOUR AI COACH. ON YOUR PC.',
-    text: 'AIMZU 2.0 brings its own AI coach. It explains every round, sums up your matches and answers your questions – running completely on your own computer. No cloud, no account, no API key.',
+    text: 'The AI coach finds your biggest mistakes in real matches, shows how many rounds they cost and what to do instead – plus decisions, maps, opponents, economy, duels and rotations. It explains every round and answers your questions – running completely on your own computer. No cloud AI, no API key.',
     pillars: [
       { key: 'rounds', title: 'Every round explained', text: 'Why did you win or lose? The coach walks through the round – first blood, trades, buys, the decisive moment – and gives you a concrete tip.' },
-      { key: 'match', title: 'Match summary', text: 'A short verdict, the three points that mattered most and one measurable focus for your next match.' },
+      { key: 'match', title: 'Your biggest mistakes', text: 'Across all your matches: which mistakes happen most, how many rounds they cost you and what to do instead – plus progress, sessions and a weekly report.' },
       { key: 'chat', title: 'Ask your coach anything', text: '“Which agents should I play in ranked?” “How do I reach the next rank?” Click a suggested question or ask your own – about a round or your whole profile. Plus a 7-day plan at the push of a button.' },
       { key: 'honest', title: 'Honest by design', text: 'Every statement is labelled. An automatic check downgrades anything your data doesn’t support – including numbers that appear nowhere in the match.' },
       { key: 'private', title: 'Private & offline', text: 'The model runs on your graphics card or processor. Your matches never leave your PC.' },
@@ -252,8 +252,8 @@ export const en = {
         key: 'training',
         label: 'Daily Training',
         title: 'Show up prepared.',
-        text: 'Pick your level from Beginner to Master and get a fresh KovaaK’s plan every day. Runs are detected automatically – finish the plan and your streak grows.',
-        points: ['4 levels', 'Automatic tick-off', 'Streak & recap'],
+        text: 'Pick your level from Beginner to Master and get a fresh KovaaK’s plan every day from more than 4,000 scenarios – aligned with your focus, with leaderboard comparison. Runs are detected automatically – finish the plan and your streak grows.',
+        points: ['4 levels', '4,000+ scenarios', 'Automatic tick-off', 'Streak & recap'],
         image: 'training',
         alt: 'AIMZU training page with focus area, plan and training balance'
       },
@@ -261,8 +261,8 @@ export const en = {
         key: 'achievements',
         label: 'Achievements & Level',
         title: 'Progress you can see.',
-        text: 'Earn XP and 22 achievements from matches, training days and highscores, and compare your streak with friends.',
-        points: ['XP & level', '22 achievements', 'Friends leaderboard'],
+        text: 'Earn XP and 47 achievements from matches, training days and highscores, and compare your streak with friends.',
+        points: ['XP & level', '47 achievements', 'Friends leaderboard'],
         image: 'achievements',
         alt: 'AIMZU achievements page with level, XP sources and unlocked achievements'
       }
@@ -304,7 +304,7 @@ export const en = {
     text: 'Connect with other competitive players, share feedback and stay up to date.',
     button: 'JOIN OUR DISCORD',
     soonButton: 'DISCORD COMING SOON',
-    planned: 'Planned channels',
+    planned: 'Channels on the server',
     channels: [
       { key: 'announcements', title: 'Announcements', text: 'Release news and important information.' },
       { key: 'updates', title: 'Updates', text: 'Changelogs and previews of upcoming features.' },
@@ -379,7 +379,7 @@ export const en = {
       },
       {
         q: 'Where can I get support?',
-        a: 'Support will be available in the AIMZU Discord server, which is coming soon. The invite link will be posted on this website.'
+        a: 'In the AIMZU Discord server (link above under “Discord”) – with channels for support, bug reports and ideas.'
       }
     ]
   },
