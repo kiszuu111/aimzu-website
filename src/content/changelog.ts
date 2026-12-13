@@ -35,6 +35,61 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.7.0',
+    status: 'released',
+    date: '2026-12-13',
+    text: {
+      en: {
+        title: 'Weekly review and a new look',
+        added: [
+          'Weekly review: a new button on the home screen opens your week on one page – overview with charts, improvement in %, strengths & weaknesses, maps & agents, training and your plan for next week. Browse back to earlier weeks.',
+          'Top X % in your rank: AIMZU compares your games with the players of the same rank from your own lobbies (marked as an estimate).',
+          'Agent stats per act: pick an act on the Agents page (e.g. “V26 · Act VI”) and see your agents, recommendations and stats for just that act.'
+        ],
+        improved: [
+          'New look across the app: every page builds itself up with a short animation when you open it or switch tabs, numbers count up, bars and charts fill smoothly; new page headers and sliding highlights in the sidebar and tabs.',
+          '“Reduce motion” now turns off all of these effects (charts still fill calmly).'
+        ],
+        fixed: [
+          "The Play button started KovaaK's but did not load the scenario – it now opens the scenario directly.",
+          'The name of the local match source is now translated.'
+        ]
+      },
+      de: {
+        title: 'Wochenrückblick und neues Design',
+        added: [
+          'Wochenrückblick: ein neuer Knopf auf der Startseite öffnet deine Woche auf einer Seite – Überblick mit Diagrammen, Verbesserung in %, Stärken & Schwächen, Maps & Agents, Training und dein Plan für nächste Woche. Frühere Wochen lassen sich durchblättern.',
+          'Top X % in deinem Rank: AIMZU vergleicht deine Partien mit den Spielern im selben Rank aus deinen eigenen Lobbys (als Schätzung gekennzeichnet).',
+          'Agent-Stats je Act: auf der Agents-Seite einen Act wählen (z. B. „V26 · Akt VI“) und deine Agents, Empfehlungen und Werte nur für diesen Act sehen.'
+        ],
+        improved: [
+          'Neues Design in der ganzen App: jede Seite baut sich beim Öffnen und beim Tab-Wechsel kurz animiert auf, Zahlen zählen hoch, Balken und Diagramme füllen sich ruhig; neue Seitenköpfe und gleitende Markierungen in Seitenleiste und Tabs.',
+          '„Bewegung reduzieren“ schaltet all diese Effekte ab (Diagramme füllen sich weiter ruhig).'
+        ],
+        fixed: [
+          "Der Spielen-Knopf hat KovaaK's gestartet, aber das Szenario nicht geladen – jetzt öffnet er das Szenario direkt.",
+          'Der Name der lokalen Match-Quelle wird jetzt übersetzt.'
+        ]
+      },
+      fr: {
+        title: 'Bilan hebdo et nouveau design',
+        added: [
+          "Bilan hebdo : un nouveau bouton sur l'accueil ouvre ta semaine sur une page – vue d'ensemble avec graphiques, progression en %, forces et faiblesses, maps et agents, entraînement et ton plan pour la semaine suivante. Tu peux revenir aux semaines précédentes.",
+          'Top X % dans ton rang : AIMZU compare tes parties aux joueurs du même rang de tes propres lobbys (indiqué comme estimation).',
+          'Stats des agents par acte : choisis un acte sur la page Agents (p. ex. « V26 · Acte VI ») et vois tes agents, recommandations et stats pour cet acte uniquement.'
+        ],
+        improved: [
+          "Nouveau design dans toute l'application : chaque page se construit avec une courte animation à l'ouverture et au changement d'onglet, les chiffres défilent, barres et graphiques se remplissent en douceur ; nouveaux en-têtes de page et repères glissants dans la barre latérale et les onglets.",
+          '« Réduire les animations » désactive tous ces effets (les graphiques se remplissent toujours en douceur).'
+        ],
+        fixed: [
+          "Le bouton Jouer lançait KovaaK's sans charger le scénario – il ouvre maintenant le scénario directement.",
+          'Le nom de la source locale des matchs est maintenant traduit.'
+        ]
+      }
+    }
+  },
+  {
     version: '2.6.0',
     status: 'released',
     date: '2026-12-10',
