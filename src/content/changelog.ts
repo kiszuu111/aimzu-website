@@ -35,6 +35,40 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.7.1',
+    status: 'released',
+    date: '2026-12-13',
+    text: {
+      en: {
+        title: 'Notice when your API key expires',
+        added: [
+          'If your HenrikDev key expires, AIMZU shows a notice at the top and sends a Windows notification. Just copy a new key from the dashboard – AIMZU picks it up automatically and keeps loading your matches.',
+          'A short notice when Valorant is not connected yet (can be hidden for 7 days).'
+        ],
+        improved: [],
+        fixed: []
+      },
+      de: {
+        title: 'Hinweis bei abgelaufenem API-Schlüssel',
+        added: [
+          'Läuft dein HenrikDev-Schlüssel ab, zeigt AIMZU oben einen Hinweis und meldet sich per Windows-Benachrichtigung. Neuen Schlüssel im Dashboard einfach kopieren – AIMZU übernimmt ihn automatisch und lädt deine Matches weiter.',
+          'Kurzer Hinweis, wenn Valorant noch nicht verbunden ist (für 7 Tage ausblendbar).'
+        ],
+        improved: [],
+        fixed: []
+      },
+      fr: {
+        title: 'Alerte quand ta clé API expire',
+        added: [
+          'Si ta clé HenrikDev expire, AIMZU affiche une alerte en haut et envoie une notification Windows. Copie simplement une nouvelle clé depuis le tableau de bord – AIMZU la reprend automatiquement et continue de charger tes matchs.',
+          "Une courte alerte quand Valorant n'est pas encore connecté (masquable pendant 7 jours)."
+        ],
+        improved: [],
+        fixed: []
+      }
+    }
+  },
+  {
     version: '2.7.0',
     status: 'released',
     date: '2026-12-13',
