@@ -62,7 +62,7 @@ Only use status `released` with the real publication date.
 
 ## Adding a language
 
-Available: English, German, French. The language is chosen from `?lang=`, the saved choice (switcher in the navigation) or the browser language.
+Available: English, German, French. English is the default. `?lang=` or the saved choice (switcher in the navigation) overrides it.
 To add one, copy `src/content/en.ts` (e.g. `es.ts`), translate the values (the type `Content` checks that nothing is missing) and register it in `LANGS` in `src/content/index.ts`.
 
 ---

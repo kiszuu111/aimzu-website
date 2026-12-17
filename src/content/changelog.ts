@@ -35,6 +35,40 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.7.2',
+    status: 'released',
+    date: '2026-12-17',
+    text: {
+      en: {
+        title: 'Stay signed in, and English by default',
+        added: [
+          '“Stay signed in” is now a choice right on the sign-in screen, for Discord and email. Turn it off on a shared PC and AIMZU asks you to sign in again after closing. You can change it any time in the settings.',
+          'Switch between English, German and French right on the sign-in screen.'
+        ],
+        improved: ['New installs and the website now start in English. If you already use AIMZU, the app keeps your current language.', 'The sign-in screen now fits small windows.'],
+        fixed: ['A few texts that were still German in the English app, for example the buttons when restoring a backup.']
+      },
+      de: {
+        title: 'Angemeldet bleiben und Englisch als Standard',
+        added: [
+          '„Angemeldet bleiben“ kannst du jetzt direkt im Anmeldefenster wählen, für Discord und E-Mail. An fremden PCs einfach ausschalten: Dann fragt AIMZU nach dem Schließen wieder nach der Anmeldung. Jederzeit änderbar in den Einstellungen.',
+          'Sprache schon im Anmeldefenster umschalten: Englisch, Deutsch oder Französisch.'
+        ],
+        improved: ['Neue Installationen und die Website starten jetzt auf Englisch. Nutzt du AIMZU schon, behält die App deine bisherige Sprache.', 'Das Anmeldefenster passt jetzt auch in kleine Fenster.'],
+        fixed: ['Einige Texte, die in der englischen App noch deutsch waren, z. B. die Knöpfe beim Wiederherstellen einer Sicherung.']
+      },
+      fr: {
+        title: 'Rester connecté et anglais par défaut',
+        added: [
+          '« Rester connecté » se choisit maintenant directement sur l’écran de connexion, avec Discord ou par e-mail. Sur un PC partagé, désactive l’option : AIMZU redemandera la connexion après la fermeture. Modifiable à tout moment dans les paramètres.',
+          'Change de langue dès l’écran de connexion : anglais, allemand ou français.'
+        ],
+        improved: ['Les nouvelles installations et le site démarrent maintenant en anglais. Si tu utilises déjà AIMZU, l’application garde ta langue actuelle.', 'L’écran de connexion s’adapte maintenant aux petites fenêtres.'],
+        fixed: ['Quelques textes encore en allemand dans l’application en anglais ou en français, par exemple les boutons de restauration d’une sauvegarde.']
+      }
+    }
+  },
+  {
     version: '2.7.1',
     status: 'released',
     date: '2026-12-13',

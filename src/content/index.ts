@@ -2,7 +2,7 @@ import { en, type Content } from './en';
 import { de } from './de';
 import { fr } from './fr';
 
-// Sprache: ?lang=… > gespeicherte Wahl > Browsersprache > Englisch. Umschalten speichert die Wahl und lädt neu.
+// Sprache: ?lang=… > gespeicherte Wahl > Englisch (Standard). Umschalten speichert die Wahl und lädt neu.
 export const LANGS = { en, de, fr } as const satisfies Record<string, Content>;
 export type Lang = keyof typeof LANGS;
 export const LANG_LABELS: Record<Lang, string> = { en: 'English', de: 'Deutsch', fr: 'Français' };
@@ -17,8 +17,7 @@ function detect(): Lang {
   } catch {
     /* Speicher gesperrt (privater Modus) */
   }
-  const nav = (typeof navigator !== 'undefined' ? navigator.language : 'en').slice(0, 2).toLowerCase();
-  return ok(nav) ? nav : 'en';
+  return 'en';
 }
 
 export const lang: Lang = typeof window === 'undefined' ? 'en' : detect();

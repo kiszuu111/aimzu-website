@@ -363,7 +363,7 @@ export const de: Content = {
       },
       {
         q: 'In welcher Sprache ist die App?',
-        a: 'Deutsch, Englisch und Französisch – inklusive der Antworten des KI-Coachs. AIMZU nutzt standardmäßig deine Windows-Sprache; umstellen kannst du sie in den Einstellungen.'
+        a: 'Deutsch, Englisch und Französisch – inklusive der Antworten des KI-Coachs. AIMZU startet auf Englisch; umstellen kannst du die Sprache im Anmeldefenster oder in den Einstellungen.'
       },
       {
         q: 'Wie lade ich AIMZU herunter?',

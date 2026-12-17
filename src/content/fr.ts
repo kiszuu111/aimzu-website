@@ -363,7 +363,7 @@ export const fr: Content = {
       },
       {
         q: 'En quelle langue est l’application ?',
-        a: 'Français, anglais et allemand – y compris les réponses du coach IA. AIMZU utilise par défaut la langue de Windows ; tu peux la changer dans les paramètres.'
+        a: 'Français, anglais et allemand – y compris les réponses du coach IA. AIMZU démarre en anglais ; tu peux changer la langue sur l’écran de connexion ou dans les paramètres.'
       },
       {
         q: 'Comment télécharger AIMZU ?',
