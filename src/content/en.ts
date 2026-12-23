@@ -5,7 +5,7 @@ export const en = {
     skip: 'Skip to content',
     title: 'AIMZU – Train smarter. Play better.',
     privacyTitle: 'Privacy – AIMZU',
-    heroAlt: 'AIMZU home dashboard showing rank, win rate, K/D, ACS and a weekly comparison',
+    heroAlt: 'New AIMZU mind-map home with AI Coach, Valorant, Aim, Dashboard, Weekly review and Progress',
     navLabel: 'Main',
     footerLabel: 'Footer',
     homeLabel: 'AIMZU – Home',
@@ -31,7 +31,7 @@ export const en = {
     /** shown while the newest published release is older than 2.0 */
     pillNext: 'Coming soon: AIMZU 2.0 with your own AI coach',
     /** shown once 2.x is published */
-    pillAi: (v: string) => `AIMZU ${v} · AI coach & daily training from 4,000+ scenarios`,
+    pillAi: (v: string) => `AIMZU ${v} · A completely new interface`,
     title1: 'TRAIN SMARTER.',
     title2: 'PLAY BETTER.',
     subtitle: 'Your competitive performance, all in one place.',
@@ -114,7 +114,7 @@ export const en = {
     ]
   },
   ai: {
-    eyebrow: 'AI Coach · new in 2.5 & 2.6',
+    eyebrow: 'AI Coach',
     title: 'YOUR AI COACH. ON YOUR PC.',
     text: 'The AI coach finds your biggest mistakes in real matches, shows how many rounds they cost and what to do instead – plus decisions, maps, opponents, economy, duels and rotations. It explains every round and answers your questions – running completely on your own computer. No cloud AI, no API key.',
     pillars: [
@@ -205,12 +205,21 @@ export const en = {
     items: [
       {
         key: 'home',
-        label: 'Home Dashboard',
-        title: 'Everything at a glance.',
-        text: 'Your rank, win rate, K/D and ACS, this week compared to last week, your current session, latest matches, new KovaaK’s highscores, your daily training streak and your best ranked agents.',
-        points: ['Animated 3D logo', 'Week-over-week comparison', 'Latest matches & highscores'],
-        image: 'home',
-        alt: 'AIMZU home dashboard with rank, win rate, K/D, ACS and weekly comparison'
+        label: 'New interface',
+        title: 'One click and you’re there.',
+        text: 'The new home is a mind map: click an area and its sections open with a short animation. Every area has its own color, and the cards show your current values.',
+        points: ['Start animation with a 3D logo', 'A color for every area', 'Ctrl+K searches everything, Esc goes back'],
+        image: 'valorant',
+        alt: 'Valorant area in AIMZU with statistics, matches, agents, rank & RR and crosshair'
+      },
+      {
+        key: 'coach',
+        label: 'AI Coach',
+        title: '13 analyses in one place.',
+        text: 'An overview of your biggest mistakes, weekly report, progress, sessions and coach chat – plus matches & rounds, decisions, maps, opponents, economy, duels and your training plan.',
+        points: ['Mistakes from real matches', 'Weekly report & progress', 'Training plan built from your mistakes'],
+        image: 'coach',
+        alt: 'AI Coach area in AIMZU with overview, weekly report, progress, coach chat, analysis and training plan'
       },
       {
         key: 'stats',
@@ -341,7 +350,7 @@ export const en = {
       },
       {
         q: 'Does the AI affect my game performance?',
-        a: 'No. With game mode (on by default) the model is unloaded as soon as Valorant starts – graphics memory and RAM are freed and no AI work or downloads run while you play. The model only loads when you ask for an explanation, runs with low process priority and unloads itself after a few idle minutes. You can also switch the AI off completely with one click in the sidebar.'
+        a: 'No. With game mode (on by default) the model is unloaded as soon as Valorant starts – graphics memory and RAM are freed and no AI work or downloads run while you play. The model only loads when you ask for an explanation, runs with low process priority and unloads itself after a few idle minutes. You can also switch the AI off completely in the account menu at the top right.'
       },
       {
         q: 'Which games are supported?',

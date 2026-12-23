@@ -35,6 +35,46 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.7.3',
+    status: 'released',
+    date: '2026-12-23',
+    text: {
+      en: {
+        title: 'A completely new interface',
+        added: [
+          'New mind-map home instead of the sidebar: click an area such as AI Coach, Valorant, Aim or Progress and go straight to its sections. Cards show your live values like rank, biggest mistake and today’s runs.',
+          'New start animation with a 3D logo (click to skip).',
+          'Every area has its own color and its own 3D symbol, and pages grow out of the card you clicked.',
+          'New top bar: click the page name to switch between related pages, Esc goes back one level, Ctrl+K searches everything.'
+        ],
+        improved: ['The previous home page with all its tiles is now under “Dashboard”.', '“Reduce motion” in the settings turns off the start animation and transitions.'],
+        fixed: []
+      },
+      de: {
+        title: 'Komplett neue Oberfläche',
+        added: [
+          'Neue Startseite als Mindmap statt Seitenleiste: Klick auf einen Bereich wie KI Coach, Valorant, Aim oder Fortschritt und du landest direkt bei seinen Unterpunkten. Die Karten zeigen deine aktuellen Werte, zum Beispiel Rank, größten Fehler und heutige Runs.',
+          'Neue Start-Animation mit 3D-Logo (Klick überspringt sie).',
+          'Jeder Bereich hat seine eigene Farbe und sein eigenes 3D-Zeichen, und Seiten wachsen aus der angeklickten Karte auf.',
+          'Neue Kopfleiste: Klick auf den Seitennamen wechselt zu verwandten Seiten, Esc geht eine Ebene zurück, Strg+K sucht alles.'
+        ],
+        improved: ['Die bisherige Startseite mit allen Kacheln findest du unter „Dashboard“.', '„Bewegung reduzieren“ in den Einstellungen schaltet Start-Animation und Übergänge ab.'],
+        fixed: []
+      },
+      fr: {
+        title: 'Une interface entièrement nouvelle',
+        added: [
+          'Nouvel accueil en carte mentale à la place de la barre latérale : clique sur un espace comme Coach IA, Valorant, Aim ou Progression et accède directement à ses rubriques. Les cartes affichent tes valeurs actuelles, comme ton rang, ta plus grosse erreur et tes runs du jour.',
+          'Nouvelle animation de démarrage avec logo 3D (un clic pour la passer).',
+          'Chaque espace a sa propre couleur et son propre symbole 3D, et les pages s’ouvrent depuis la carte cliquée.',
+          'Nouvelle barre supérieure : clique sur le nom de la page pour passer à une page liée, Échap revient d’un niveau, Ctrl+K cherche partout.'
+        ],
+        improved: ['L’ancien accueil avec toutes ses tuiles se trouve sous « Tableau de bord ».', '« Réduire les animations » dans les réglages désactive l’animation de démarrage et les transitions.'],
+        fixed: []
+      }
+    }
+  },
+  {
     version: '2.7.2',
     status: 'released',
     date: '2026-12-17',

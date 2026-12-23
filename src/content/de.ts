@@ -6,7 +6,7 @@ export const de: Content = {
     skip: 'Zum Inhalt springen',
     title: 'AIMZU – Smarter trainieren. Besser spielen.',
     privacyTitle: 'Datenschutz – AIMZU',
-    heroAlt: 'AIMZU-Startseite mit Rank, Winrate, K/D, ACS und Wochenvergleich',
+    heroAlt: 'Neue AIMZU-Startseite als Mindmap mit KI Coach, Valorant, Aim, Dashboard, Wochenrückblick und Fortschritt',
     navLabel: 'Hauptnavigation',
     footerLabel: 'Fußzeile',
     homeLabel: 'AIMZU – Startseite',
@@ -30,7 +30,7 @@ export const de: Content = {
     pillSoon: 'Windows-Desktop-App · Bald verfügbar',
     pillAvailable: (v: string) => `Version ${v} ist verfügbar`,
     pillNext: 'Bald: AIMZU 2.0 mit deinem eigenen KI-Coach',
-    pillAi: (v: string) => `AIMZU ${v} · KI Coach & Tagestraining aus 4.000+ Szenarien`,
+    pillAi: (v: string) => `AIMZU ${v} · Komplett neue Oberfläche`,
     title1: 'SMARTER TRAINIEREN.',
     title2: 'BESSER SPIELEN.',
     subtitle: 'Deine Competitive-Performance an einem Ort.',
@@ -113,7 +113,7 @@ export const de: Content = {
     ]
   },
   ai: {
-    eyebrow: 'KI Coach · neu in 2.5 & 2.6',
+    eyebrow: 'KI Coach',
     title: 'DEIN KI-COACH. AUF DEINEM PC.',
     text: 'Der KI-Coach findet deine größten Fehler in echten Matches, zeigt, wie viele Runden sie kosten und was du stattdessen machst – dazu Entscheidungen, Maps, Gegner, Economy, Duelle und Rotationen. Er erklärt jede Runde und beantwortet deine Fragen – komplett auf deinem eigenen Computer. Keine Cloud-KI, kein API-Schlüssel.',
     pillars: [
@@ -204,12 +204,21 @@ export const de: Content = {
     items: [
       {
         key: 'home',
-        label: 'Home-Dashboard',
-        title: 'Alles auf einen Blick.',
-        text: 'Dein Rank, Winrate, K/D und ACS, diese Woche im Vergleich zur letzten, deine aktuelle Session, letzte Matches, neue KovaaK’s-Highscores, deine Trainings-Streak und deine besten Ranked-Agents.',
-        points: ['Animiertes 3D-Logo', 'Vergleich zur Vorwoche', 'Letzte Matches & Highscores'],
-        image: 'home',
-        alt: 'AIMZU-Home mit Rank, Winrate, K/D, ACS und Wochenvergleich'
+        label: 'Neue Oberfläche',
+        title: 'Ein Klick, und du bist da.',
+        text: 'Die neue Startseite ist eine Mindmap: Klick auf einen Bereich, und seine Unterpunkte öffnen sich mit einer kurzen Animation. Jeder Bereich hat seine eigene Farbe, und die Karten zeigen deine aktuellen Werte.',
+        points: ['Start-Animation mit 3D-Logo', 'Eigene Farbe je Bereich', 'Strg+K sucht alles, Esc geht zurück'],
+        image: 'valorant',
+        alt: 'Valorant-Bereich in AIMZU mit Statistiken, Matches, Agents, Rank & RR und Crosshair'
+      },
+      {
+        key: 'coach',
+        label: 'KI Coach',
+        title: '13 Auswertungen an einem Ort.',
+        text: 'Überblick deiner größten Fehler, Wochenbericht, Fortschritt, Sessions und Coach-Chat – dazu Matches & Runden, Entscheidungen, Maps, Gegner, Economy, Duelle und dein Trainingsplan.',
+        points: ['Fehler aus echten Matches', 'Wochenbericht & Fortschritt', 'Trainingsplan aus deinen Fehlern'],
+        image: 'coach',
+        alt: 'KI-Coach-Bereich in AIMZU mit Überblick, Wochenbericht, Fortschritt, Coach-Chat, Analyse und Trainingsplan'
       },
       {
         key: 'stats',
@@ -339,7 +348,7 @@ export const de: Content = {
       },
       {
         q: 'Beeinflusst die KI meine Spielleistung?',
-        a: 'Nein. Mit dem Spielmodus (standardmäßig an) wird das Modell entladen, sobald Valorant startet – Grafikspeicher und RAM werden frei, und während du spielst laufen keine KI-Berechnungen oder Downloads. Automatische Match-Zusammenfassungen starten erst nach dem Spiel. Das Modell lädt nur bei Bedarf, läuft mit niedriger Priorität und entlädt sich nach ein paar Minuten Leerlauf. Mit einem Klick in der Seitenleiste schaltest du die KI ganz ab.'
+        a: 'Nein. Mit dem Spielmodus (standardmäßig an) wird das Modell entladen, sobald Valorant startet – Grafikspeicher und RAM werden frei, und während du spielst laufen keine KI-Berechnungen oder Downloads. Automatische Match-Zusammenfassungen starten erst nach dem Spiel. Das Modell lädt nur bei Bedarf, läuft mit niedriger Priorität und entlädt sich nach ein paar Minuten Leerlauf. Im Konto-Menü oben rechts schaltest du die KI mit einem Schalter ganz ab.'
       },
       {
         q: 'Welche Spiele werden unterstützt?',

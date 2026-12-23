@@ -6,7 +6,7 @@ export const fr: Content = {
     skip: 'Aller au contenu',
     title: 'AIMZU – Entraîne-toi mieux. Joue mieux.',
     privacyTitle: 'Confidentialité – AIMZU',
-    heroAlt: 'Accueil d’AIMZU avec rang, taux de victoire, K/D, ACS et comparaison de la semaine',
+    heroAlt: 'Nouvel accueil AIMZU en carte mentale avec Coach IA, Valorant, Aim, tableau de bord, bilan hebdo et progression',
     navLabel: 'Navigation principale',
     footerLabel: 'Pied de page',
     homeLabel: 'AIMZU – Accueil',
@@ -30,7 +30,7 @@ export const fr: Content = {
     pillSoon: 'Application Windows · Bientôt disponible',
     pillAvailable: (v: string) => `La version ${v} est disponible`,
     pillNext: 'Bientôt : AIMZU 2.0 avec ton propre coach IA',
-    pillAi: (v: string) => `AIMZU ${v} · Coach IA & entraînement parmi 4 000+ scénarios`,
+    pillAi: (v: string) => `AIMZU ${v} · Une interface entièrement nouvelle`,
     title1: 'ENTRAÎNE-TOI MIEUX.',
     title2: 'JOUE MIEUX.',
     subtitle: 'Toute ta performance compétitive au même endroit.',
@@ -113,7 +113,7 @@ export const fr: Content = {
     ]
   },
   ai: {
-    eyebrow: 'Coach IA · nouveau en 2.5 & 2.6',
+    eyebrow: 'Coach IA',
     title: 'TON COACH IA. SUR TON PC.',
     text: 'Le coach IA trouve tes plus grosses erreurs dans de vrais matchs, montre combien de manches elles coûtent et quoi faire à la place – plus décisions, maps, adversaires, économie, duels et rotations. Il explique chaque manche et répond à tes questions – entièrement sur ton ordinateur. Pas d’IA dans le cloud, pas de clé API.',
     pillars: [
@@ -204,12 +204,21 @@ export const fr: Content = {
     items: [
       {
         key: 'home',
-        label: 'Tableau de bord',
-        title: 'Tout en un coup d’œil.',
-        text: 'Ton rang, taux de victoire, K/D et ACS, cette semaine comparée à la précédente, ta session en cours, tes derniers matchs, tes nouveaux records KovaaK’s, ta série d’entraînement et tes meilleurs agents en classé.',
-        points: ['Logo 3D animé', 'Comparaison hebdomadaire', 'Derniers matchs & records'],
-        image: 'home',
-        alt: 'Tableau de bord AIMZU avec rang, taux de victoire, K/D, ACS et comparaison hebdomadaire'
+        label: 'Nouvelle interface',
+        title: 'Un clic et tu y es.',
+        text: 'Le nouvel accueil est une carte mentale : clique sur un espace et ses rubriques s’ouvrent avec une courte animation. Chaque espace a sa propre couleur, et les cartes affichent tes valeurs actuelles.',
+        points: ['Animation de démarrage avec logo 3D', 'Une couleur par espace', 'Ctrl+K cherche partout, Échap revient'],
+        image: 'valorant',
+        alt: 'Espace Valorant dans AIMZU avec statistiques, matchs, agents, rang & RR et viseur'
+      },
+      {
+        key: 'coach',
+        label: 'Coach IA',
+        title: '13 analyses au même endroit.',
+        text: 'Un aperçu de tes plus grosses erreurs, le rapport hebdo, ta progression, tes sessions et le chat du coach – plus matchs et rounds, décisions, maps, adversaires, économie, duels et ton plan d’entraînement.',
+        points: ['Erreurs tirées de vrais matchs', 'Rapport hebdo & progression', 'Plan basé sur tes erreurs'],
+        image: 'coach',
+        alt: 'Espace Coach IA dans AIMZU avec aperçu, rapport hebdo, progression, chat, analyse et plan d’entraînement'
       },
       {
         key: 'stats',
@@ -339,7 +348,7 @@ export const fr: Content = {
       },
       {
         q: 'L’IA affecte-t-elle mes performances en jeu ?',
-        a: 'Non. Avec le mode jeu (activé par défaut), le modèle est déchargé dès que Valorant démarre – mémoire graphique et RAM sont libérées et aucun calcul ni téléchargement ne tourne pendant que tu joues. Les résumés automatiques de match ne démarrent qu’après la partie. Le modèle ne se charge qu’à la demande, tourne en priorité basse et se décharge après quelques minutes d’inactivité. Un clic dans la barre latérale désactive complètement l’IA.'
+        a: 'Non. Avec le mode jeu (activé par défaut), le modèle est déchargé dès que Valorant démarre – mémoire graphique et RAM sont libérées et aucun calcul ni téléchargement ne tourne pendant que tu joues. Les résumés automatiques de match ne démarrent qu’après la partie. Le modèle ne se charge qu’à la demande, tourne en priorité basse et se décharge après quelques minutes d’inactivité. Tu peux aussi désactiver complètement l’IA dans le menu du compte en haut à droite.'
       },
       {
         q: 'Quels jeux sont pris en charge ?',
