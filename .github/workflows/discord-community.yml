@@ -1,10 +1,9 @@
 name: Discord community
 # Alle 10 Min.: neue Mitglieder → Rolle „Member“, Bots → „Bot“ (geplante Läufe können sich etwas verzögern).
-# Täglich 17:00 UTC: Update-Erinnerung prüfen – gepostet wird nur, wenn die letzte mindestens 4 Tage her ist.
+# Die Update-Erinnerung wird nicht mehr automatisch gepostet (seit 24.12.2026) – nur noch von Hand per „Run workflow“.
 on:
   schedule:
     - cron: '*/10 * * * *'
-    - cron: '0 17 * * *'
   workflow_dispatch:
     inputs:
       task:
@@ -28,7 +27,7 @@ jobs:
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_GUILD_ID: ${{ secrets.DISCORD_GUILD_ID }}
-          TASK: ${{ github.event_name == 'workflow_dispatch' && inputs.task || (github.event.schedule == '0 17 * * *' && 'reminder' || 'members') }}
+          TASK: ${{ github.event_name == 'workflow_dispatch' && inputs.task || 'members' }}
         run: |
           if [ "$TASK" = "reminder-now" ]; then node scripts/discord-community.mjs reminder --force
           else node scripts/discord-community.mjs "$TASK"; fi

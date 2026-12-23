@@ -1,7 +1,8 @@
 // Discord-Community automatisch pflegen (Discord REST API v10, keine Abhängigkeiten):
 //   roles     Rollen anlegen/angleichen (alle englisch; alte deutsche Namen werden umbenannt)
 //   members   jedes Mitglied ohne „Member“ bekommt „Member“, jeder Bot bekommt „Bot“ (neue wie alte)
-//   reminder  alle 4 Tage in #announcements an die Update-Suche in AIMZU erinnern (mit Bild); --force = sofort
+//   reminder  in #announcements an die Update-Suche in AIMZU erinnern (mit Bild) – nur noch von Hand, kein Zeitplan mehr;
+//             postet nur, wenn die letzte mindestens 4 Tage her ist; --force = sofort
 //   watch     dauerhaft laufen (lokal, z. B. per scripts/discord-watch.mjs im App-Repo): Rollen innerhalb von Sekunden statt
 //             erst beim nächsten (von GitHub oft um 1–2 h verzögerten) Workflow-Lauf
 // Läuft im Workflow .github/workflows/discord-community.yml; wird auch von scripts/discord-setup.mjs im App-Repo genutzt.
