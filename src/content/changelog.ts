@@ -35,6 +35,46 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '2.7.4',
+    status: 'released',
+    date: '2026-12-30',
+    text: {
+      en: {
+        title: 'Goals and training targets are correct again',
+        added: [],
+        improved: [],
+        fixed: [
+          'Rank goals from Immortal 2 up only count as reached once you actually have the rank. Wrong check marks are removed automatically.',
+          'Daily training: the target for your best 3 runs is never above your own high score anymore.',
+          'Streak achievements now unlock even if streak protection covered a missed day.',
+          'Recap and achievements now recognize rank-ups within Immortal and up to Radiant.'
+        ]
+      },
+      de: {
+        title: 'Ziele und Trainingsvorgaben stimmen wieder',
+        added: [],
+        improved: [],
+        fixed: [
+          'Rank-Ziele ab Immortal 2 gelten erst als erreicht, wenn du den Rank wirklich hast. Falsche Haken werden automatisch entfernt.',
+          'Tagestraining: Die Vorgabe für deine besten 3 Runs liegt nie mehr über deinem eigenen Highscore.',
+          'Streak-Erfolge werden auch freigeschaltet, wenn der Streak-Schutz einen Tag überbrückt hat.',
+          'Rückblick und Erfolge erkennen Aufstiege innerhalb von Immortal und bis Radiant.'
+        ]
+      },
+      fr: {
+        title: 'Objectifs et cibles d’entraînement à nouveau corrects',
+        added: [],
+        improved: [],
+        fixed: [
+          'Les objectifs de rang à partir d’Immortal 2 ne sont validés que lorsque tu as vraiment le rang. Les validations erronées sont retirées automatiquement.',
+          'Entraînement du jour : la cible de tes 3 meilleures sessions ne dépasse plus ton propre record.',
+          'Les succès de série se débloquent aussi quand la protection a couvert un jour manqué.',
+          'Le récap et les succès reconnaissent les montées au sein d’Immortal et jusqu’à Radiant.'
+        ]
+      }
+    }
+  },
+  {
     version: '2.7.3',
     status: 'released',
     date: '2026-12-23',
